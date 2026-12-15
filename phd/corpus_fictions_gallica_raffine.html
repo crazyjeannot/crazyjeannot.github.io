@@ -42,8 +42,47 @@ body {
 }
 
 /* HERO */
+/* Fil d’Ariane */
+.breadcrumbs {
+  padding: .75rem clamp(1rem, 3vw, 1.5rem) 0;
+  color: var(--text-muted);
+  font: .8125rem/1.5 var(--font-mono);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+.breadcrumbs li + li::before {
+  content: "";
+  height: 1em;
+  border-left: 1px solid #bbb;
+  transform: skew(-18deg);
+  margin-right: .85rem;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .hero {
-  padding: 6rem 2rem 3rem;
+  padding: 2.5rem 2rem 3rem;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -450,6 +489,13 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 </style>
 </head>
 <body>
+
+<nav class="breadcrumbs" aria-label="Fil d’Ariane">
+  <ol>
+    <li><a href="https://jeanbarre.eu/"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
+    <li aria-current="page">Fictions Littéraires de Gallica</li>
+  </ol>
+</nav>
 
 <header class="hero">
   <div class="hero-inner">

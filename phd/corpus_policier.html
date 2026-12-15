@@ -41,23 +41,48 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* BACK LINK */
-.back-link {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  text-decoration: none;
-  z-index: 10;
-}
-.back-link:hover { color: var(--accent); }
-
 /* HERO */
+/* Fil d’Ariane */
+.breadcrumbs {
+  padding: .75rem clamp(1rem, 3vw, 1.5rem) 0;
+  color: var(--text-muted);
+  font: .8125rem/1.5 var(--font-mono);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+.breadcrumbs li + li::before {
+  content: "";
+  height: 1em;
+  border-left: 1px solid #bbb;
+  transform: skew(-18deg);
+  margin-right: .85rem;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .hero {
-  padding: 5rem 2rem 3rem;
+  padding: 1.5rem 2rem 3rem;
   text-align: center;
   background: var(--bg);
   position: relative;
@@ -311,7 +336,13 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 </head>
 <body>
 
-<a href="corpus_fictions_gallica_raffine.html" class="back-link">← Retour au corpus général</a>
+<nav class="breadcrumbs" aria-label="Fil d’Ariane">
+  <ol>
+    <li><a href="https://jeanbarre.eu/"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
+    <li><a href="corpus_fictions_gallica_raffine.html">Corpus général</a></li>
+    <li aria-current="page">Roman policier</li>
+  </ol>
+</nav>
 
 <header class="hero">
   <div class="hero-inner">
