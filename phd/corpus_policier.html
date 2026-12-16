@@ -332,6 +332,21 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .pipeline-step:hover, .subcorpus-card:hover, .author-tag:hover { transform: none; }
 .pipeline-step:hover { border-color: var(--text); box-shadow: none; }
 .subcorpus-card:hover { box-shadow: 0 4px 16px var(--shadow); }
+
+@media (max-width: 600px) {
+  .container { padding-inline: 1rem; }
+  .hero { padding-inline: 1rem; }
+}
+
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.corpus-table .col-title, .corpus-table .col-author { overflow-wrap: anywhere; }
+.corpus-table thead th:not([data-sort]) { cursor: default; }
+@media (max-width: 600px) {
+  .search-box, .filter-select { min-width: 0; max-width: 100%; }
+  .corpus-table { min-width: 26rem; }
+  .corpus-table tbody td, .corpus-table thead th { padding-inline: .4rem; }
+  .score-legend { flex-wrap: wrap; }
+}
 </style>
 </head>
 <body>
@@ -377,13 +392,14 @@ h1, h2, h3 { letter-spacing: -0.015em; }
     <h2>Parcourir le corpus</h2>
 
     <div class="table-controls">
-      <input type="text" class="search-box" id="searchInput" placeholder="Rechercher un auteur ou un titre…">
-      <select class="filter-select" id="decadeFilter">
+      <input type="text" class="search-box" id="searchInput" aria-label="Rechercher un auteur, un titre ou une année" placeholder="Rechercher un auteur ou un titre…">
+      <select class="filter-select" id="decadeFilter" aria-label="Décennie">
         <option value="">Toutes les décennies</option>
       </select>
       <span class="result-count" id="resultCount"></span>
     </div>
 
+    <div class="table-scroll" role="region" aria-label="Liste des romans" tabindex="0">
     <table class="corpus-table">
       <thead>
         <tr>
@@ -391,11 +407,11 @@ h1, h2, h3 { letter-spacing: -0.015em; }
           <th class="col-bio">Dates</th>
           <th class="col-title" data-sort="t" onclick="sortTable('t')">Titre <span class="sort-arrow"></span></th>
           <th class="col-year" data-sort="y" onclick="sortTable('y')">Année <span class="sort-arrow"></span></th>
-          <th class="col-score" data-sort="s" onclick="sortTable('s')">Score <span class="sort-arrow"></span></th>
         </tr>
       </thead>
       <tbody id="corpusBody"></tbody>
     </table>
+    </div>
 
     <div class="pagination" id="pagination"></div>
   </div>
@@ -422,7 +438,7 @@ const filterSelect = document.getElementById('decadeFilter');
 decKeys.forEach(d => {
   const opt = document.createElement('option');
   opt.value = d;
-  opt.textContent = `${d}–${d+9}`;
+  opt.textContent = d === 1950 ? "1950" : `${d}–${d+9}`;
   filterSelect.appendChild(opt);
 });
 
@@ -439,14 +455,11 @@ function renderTable() {
   const page = filtered.slice(start, start + PAGE_SIZE);
 
   tbody.innerHTML = page.map(d => {
-    const score = d.s || '';
-    const isPlaceholder = score === '...' || score === '';
     return `<tr>
       <td class="col-author">${esc(d.a)}</td>
       <td class="col-bio">${esc(d.b || '')}</td>
       <td class="col-title">${esc(d.t)}</td>
       <td class="col-year">${d.y || ''}</td>
-      <td class="col-score ${isPlaceholder ? 'placeholder' : ''}">${esc(score)}</td>
     </tr>`;
   }).join('');
 

@@ -245,37 +245,46 @@ p + p { text-indent: 1.5em; }
   text-align: center;
 }
 .bar-chart {
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
   gap: 4px;
-  height: 220px;
-  padding: 0 0.5rem;
-  justify-content: center;
-  min-width: max-content;
 }
-.bar-col { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+.bar-col {
+  display: grid;
+  grid-template-rows: 200px 1.6rem;
+  margin-top: 1.5rem;
+  justify-items: center;
+  font: .75rem/1.5 var(--font-mono);
+  color: var(--text-muted);
+}
 .bar {
-  width: 28px;
+  grid-row: 1;
+  height: max(2px, var(--share));
+  align-self: end;
+  width: min(80%, 28px);
   background: var(--accent);
   border-radius: 3px 3px 0 0;
-  transition: all 0.2s;
-  min-height: 2px;
 }
-.bar:hover { background: var(--gold); }
-.bar-val {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--text-light);
-  margin-bottom: 4px;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-.bar-col:hover .bar-val { opacity: 1; }
-.bar-label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: var(--text-light);
-  margin-top: 6px;
+.bar-col:hover .bar { background: var(--gold); }
+.bar-label { grid-row: 2; align-self: end; }
+.bar-val { grid-area: 1 / 1; align-self: end; z-index: 1; }
+.bar-col { grid-template-columns: 100%; }
+.bar { grid-column: 1; }
+.chart-wrap .chart-note { margin: 1.25rem 0 0; font-size: .85rem; color: var(--text-muted); }
+.citation-box code { overflow-wrap: anywhere; }
+@media (max-width: 48rem) {
+  .chart-wrap { padding: 1rem; }
+  .bar-chart { grid-template-columns: 1fr; gap: .35rem; }
+  .bar-col {
+    grid-template-columns: 4ch minmax(0, 1fr) 4ch;
+    grid-template-rows: auto; margin-top: 0;
+    align-items: center;
+    gap: .75rem;
+  }
+  .bar-label { grid-area: 1 / 1; align-self: center; }
+  .bar { grid-area: 1 / 2; justify-self: start; align-self: center;
+    height: .75rem; width: max(2px, var(--share)); border-radius: 0 3px 3px 0; }
+  .bar-val { --offset: 0px; grid-area: 1 / 3; justify-self: end; align-self: center; }
 }
 
 /* AUTHORS */
@@ -486,6 +495,11 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .subcorpus-card .big-num, .subcorpus-card .arrow { color: var(--red); }
 .subcorpus-card.policier::before { background: var(--blue); }
 .subcorpus-card.policier .big-num, .subcorpus-card.policier .arrow { color: var(--blue); }
+
+@media (max-width: 600px) {
+  .container { padding-inline: 1rem; }
+  .hero { padding-inline: 1rem; }
+}
 </style>
 </head>
 <body>
@@ -579,6 +593,7 @@ h1, h2, h3 { letter-spacing: -0.015em; }
     <div class="chart-wrap">
       <div class="chart-title">Romans par décennie (n = 10 859)</div>
       <div class="bar-chart" id="decadeChart"></div>
+      <p class="chart-note">Chaque date indique le début d’une décennie. La dernière barre couvre uniquement l’année 1950.</p>
     </div>
     <p>La distribution culmine dans la décennie 1880 (2 030 titres), reflet de l'âge d'or du roman-feuilleton et de la massification éditoriale du dernier tiers du <span style="font-variant:small-caps">xix</span><sup>e</sup> siècle. Le déclin après 1900 tient pour partie aux limites de la numérisation Gallica.</p>
   </div>
@@ -691,13 +706,14 @@ const decades = SUMMARY.decades;
 const maxCount = Math.max(...decades.map(d => d[1]));
 const chartEl = document.getElementById('decadeChart');
 decades.forEach(([dec, count]) => {
-  const height = Math.max(2, (count / maxCount) * 200);
+  const share = count / maxCount * 100;
+  const period = dec === SUMMARY.year_max ? dec : `${dec}–${Math.min(dec + 9, SUMMARY.year_max)}`;
   const col = document.createElement('div');
   col.className = 'bar-col';
   col.innerHTML = `
-    <div class="bar-val">${count}</div>
-    <div class="bar" style="height:${height}px" title="${dec}s : ${count} romans"></div>
-    <div class="bar-label">${String(dec).slice(-2)}</div>
+    <div class="bar-val" style="transform:translateY(var(--offset, -${Math.max(2,share*2)+4}px))">${count}</div>
+    <div class="bar" style="--share:${share}%" title="${period} : ${count} romans"></div>
+    <div class="bar-label">${dec}</div>
   `;
   chartEl.appendChild(col);
 });
