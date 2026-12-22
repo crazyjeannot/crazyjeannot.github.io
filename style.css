@@ -536,10 +536,13 @@ body.dark-mode .pub-iframe {
   }
 
   .nav-links.active {
-    max-height: 300px;
+    max-height: calc(100vh - 52px);
+    max-height: calc(100dvh - 52px);
+    overflow-y: auto;
   }
 
   .nav-links a {
+    flex-shrink: 0;
     padding: 16px 20px;
     width: 100%;
     display: block;
@@ -580,5 +583,4 @@ body.dark-mode .pub-iframe {
   .pub-iframe {
     height: 500px;
   }
-}
 }
