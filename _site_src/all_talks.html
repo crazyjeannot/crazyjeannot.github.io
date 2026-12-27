@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="[[= lang =]]">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[= t.all_talks_6 =]]</title>
+  <meta name="description" content="[[= t.all_talks_description =]]">
+  
+<script>
+  function readTheme(){ try { return localStorage.getItem('theme'); } catch { return null; } }
+  if (readTheme() === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+</script>  
+  <link rel="icon" type="image/jpeg" href="/images/jean.jpg">
+  <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+[% include 'languages.html' %]
+</head>
+
+<body>
+  
+  [% include 'nav.html' %]
+  <br><br>
+  
+  <div class="container">
+    <h1 id="talks">[[= t.all_talks_42 =]]</h1>
+    <p class="talks-nav"><a href="[[= paths.talks =]]">[[= t.all_talks_45 =]]</a></p>
+
+      
+    [% include 'communications.html' %]
+
+  </div>
+<script>
+  // Dark mode - Apply immediately to prevent flash
+  const body = document.body;
+  const html = document.documentElement;
+  const currentTheme = readTheme() || 'light';
+
+  if (currentTheme === 'dark') {
+    body.classList.add('dark-mode');
+    html.classList.add('dark-mode');
+  }
+
+  // Sticky Navigation
+  let lastScrollTop = 0;
+  const stickyNav = document.getElementById('stickyNav');
+  const navLinks = document.getElementById('navLinks');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  
+  window.addEventListener('scroll', function() {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    if (scrollTop > 300) {
+      if (scrollTop > lastScrollTop) {
+        // Scrolling down
+        stickyNav.classList.remove('visible');
+      } else {
+        // Scrolling up
+        stickyNav.classList.add('visible');
+      }
+    } else {
+      stickyNav.classList.remove('visible');
+    }
+    
+    lastScrollTop = scrollTop;
+  });
+
+  // Mobile menu toggle
+  mobileMenuBtn.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
+    this.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
+    this.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+  });
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded','false');
+      mobileMenuBtn.textContent = '☰';
+    });
+  });
+
+  // Dark mode toggle button
+  const themeToggle = document.getElementById('themeToggle');
+  
+  themeToggle.addEventListener('click', function() {
+    body.classList.toggle('dark-mode');
+    html.classList.toggle('dark-mode');
+    
+    // Save theme preference
+    const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+    try { localStorage.setItem('theme', theme); } catch {}
+  });
+  // Track PDF downloads
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get all PDF links
+    const pdfLinks = document.querySelectorAll('a[href$=".pdf"]');
+    
+    pdfLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const pdfName = this.getAttribute('href').split('/').pop();
+        
+        // Track with Plausible
+        if (window.plausible) {
+          plausible('PDF Download', {
+            props: {
+              file: pdfName
+            }
+          });
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+  

@@ -7,51 +7,113 @@
   <meta name="description" content="Publications of Jean Barré - Computational Literary Studies">
   
 <script>
-  if (localStorage.getItem('theme') === 'dark') {
+  function readTheme(){ try { return localStorage.getItem('theme'); } catch { return null; } }
+  if (readTheme() === 'dark') {
     document.documentElement.classList.add('dark-mode');
   }
 </script>
-<!-- Privacy-friendly analytics by Plausible -->
+
 <script async src="https://plausible.io/js/pa-_DCLtkXjMYk9l_3jY_do9.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script>
   
-  <link rel="icon" type="image/png" href="../images/jean.jpg">
+  <link rel="icon" type="image/jpeg" href="/images/jean.jpg">
   <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://jeanbarre.eu/html/publications.html">
+
+<link rel="alternate" hreflang="en" href="https://jeanbarre.eu/html/publications.html">
+
+<link rel="alternate" hreflang="fr" href="https://jeanbarre.eu/fr/html/publications.html">
+
+<link rel="alternate" hreflang="x-default" href="https://jeanbarre.eu/html/publications.html">
+
+<style>
+.language-switch { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font: 14px/1.2 system-ui,sans-serif; }
+.language-switch .divider { opacity:.4; }
+.language-switch strong,.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:40px; }
+.language-switch a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.language-switch a:hover { color:var(--link-color,#14479e); }
+
+@media (min-width:769px) and (max-width:980px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:15px; }
+  .nav-controls { gap:8px; }
+}
+@media (max-width:768px) {
+  .nav-controls { width:100%; gap:14px; }
+  .language-switch { margin-right:auto; }
+  .sticky-nav { padding-block:6px; }
+}
+
+</style>
+<script>
+(() => {
+  const key = 'jb-language';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const link = document.querySelector('[data-language]');
+    if (!link) return;
+    function updateAnchor() {
+      link.href = '/fr/html/publications.html' + location.search + location.hash;
+    }
+    updateAnchor();
+    window.addEventListener('hashchange', updateAnchor);
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(key, link.dataset.language); } catch {}
+    });
+  });
+})();
+</script>
 </head>
 
 <body>
-  <!-- Sticky Navigation -->
-  <nav class="sticky-nav" id="stickyNav">
-    <div class="nav-content">
-      <div class="nav-links" id="navLinks">
-        <a href="/index.html">Home</a>
-        <a href="publications.html">Publications</a>
-        <a href="/index.html#projects">Projects</a>
-        <a href="talks.html">Talks</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="/phd/corpus_fictions_gallica_raffine.html">Corpus</a>
-      </div>
-      <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
-      </div>
+  
+  <nav class="sticky-nav" id="stickyNav" aria-label="Main navigation">
+  <div class="nav-content">
+    <div class="nav-links" id="navLinks">
+      
+      <a href="/">Home</a>
+      
+      <a href="/html/publications.html" aria-current="page">Publications</a>
+      
+      <a href="/#projects">Projects</a>
+      
+      <a href="/html/talks.html">Talks</a>
+      
+      <a href="/html/teaching.html">Teaching</a>
+      
+      <a href="/en/phd/corpus_fictions_gallica_raffine.html">Corpus</a>
+      
     </div>
-  </nav>
+    <div class="nav-controls">
+      <span class="language-switch" role="group" aria-label="Language">
+  
+  
+  <strong lang="en" aria-current="true">EN</strong>
+  
+  
+  <span class="divider" aria-hidden="true">|</span>
+  <a href="/fr/html/publications.html" lang="fr" hreflang="fr" aria-label="Français" data-language="fr">FR</a>
+  
+</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
   <br><br>
   <div class="container">
     <h1>Publications</h1>
     <br>
-    <!-- Preprints -->
-    <!--<h2>Preprints</h2>
-    <img class="newgif" src="/images/new.gif" alt="New">-->
+    
+    
 
 
-    <!-- Journal Articles -->
+    
     <h2>Journal Articles</h2>
     <div class="pub-entry first">
       <a href="https://doi.org/10.5334/johd.597" target="_blank" class="pub-link"><span class="pub-title">Hors d’usage: Curated French Fiction from Gallica, 1800–1950</span></a><br>
@@ -81,7 +143,7 @@
       <a href="https://doi.org/10.22148/001c.88113" target="_blank">DOI</a> | <a href="/pdfs/2023/operationalizing_canonicity_barré_2023.pdf" target="_blank">PDF</a>
     </div>
 
-    <!-- Conference Article -->
+    
     <h2>Conference Articles</h2>
     
     <h3 class="pub-year">2026</h3>
@@ -189,20 +251,13 @@
       <a href="https://hal.science/HUMANISTICA-2023/hal-04105537v1" target="_blank">HAL</a> |
       <a href="/pdfs/2023/Humanistica_2023_barré.pdf" target="_blank">PDF</a>
     </div>
-    <!-- 
-    <div class="pub-entry">
-      <span class="datespan">2022</span> | 
-      <a href="https://hal.science/hal-03738806" target="_blank" class="pub-link"><span class="pub-title">Event Annotation for Literary Corpora Analysis</span></a><br>
-      Grunspan, C et al. <em>DH2022, Tokyo.</em><br>
-      <a href="https://hal.science/hal-03738806" target="_blank">HAL</a> | <a href="/pdfs/Event_annotation_dh2022-2.pdf" target="_blank">PDF</a>
-    </div>
-     -->
+    
   </div>
 <script>
   // Dark mode - Apply immediately to prevent flash
   const body = document.body;
   const html = document.documentElement;
-  const currentTheme = localStorage.getItem('theme') || 'light';
+  const currentTheme = readTheme() || 'light';
 
   if (currentTheme === 'dark') {
     body.classList.add('dark-mode');
@@ -236,6 +291,7 @@
   // Mobile menu toggle
   mobileMenuBtn.addEventListener('click', function() {
     navLinks.classList.toggle('active');
+    this.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
     this.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
   });
 
@@ -243,6 +299,7 @@
   document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', function() {
       navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded','false');
       mobileMenuBtn.textContent = '☰';
     });
   });
@@ -256,7 +313,7 @@
     
     // Save theme preference
     const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch {}
   });
   // Track PDF downloads
   document.addEventListener('DOMContentLoaded', function() {
@@ -279,12 +336,5 @@
     });
   });
 </script>
-</script>
 </body>
 </html>
-
-
-
-
-
-  

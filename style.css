@@ -521,6 +521,7 @@ body.dark-mode .pub-iframe {
   }
 
   .nav-links {
+    visibility: hidden;
     position: fixed;
     top: 52px;
     left: 0;
@@ -536,6 +537,7 @@ body.dark-mode .pub-iframe {
   }
 
   .nav-links.active {
+    visibility: visible;
     max-height: calc(100vh - 52px);
     max-height: calc(100dvh - 52px);
     overflow-y: auto;

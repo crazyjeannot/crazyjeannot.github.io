@@ -1,0 +1,235 @@
+{
+  "total": 10859,
+  "authors": 3651,
+  "anonymous": 307,
+  "year_min": 1800,
+  "year_max": 1950,
+  "decades": [
+    [
+      1800,
+      202
+    ],
+    [
+      1810,
+      213
+    ],
+    [
+      1820,
+      412
+    ],
+    [
+      1830,
+      627
+    ],
+    [
+      1840,
+      604
+    ],
+    [
+      1850,
+      821
+    ],
+    [
+      1860,
+      1359
+    ],
+    [
+      1870,
+      1565
+    ],
+    [
+      1880,
+      2030
+    ],
+    [
+      1890,
+      1169
+    ],
+    [
+      1900,
+      713
+    ],
+    [
+      1910,
+      426
+    ],
+    [
+      1920,
+      421
+    ],
+    [
+      1930,
+      228
+    ],
+    [
+      1940,
+      65
+    ],
+    [
+      1950,
+      4
+    ]
+  ],
+  "top_authors": [
+    [
+      "Alexandre Dumas",
+      96
+    ],
+    [
+      "Xavier de Montépin",
+      85
+    ],
+    [
+      "Paul Féval",
+      84
+    ],
+    [
+      "Paul de Kock",
+      80
+    ],
+    [
+      "Jules Verne",
+      72
+    ],
+    [
+      "George Sand",
+      58
+    ],
+    [
+      "Thomas Mayne Reid",
+      58
+    ],
+    [
+      "Pierre-Alexis Ponson du Terrail",
+      54
+    ],
+    [
+      "Hector Malot",
+      50
+    ],
+    [
+      "Élie Berthet",
+      49
+    ],
+    [
+      "Zénaïde Fleuriot",
+      47
+    ],
+    [
+      "Adolphe Belot",
+      43
+    ],
+    [
+      "Arsène Houssaye",
+      41
+    ],
+    [
+      "Joseph Méry",
+      40
+    ],
+    [
+      "Armand Silvestre",
+      40
+    ],
+    [
+      "Gustave Aimard",
+      39
+    ],
+    [
+      "Gyp",
+      39
+    ],
+    [
+      "Fortuné Du Boisgobey",
+      38
+    ],
+    [
+      "Eugène Sue",
+      37
+    ],
+    [
+      "Paul Lacroix",
+      36
+    ],
+    [
+      "Émile Souvestre",
+      36
+    ],
+    [
+      "Walter Scott",
+      35
+    ],
+    [
+      "Honoré de Balzac",
+      35
+    ],
+    [
+      "Clémence Robert",
+      35
+    ],
+    [
+      "Alfred Assollant",
+      35
+    ],
+    [
+      "Alphonse Karr",
+      34
+    ],
+    [
+      "Frédéric Soulié",
+      34
+    ],
+    [
+      "Ernest Daudet",
+      34
+    ],
+    [
+      "Catulle Mendès",
+      34
+    ],
+    [
+      "Alexis Bouvier",
+      34
+    ],
+    [
+      "Richard O'Monroy",
+      34
+    ],
+    [
+      "Jules Mary",
+      34
+    ],
+    [
+      "Louis Ulbach",
+      31
+    ],
+    [
+      "André Theuriet",
+      31
+    ],
+    [
+      "Henry de Kock",
+      30
+    ],
+    [
+      "Raoul de Navery",
+      30
+    ],
+    [
+      "Émile Richebourg",
+      30
+    ],
+    [
+      "Gabriel de La Landelle",
+      29
+    ],
+    [
+      "Jules Claretie",
+      29
+    ],
+    [
+      "Émile Zola",
+      29
+    ]
+  ]
+}

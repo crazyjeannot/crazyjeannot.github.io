@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="[[= lang =]]">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[[= t.corpus_aventures_6 =]]</title>
+<meta name="description" content="[[= t.corpus_aventures_description =]]">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-deep: #F5F5F5;
+  --text: #000000;
+  --text-muted: #5A5A5A;
+  --text-light: #8A8A8A;
+  --accent: #B3261E;
+  --accent-light: #B3261E;
+  --accent-2: #14479E;
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --red: #B3261E;
+  --blue: #14479E;
+  --gold: #767676;
+  --gold-light: #CFCFCF;
+  --border: #DCDCDC;
+  --border-light: #EDEDED;
+  --shadow: rgba(0, 0, 0, 0.07);
+  --score-high: #2F6B3C;
+  --score-mid: #8A6A2E;
+  --score-low: #8C8C8C;
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* [% if lang == 'en' %]Breadcrumbs[% else %]Fil d’Ariane[% endif %] */
+.breadcrumbs {
+  padding: .75rem clamp(1rem, 3vw, 1.5rem) 0;
+  color: var(--text-muted);
+  font: .8125rem/1.5 var(--font-mono);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+.breadcrumbs li + li::before {
+  content: "";
+  height: 1em;
+  border-left: 1px solid #bbb;
+  transform: skew(-18deg);
+  margin-right: .85rem;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.hero {
+  padding: 1.5rem 2rem 3rem;
+  text-align: center;
+  background: var(--bg);
+  position: relative;
+}
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 0 auto 2rem;
+  font-style: italic;
+}
+.stats-row { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+}
+.stat-item { text-align: center; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 3rem 0; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.methodo {
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.methodo strong { color: var(--text); }
+
+/* Score legend */
+.score-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-light);
+  flex-wrap: wrap;
+}
+.score-legend-bar {
+  display: inline-flex;
+  align-items: center;
+  height: 14px;
+  width: 220px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: linear-gradient(90deg,
+    var(--score-low) 0%,
+    var(--score-mid) 50%,
+    var(--score-high) 100%);
+}
+.score-legend-labels {
+  display: flex;
+  width: 220px;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.table-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.filter-select {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+}
+.result-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+.corpus-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.corpus-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  background: var(--bg-deep);
+  border-bottom: 2px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.corpus-table thead th:hover { color: var(--accent); }
+.corpus-table thead th.sorted { color: var(--accent); }
+.corpus-table thead th .sort-arrow { font-size: 0.6rem; margin-left: 0.3rem; }
+.corpus-table tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+.corpus-table tbody tr:hover { background: var(--accent-soft); }
+.corpus-table tbody tr:last-child td { border-bottom: none; }
+.col-author { font-weight: 600; width: 200px; font-size: 0.88rem; }
+.col-bio {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  width: 80px;
+}
+.col-title { font-style: italic; color: var(--text-muted); }
+.col-year {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 60px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Score cells */
+.col-score {
+  width: 90px;
+  text-align: right;
+  white-space: nowrap;
+}
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 2px 8px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  border: 1px solid var(--border-light);
+}
+.score-pill.high {
+  background: rgba(74, 124, 63, 0.08);
+  color: var(--score-high);
+  border-color: rgba(74, 124, 63, 0.25);
+}
+.score-pill.mid {
+  background: rgba(196, 154, 63, 0.08);
+  color: var(--score-mid);
+  border-color: rgba(196, 154, 63, 0.25);
+}
+.score-pill.low {
+  background: rgba(184, 90, 64, 0.08);
+  color: var(--score-low);
+  border-color: rgba(184, 90, 64, 0.25);
+}
+.score-pill.na {
+  color: var(--text-light);
+  font-style: italic;
+}
+.score-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 800px) {
+  .col-bio { display: none; }
+  .col-author { width: auto; }
+  .col-score-c { display: none; }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.pagination button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.pagination button:hover:not(:disabled):not(.active) {
+  border-color: var(--accent); color: var(--text);
+}
+.pagination button.active {
+  background: var(--accent); color: white; border-color: var(--accent);
+}
+.pagination button:disabled { cursor: default; opacity: 0.5; }
+
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  border-top: 1px solid var(--border-light);
+  margin-top: 2rem;
+}
+footer a { color: var(--gold); text-decoration: none; }
+
+/* Detail tooltip on score */
+.score-cell { position: relative; cursor: help; }
+.score-cell:focus .score-tooltip, .score-cell:hover .score-tooltip { display: block; }
+.score-tooltip {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  background: var(--text);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.score-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid var(--text);
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+
+/* --- neutral pass --- */
+.hero::before { display: none; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+.hero-label, .section-label, .stat-label, .nlbl, .ic, .pipeline-step .num {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  color: var(--text-light);
+}
+.stat-num, .count, .big-num, .bar-val, .bar-label, .col-year {
+  font-variant-numeric: tabular-nums;
+}
+.stat-item { margin: 0 1.25rem; }
+.author-tag, .pipeline-step, .subcorpus-card, .download-box, .dl-item,
+.chart-wrap, .corpus-table, .methodo, .citation-box { border-radius: 4px; }
+.pipeline-step:hover, .subcorpus-card:hover, .author-tag:hover { transform: none; }
+.pipeline-step:hover { border-color: var(--text); box-shadow: none; }
+.subcorpus-card:hover { box-shadow: 0 4px 16px var(--shadow); }
+
+@media (max-width: 600px) {
+  .container { padding-inline: 1rem; }
+  .hero { padding-inline: 1rem; }
+}
+
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.corpus-table .col-title, .corpus-table .col-author { overflow-wrap: anywhere; }
+.corpus-table thead th:not([data-sort]) { cursor: default; }
+@media (max-width: 600px) {
+  .search-box, .filter-select { min-width: 0; max-width: 100%; }
+  .corpus-table { min-width: 26rem; }
+  .corpus-table tbody td, .corpus-table thead th { padding-inline: .4rem; }
+  .score-legend { flex-wrap: wrap; }
+}
+.corpus-table tbody tr:last-child .score-tooltip { top: auto; bottom: 100%; }
+</style>
+[% include 'languages.html' %]
+</head>
+<body>
+
+<div class="corpus-top">
+<nav class="breadcrumbs" aria-label="[% if lang == 'en' %]Breadcrumbs[% else %]Fil d’Ariane[% endif %]">
+  <ol>
+    <li><a href="[[= paths.index =]]"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
+    <li><a href="[[= paths.corpus_fictions_gallica_raffine =]]">[[= t.corpus_aventures_20 =]]</a></li>
+    <li aria-current="page">[[= t.corpus_aventures_23 =]]</li>
+  </ol>
+</nav>
+  <div class="corpus-actions">
+    [% if sibling %]<a class="other-genre" href="[[= paths[sibling] =]]">[[= sibling_label =]] <span aria-hidden="true">→</span></a>[% endif %]
+    [% include 'switch.html' %]
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-label fade-in">[[= t.corpus_aventures_29 =]]</div>
+    <h1 class="fade-in">[[= t.corpus_aventures_31 =]] <em>[[= t.corpus_aventures_32 =]]</em></h1>
+    <p class="hero-sub fade-in">[[= t.corpus_aventures_35 =]]</p>
+    <div class="stats-row fade-in">
+      <div class="stat-item"><div class="stat-num">1 294</div><div class="stat-label">[[= t.corpus_aventures_41 =]]</div></div>
+      <div class="stat-item"><div class="stat-num">1860–1910</div><div class="stat-label">[[= t.corpus_aventures_47 =]]</div></div>
+      <div class="stat-item"><div class="stat-num">0.79</div><div class="stat-label">[[= t.corpus_aventures_53 =]]</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-label">[[= t.corpus_aventures_61 =]]</div>
+    <h2>[[= t.corpus_aventures_63 =]]</h2>
+    <div class="methodo">
+      <strong>[[= t.corpus_aventures_66 =]]</strong> [[= t.corpus_aventures_67 =]] <em>Le Roman d'aventures, 1870–1930</em> [[= t.corpus_aventures_69 =]]<br><br>
+      <strong>[[= t.corpus_aventures_72 =]]</strong> [[= t.corpus_aventures_73 =]] <em>Letourneux</em>[[= t.corpus_aventures_75 =]] <em>Chapitres</em>[[= t.corpus_aventures_77 =]] <strong>89 %</strong>.<br><br>
+      <strong>[[= t.corpus_aventures_82 =]]</strong> [[= t.corpus_aventures_83 =]] <em>k</em>[[= t.corpus_aventures_85 =]]
+    </div>
+
+    <div class="section-label" style="margin-top: 2rem;">[[= t.corpus_aventures_87 =]]</div>
+    <h2>[[= t.corpus_aventures_89 =]]</h2>
+
+    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+      [[= t.corpus_aventures_91 =]]
+    </p>
+
+    <div class="score-legend">
+      <span>[[= t.corpus_aventures_94 =]]</span>
+      <div>
+        <div class="score-legend-bar"></div>
+        <div class="score-legend-labels"><span>0.45</span><span>0.70</span><span>1.00</span></div>
+      </div>
+    </div>
+
+    <div class="table-controls">
+      <input type="text" class="search-box" id="searchInput" aria-label="[% if lang == 'en' %]Search by author, title or year[% else %]Rechercher un auteur, un titre ou une année[% endif %]" placeholder="[% if lang == 'en' %]Search by author or title…[% else %]Rechercher un auteur ou un titre…[% endif %]">
+      <select class="filter-select" id="decadeFilter" aria-label="[% if lang == 'en' %]Decade[% else %]Décennie[% endif %]">
+        <option value="">[[= t.corpus_aventures_112 =]]</option>
+      </select>
+      <select class="filter-select" id="scoreFilter" aria-label="Score">
+        <option value="">[[= t.corpus_aventures_116 =]]</option>
+        <option value="high">[[= t.corpus_aventures_118 =]]</option>
+        <option value="mid">[[= t.corpus_aventures_120 =]]</option>
+        <option value="low">[[= t.corpus_aventures_122 =]]</option>
+        <option value="none">[[= t.corpus_aventures_124 =]]</option>
+      </select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <div class="table-scroll" role="region" aria-label="[% if lang == 'en' %]List of novels[% else %]Liste des romans[% endif %]" tabindex="0">
+    <table class="corpus-table">
+      <thead>
+        <tr>
+          <th class="col-author" data-sort="a" onclick="sortTable('a')">[[= t.corpus_aventures_134 =]] <span class="sort-arrow">▲</span></th>
+          <th class="col-bio">[[= t.corpus_aventures_138 =]]</th>
+          <th class="col-title" data-sort="t" onclick="sortTable('t')">[[= t.corpus_aventures_140 =]] <span class="sort-arrow"></span></th>
+          <th class="col-year" data-sort="y" onclick="sortTable('y')">[[= t.corpus_aventures_144 =]] <span class="sort-arrow"></span></th>
+          <th class="col-score" data-sort="s" onclick="sortTable('s')" title="[% if lang == 'en' %]Mean score (Letourneux + Chapitres)[% else %]Score moyen (Letourneux + Chapitres)[% endif %]">Score <span class="sort-arrow"></span></th>
+        </tr>
+      </thead>
+      <tbody id="corpusBody"></tbody>
+    </table>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<footer>
+  <p>[[= t.corpus_aventures_163 =]]</p>
+  <p><a href="[[= paths.corpus_fictions_gallica_raffine =]]">[[= t.corpus_aventures_166 =]]</a> · <a href="[[= paths.index =]]">jeanbarre.eu</a></p>
+</footer>
+
+<script>
+const CORPUS=[[= data | tojson =]];
+
+const PAGE_SIZE = 50;
+let filtered = [...CORPUS];
+let currentPage = 0;
+let currentSort = { key: 'a', asc: true };
+
+const decadeSet = new Set();
+CORPUS.forEach(d => { if (d.y > 0) decadeSet.add(Math.floor(d.y/10)*10); });
+const decKeys = [...decadeSet].sort();
+const filterSelect = document.getElementById('decadeFilter');
+decKeys.forEach(d => {
+  const opt = document.createElement('option');
+  opt.value = d;
+  opt.textContent = d === 1950 ? "1950" : `${d}–${d+9}`;
+  filterSelect.appendChild(opt);
+});
+
+function esc(s) {
+  if (s == null) return '';
+  const el = document.createElement('span');
+  el.textContent = s;
+  return el.innerHTML;
+}
+
+function scoreClass(s) {
+  if (s == null) return 'na';
+  if (s >= 0.80) return 'high';
+  if (s >= 0.60) return 'mid';
+  return 'low';
+}
+
+function renderScore(d) {
+  if (d.s == null) {
+    return `<span class="score-pill na">—</span>`;
+  }
+  const cls = scoreClass(d.s);
+  const tooltip = (d.sl != null && d.sc_ != null)
+    ? `Letourneux: ${d.sl} · Chapitres: ${d.sc_}`
+    : '';
+  return `<span class="score-cell" tabindex="0">
+    <span class="score-pill ${cls}"><span class="score-dot"></span>${d.s.toFixed(3)}</span>
+    ${tooltip ? `<span class="score-tooltip">${tooltip}</span>` : ''}
+  </span>`;
+}
+
+function renderTable() {
+  const tbody = document.getElementById('corpusBody');
+  const start = currentPage * PAGE_SIZE;
+  const page = filtered.slice(start, start + PAGE_SIZE);
+
+  tbody.innerHTML = page.map(d => `<tr>
+    <td class="col-author">${esc(d.a)}</td>
+    <td class="col-bio">${esc(d.b || '')}</td>
+    <td class="col-title">${esc(d.t)}</td>
+    <td class="col-year">${d.y || ''}</td>
+    <td class="col-score">${renderScore(d)}</td>
+  </tr>`).join('');
+
+  document.getElementById('resultCount').textContent =
+    `${filtered.length}[% if lang == 'en' %] result${filtered.length !== 1[% else %] résultat${filtered.length > 1[% endif %] ? 's' : ''}`;
+  renderPagination();
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const pag = document.getElementById('pagination');
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+  let html = '';
+  if (currentPage > 0) html += `<button onclick="goPage(${currentPage - 1})">[% if lang == 'en' %]← Prev.[% else %]← Préc.[% endif %]</button>`;
+  const start = Math.max(0, currentPage - 2);
+  const end = Math.min(totalPages, currentPage + 3);
+  if (start > 0) html += `<button onclick="goPage(0)">1</button>`;
+  if (start > 1) html += `<button disabled>…</button>`;
+  for (let i = start; i < end; i++) {
+    html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i + 1}</button>`;
+  }
+  if (end < totalPages - 1) html += `<button disabled>…</button>`;
+  if (end < totalPages) html += `<button onclick="goPage(${totalPages - 1})">${totalPages}</button>`;
+  if (currentPage < totalPages - 1) html += `<button onclick="goPage(${currentPage + 1})">[% if lang == 'en' %]Next →[% else %]Suiv. →[% endif %]</button>`;
+  pag.innerHTML = html;
+}
+
+function goPage(n) {
+  currentPage = n;
+  renderTable();
+  document.querySelector('.corpus-table').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const dec = document.getElementById('decadeFilter').value;
+  const sf = document.getElementById('scoreFilter').value;
+
+  filtered = CORPUS.filter(d => {
+    if (dec && Math.floor(d.y/10)*10 !== parseInt(dec)) return false;
+    if (sf === 'high' && (d.s == null || d.s < 0.80)) return false;
+    if (sf === 'mid' && (d.s == null || d.s < 0.60 || d.s >= 0.80)) return false;
+    if (sf === 'low' && (d.s == null || d.s >= 0.60)) return false;
+    if (sf === 'none' && d.s != null) return false;
+    if (q) {
+      const hay = ((d.a || '') + ' ' + (d.t || '') + ' ' + (d.y || '')).toLowerCase();
+      return q.split(/\s+/).every(w => hay.includes(w));
+    }
+    return true;
+  });
+  sortFiltered();
+  currentPage = 0;
+  renderTable();
+}
+
+function sortFiltered() {
+  const { key, asc } = currentSort;
+  filtered.sort((a, b) => {
+    let va = a[key], vb = b[key];
+    // Nulls always last
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
+    if (va < vb) return asc ? -1 : 1;
+    if (va > vb) return asc ? 1 : -1;
+    return 0;
+  });
+}
+
+function sortTable(key) {
+  if (currentSort.key === key) currentSort.asc = !currentSort.asc;
+  else currentSort = { key, asc: key === 's' ? false : true };  // Score: descending by default
+  document.querySelectorAll('.corpus-table thead th').forEach(th => {
+    const arrow = th.querySelector('.sort-arrow');
+    if (!arrow) return;
+    if (th.dataset.sort === key) {
+      arrow.textContent = currentSort.asc ? '▲' : '▼';
+      th.classList.add('sorted');
+    } else {
+      arrow.textContent = '';
+      th.classList.remove('sorted');
+    }
+  });
+  sortFiltered();
+  currentPage = 0;
+  renderTable();
+}
+
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+document.getElementById('decadeFilter').addEventListener('change', applyFilters);
+document.getElementById('scoreFilter').addEventListener('change', applyFilters);
+
+sortFiltered();
+renderTable();
+</script>
+</body>
+</html>

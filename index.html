@@ -8,38 +8,107 @@
   <title>Jean Barré</title>
   
   <script>
-    if (localStorage.getItem('theme') === 'dark') {
+    function readTheme(){ try { return localStorage.getItem('theme'); } catch { return null; } }
+  if (readTheme() === 'dark') {
       document.documentElement.classList.add('dark-mode');
     }
   </script>
 
-  <link rel="icon" type="image/jpg" href="images/jean.jpg">
+  <link rel="icon" type="image/jpg" href="/images/jean.jpg">
   <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://jeanbarre.eu/">
+
+<link rel="alternate" hreflang="en" href="https://jeanbarre.eu/">
+
+<link rel="alternate" hreflang="fr" href="https://jeanbarre.eu/fr/">
+
+<link rel="alternate" hreflang="x-default" href="https://jeanbarre.eu/">
+
+<style>
+.language-switch { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font: 14px/1.2 system-ui,sans-serif; }
+.language-switch .divider { opacity:.4; }
+.language-switch strong,.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:40px; }
+.language-switch a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.language-switch a:hover { color:var(--link-color,#14479e); }
+
+@media (min-width:769px) and (max-width:980px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:15px; }
+  .nav-controls { gap:8px; }
+}
+@media (max-width:768px) {
+  .nav-controls { width:100%; gap:14px; }
+  .language-switch { margin-right:auto; }
+  .sticky-nav { padding-block:6px; }
+}
+
+</style>
+<script>
+(() => {
+  const key = 'jb-language';
+  
+  try {
+    if (location.pathname === '/' && !location.hash && !location.search && localStorage.getItem(key)==='fr') {
+      location.replace('/fr/');
+    }
+  } catch {}
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const link = document.querySelector('[data-language]');
+    if (!link) return;
+    function updateAnchor() {
+      link.href = '/fr/' + location.search + location.hash;
+    }
+    updateAnchor();
+    window.addEventListener('hashchange', updateAnchor);
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(key, link.dataset.language); } catch {}
+    });
+  });
+})();
+</script>
 </head>
 
 <body>
-  <!-- Sticky Navigation -->
-  <nav class="sticky-nav" id="stickyNav">
-    <div class="nav-content">
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="html/publications.html">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="html/talks.html">Talks</a>
-        <a href="html/teaching.html">Teaching</a>
-        <a href="phd/corpus_fictions_gallica_raffine.html">Corpus</a>
-      </div>
-      <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
-      </div>
+  
+  <nav class="sticky-nav" id="stickyNav" aria-label="Main navigation">
+  <div class="nav-content">
+    <div class="nav-links" id="navLinks">
+      
+      <a href="/" aria-current="page">Home</a>
+      
+      <a href="/html/publications.html">Publications</a>
+      
+      <a href="/#projects">Projects</a>
+      
+      <a href="/html/talks.html">Talks</a>
+      
+      <a href="/html/teaching.html">Teaching</a>
+      
+      <a href="/en/phd/corpus_fictions_gallica_raffine.html">Corpus</a>
+      
     </div>
-  </nav>
+    <div class="nav-controls">
+      <span class="language-switch" role="group" aria-label="Language">
+  
+  
+  <strong lang="en" aria-current="true">EN</strong>
+  
+  
+  <span class="divider" aria-hidden="true">|</span>
+  <a href="/fr/" lang="fr" hreflang="fr" aria-label="Français" data-language="fr">FR</a>
+  
+</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
 <br><br>
   <div class="container">
-    <!-- Header -->
+    
     <div class="header-section">
       <div class="header-info">
         <h1>Jean Barré</h1>
@@ -48,18 +117,18 @@
             Postdoctoral researcher at <a href="https://www.aesthetics.mpg.de/" target="_blank">MPIEA</a>, Frankfurt<br>
             ERC project MELT, with <a href="https://www.aesthetics.mpg.de/institut/mitarbeiterinnen/oleg-sobchuk.html" target="_blank">Oleg Sobchuk</a><br>
             <br>
-            PhD (2026): <a href="https://www.ens.psl.eu/" target="_blank">ENS-PSL</a> & <a href="https://www.lattice.cnrs.fr/" target="_blank">Lattice lab</a> (Paris)
+            PhD (2026): <a href="https://www.ens.psl.eu/" target="_blank">ENS-PSL</a> &amp; <a href="https://www.lattice.cnrs.fr/" target="_blank">LaTTiCe lab</a> (Paris)
         </p>
       </div>
 
       <div class="portrait">
-        <a href="index.html">
-          <img src="images/jean.jpg" alt="Jean Barré" style="cursor: pointer;">
+        <a href="/">
+          <img src="/images/jean.jpg" alt="Jean Barré" style="cursor: pointer;">
         </a>
       </div>
     </div>
 
-<!-- Introduction -->
+
     <p>
       I work in <strong>Computational Literary Studies</strong>, combining literary theory with NLP and machine learning to study how narrative forms emerge, circulate, and change across large digital archives.
     </p>
@@ -73,40 +142,40 @@
     </p>
 
 
-        <!-- Download Buttons -->
+        
     <div class="download-buttons">
-      <a href="./pdfs/CV-JB.pdf" class="download-btn" target="_blank">
+      <a href="/pdfs/CV-JB.pdf" class="download-btn" target="_blank">
         📄 Download CV
       </a>
-      <a href="./pdfs/publications_list.pdf" class="download-btn" target="_blank">
+      <a href="/pdfs/publications_list.pdf" class="download-btn" target="_blank">
         📚 Download Publications List
       </a>
     </div>
 
     
     <h2></h2>
-    <!-- Social Icons -->
+    
     <div class="social-icons">
       <a href="https://scholar.google.com/citations?user=towpTGYAAAAJ&hl" target="_blank" title="Google Scholar">
-        <img src="./images/google-scholar-logo.png" alt="Google Scholar">
+        <img src="/images/google-scholar-logo.png" alt="Google Scholar">
       </a>
       <a href="https://github.com/crazyjeannot" target="_blank" title="GitHub">
-        <img src="./images/icongithub.svg" alt="GitHub">
+        <img src="/images/icongithub.svg" alt="GitHub">
       </a>
       <a href="https://cv.hal.science/jean-barre" target="_blank" title="HAL">
-        <img src="./images/hal-logo-transparent.png" alt="HAL">
+        <img src="/images/hal-logo-transparent.png" alt="HAL">
       </a>
       <a href="https://bsky.app/profile/jbarre.bsky.social" target="_blank" title="Bluesky">
-        <img src="./images/iconbluesky.svg" alt="Bluesky">
+        <img src="/images/iconbluesky.svg" alt="Bluesky">
       </a>
       <a href="https://huggingface.co/crazyjeannot" target="_blank" title="Hugging Face">
-        <img src="./images/hf_logo_bw.png" alt="Hugging Face">
+        <img src="/images/hf_logo_bw.png" alt="Hugging Face">
       </a>
     </div>
     
     <h2></h2>
 
-        <!-- Research Interests -->
+        
     <h2>Research Interests</h2>
     <div class="interests">
       <span class="interest-tag">Computational Literary Studies</span>
@@ -118,13 +187,13 @@
       <span class="interest-tag">French Literature (19th-20th c.)</span>
     </div>
         
-    <!-- Recent Updates -->
+    
     <h2>Recent Updates</h2>
     <div class="news-box">
       <div class="news-item">
-        <span class="datespan">2026/11</span> | New position! From November 1, I'm joining the
+        <span class="datespan">2026/11</span> | On 1 November I joined the
         <a href="https://www.aesthetics.mpg.de/" target="_blank">Max Planck Institute for Empirical Aesthetics</a>
-        in Frankfurt as a postdoc in Oleg Sobchuk's ERC project <em>Macroevolution of European Literature</em> (MELT)
+        in Frankfurt as a postdoc in Oleg Sobchuk&#39;s ERC project <em>Macroevolution of European Literature</em> (MELT)
       </div>
       <div class="news-item">
         <span class="datespan">2026/10</span> | Invited talk at the
@@ -141,26 +210,26 @@
       </div>
       <div class="news-item">
         <span class="datespan">2026/06</span> | Defended my PhD on June 5 at ENS Paris!<br>
-        Jury includes Marie-Ève Thérenty, Matthieu Letourneux, Evelyn Gius, Claire Barel-Moisan &amp; Ted Underwood
+        The jury included Marie-Ève Thérenty, Matthieu Letourneux, Evelyn Gius, Claire Barel-Moisan and Ted Underwood.
       </div>
     </div>
     
-    <!-- Software Projects -->
-    <h2 id="projects">Software & Projects</h2>
+    
+    <h2 id="projects">Software &amp; Projects</h2>
     
     <div class="pub-entry first">
-      <img class="newgif" src="./images/propp_logo_favicon.svg" alt="Propp_logo"><a href="https://lattice-8094.github.io/propp/" target="_blank" class="pub-link"><span class="pub-title">Propp-fr</span></a><br>
+      <img class="newgif" src="/images/propp_logo_favicon.svg" alt="Propp_logo"><a href="https://lattice-8094.github.io/propp/" target="_blank" class="pub-link"><span class="pub-title">Propp-fr</span></a><br>
       A tailored NLP pipeline for processing 19th and 20th century French literature. Adapts <a href="https://github.com/booknlp/booknlp" target="_blank">BookNLP</a> for French novels, including named entity recognition, long coreference resolution, and character attributes extraction.<br>
-      <a href="https://lattice-8094.github.io/propp/" target="_blank">Website</a> | <a href="./pdfs/2024/jcls-3924-mélanie-becquet.pdf" target="_blank">Publication</a>
+      <a href="https://lattice-8094.github.io/propp/" target="_blank">Website</a> | <a href="/pdfs/2024/jcls-3924-mélanie-becquet.pdf" target="_blank">Publication</a>
     </div>
     <div class="pub-entry">
       <img class="newgif" src="/images/books.svg" alt="New"><a href="https://doi.org/10.5281/zenodo.20233178" class="pub-link"><span class="pub-title">Refined Gallica Corpus</span></a><br>
-      A curated corpus of 11,344 French novels from Gallica (BnF's digital library), cleaned and processed for computational literary analysis. Includes metadata enrichment, OCR quality filtering, and two genre-specific sub-corpora (adventure and detective fiction).<br>
-      <a href="phd/corpus_fictions_gallica_raffine.html">Website</a> |
+      A curated corpus of 10,859 French novels from Gallica (BnF&#39;s digital library), cleaned and processed for computational literary analysis. Includes metadata enrichment, OCR quality filtering, and two genre-specific sub-corpora (adventure and detective fiction).<br>
+      <a href="/en/phd/corpus_fictions_gallica_raffine.html">Website</a> |
       <a href="https://doi.org/10.5334/johd.597">Paper</a> |
       <a href="https://doi.org/10.5281/zenodo.20233178">Zenodo</a> |      
-      <a href="phd/corpus_aventures.html">Adventure sub-corpus</a> |
-      <a href="phd/corpus_policier.html">Detective sub-corpus</a>
+      <a href="/en/phd/corpus_aventures.html">Adventure sub-corpus</a> |
+      <a href="/en/phd/corpus_policier.html">Detective sub-corpus</a>
     </div>
 
     <div class="pub-entry">
@@ -175,9 +244,9 @@
 
 
 
-        <!-- Featured Publications -->
+        
     <h2 id="detectives">Featured Publications</h2>
-    <!-- Modeling the Detective Archetype -->
+    
     <div class="pub-entry">
       <a href="https://anthology.ach.org/volumes/vol0003/modeling-construction-of-literary-archetype-case/" target="_blank" class="pub-link">
         <span class="pub-title">Modeling the Birth of a Literary Archetype: The Case of the Detective Figure in French Fiction</span>
@@ -185,18 +254,18 @@
       <strong>Barré, J.</strong> ; Seminck, O. ; Bourgois, A. ; Poibeau, T. (2025). <em>Conference on Computational Humanities Research (CHR2025).</em><br>
       <a href="https://anthology.ach.org/volumes/vol0003/modeling-construction-of-literary-archetype-case/" target="_blank">Proceedings</a> | 
       <a href="https://arxiv.org/abs/2511.00627" target="_blank">arXiv</a> | 
-      <a href="./pdfs/2025/BARRE_DETECTIVE_ARCHETYPE.pdf" target="_blank">PDF</a> |
+      <a href="/pdfs/2025/BARRE_DETECTIVE_ARCHETYPE.pdf" target="_blank">PDF</a> |
       <a href="https://github.com/lattice-8094/DETECTIVES" target="_blank">Github</a>
       <br><br>
       <iframe
-          src="./pdfs/2025/detective_clusters.html"
+          src="/pdfs/2025/detective_clusters.html"
           title="Detective clusters interactive visualization"
           class="pub-iframe"
           loading="lazy"
           style="border:none;"
           scrolling="no">
       </iframe>
-      <!--height="800" \n width="110%"-->
+      
       This figure shows all the detectives in our corpus as dots in a map built from their character embeddings—numerical fingerprints that summarize the verbs, adjectives and nouns most often used around their name in the novels. Three main clusters emerge: one brings together the early, very rational “puzzle-solver” detectives of the late 19th and early 20th century, another groups the more human, empathic investigators of the interwar and mid-century period (like Maigret), and a third contains the later hardboiled and néo-polar detectives, whose language is more physical, colloquial and tied to social violence. The fact that nearby dots tend to come from similar publication years shows that these clusters trace a historical trajectory: as the way authors write about detectives changes, their embeddings drift across the map and form these three successive generations of the archetype.
       <br><br>
       <p><strong>Cite this work</strong>
@@ -217,7 +286,7 @@
 
 
     <h2></h2>
-    <!-- Latent Structures of Intertextuality -->
+    
     <div class="pub-entry">
       <a href="https://ceur-ws.org/Vol-3834/paper97.pdf" target="_blank" class="pub-link">
         <span class="pub-title">Latent Structures of Intertextuality in French Fiction</span>
@@ -255,7 +324,7 @@
     <h2></h2>
 
 
-    <!-- Operationalizing Canonicity -->
+    
     <div class="pub-entry">
       <a href="https://doi.org/10.22148/001c.88113" target="_blank" class="pub-link">
         <span class="pub-title">Operationalizing Canonicity: A Quantitative Study of French 19th and 20th Century Literature</span>
@@ -291,7 +360,7 @@
     </div></p>
     </div>
 
-    <!-- FOOTER -->
+    
     <footer>
       (CC BY 4.0) Jean Barré — Template inspired by
       <a href="https://github.com/jonbarron/jonbarron_website" target="_blank" rel="noopener noreferrer">Jon Barron</a>
@@ -303,7 +372,7 @@
   // Dark mode - Apply immediately to prevent flash
   const body = document.body;
   const html = document.documentElement;
-  const currentTheme = localStorage.getItem('theme') || 'light';
+  const currentTheme = readTheme() || 'light';
 
   if (currentTheme === 'dark') {
     body.classList.add('dark-mode');
@@ -337,6 +406,7 @@
   // Mobile menu toggle
   mobileMenuBtn.addEventListener('click', function() {
     navLinks.classList.toggle('active');
+    this.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
     this.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
   });
 
@@ -344,6 +414,7 @@
   document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', function() {
       navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded','false');
       mobileMenuBtn.textContent = '☰';
     });
   });
@@ -357,7 +428,7 @@
     
     // Save theme preference
     const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch {}
   });
 
   // copy citation button

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective fiction — Fictions de Gallica</title>
+<meta name="description" content="Explore 601 detective novels from the Gallica corpus.">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-deep: #F5F5F5;
+  --text: #000000;
+  --text-muted: #5A5A5A;
+  --text-light: #8A8A8A;
+  --accent: #14479E;
+  --accent-light: #14479E;
+  --accent-2: #14479E;
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --red: #B3261E;
+  --blue: #14479E;
+  --gold: #767676;
+  --gold-light: #CFCFCF;
+  --border: #DCDCDC;
+  --border-light: #EDEDED;
+  --shadow: rgba(0, 0, 0, 0.07);
+  --score-high: #2F6B3C;
+  --score-mid: #8A6A2E;
+  --score-low: #8C8C8C;
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+/* Breadcrumbs */
+.breadcrumbs {
+  padding: .75rem clamp(1rem, 3vw, 1.5rem) 0;
+  color: var(--text-muted);
+  font: .8125rem/1.5 var(--font-mono);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+.breadcrumbs li + li::before {
+  content: "";
+  height: 1em;
+  border-left: 1px solid #bbb;
+  transform: skew(-18deg);
+  margin-right: .85rem;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.hero {
+  padding: 1.5rem 2rem 3rem;
+  text-align: center;
+  background: var(--bg);
+  position: relative;
+}
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  font-style: italic;
+}
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+}
+.stat-item { text-align: center; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 3rem 0; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+/* METHODO BOX */
+.methodo {
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.methodo strong { color: var(--text); }
+
+/* TABLE CONTROLS */
+.table-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.filter-select {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+}
+.result-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-left: auto;
+}
+
+/* TABLE */
+.corpus-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.corpus-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  background: var(--bg-deep);
+  border-bottom: 2px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.corpus-table thead th:hover { color: var(--accent); }
+.corpus-table thead th.sorted { color: var(--accent); }
+.corpus-table thead th .sort-arrow { font-size: 0.6rem; margin-left: 0.3rem; }
+.corpus-table tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+.corpus-table tbody tr:hover { background: rgba(166, 124, 82, 0.04); }
+.corpus-table tbody tr:last-child td { border-bottom: none; }
+.col-author {
+  font-weight: 600;
+  width: 200px;
+  font-size: 0.88rem;
+}
+.col-bio {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  width: 80px;
+}
+.col-title {
+  font-style: italic;
+  color: var(--text-muted);
+}
+.col-year {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 60px;
+  white-space: nowrap;
+  text-align: right;
+}
+.col-score {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  width: 70px;
+  text-align: right;
+  white-space: nowrap;
+}
+.col-score.placeholder { color: var(--text-light); font-weight: 300; }
+
+@media (max-width: 700px) {
+  .col-bio { display: none; }
+  .col-author { width: auto; }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.pagination button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.pagination button:hover:not(:disabled):not(.active) {
+  border-color: var(--accent); color: var(--text);
+}
+.pagination button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.pagination button:disabled { cursor: default; opacity: 0.5; }
+
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  border-top: 1px solid var(--border-light);
+  margin-top: 2rem;
+}
+footer a { color: var(--gold); text-decoration: none; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+
+/* --- neutral pass --- */
+.hero::before { display: none; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+.hero-label, .section-label, .stat-label, .nlbl, .ic, .pipeline-step .num {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  color: var(--text-light);
+}
+.stat-num, .count, .big-num, .bar-val, .bar-label, .col-year {
+  font-variant-numeric: tabular-nums;
+}
+.stat-item { margin: 0 1.25rem; }
+.author-tag, .pipeline-step, .subcorpus-card, .download-box, .dl-item,
+.chart-wrap, .corpus-table, .methodo, .citation-box { border-radius: 4px; }
+.pipeline-step:hover, .subcorpus-card:hover, .author-tag:hover { transform: none; }
+.pipeline-step:hover { border-color: var(--text); box-shadow: none; }
+.subcorpus-card:hover { box-shadow: 0 4px 16px var(--shadow); }
+
+@media (max-width: 600px) {
+  .container { padding-inline: 1rem; }
+  .hero { padding-inline: 1rem; }
+}
+
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.corpus-table .col-title, .corpus-table .col-author { overflow-wrap: anywhere; }
+.corpus-table thead th:not([data-sort]) { cursor: default; }
+@media (max-width: 600px) {
+  .search-box, .filter-select { min-width: 0; max-width: 100%; }
+  .corpus-table { min-width: 26rem; }
+  .corpus-table tbody td, .corpus-table thead th { padding-inline: .4rem; }
+  .score-legend { flex-wrap: wrap; }
+}
+</style>
+<link rel="canonical" href="https://jeanbarre.eu/en/phd/corpus_policier.html">
+
+<link rel="alternate" hreflang="en" href="https://jeanbarre.eu/en/phd/corpus_policier.html">
+
+<link rel="alternate" hreflang="fr" href="https://jeanbarre.eu/phd/corpus_policier.html">
+
+<link rel="alternate" hreflang="x-default" href="https://jeanbarre.eu/en/phd/corpus_policier.html">
+
+<style>
+.language-switch { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font: 14px/1.2 system-ui,sans-serif; }
+.language-switch .divider { opacity:.4; }
+.language-switch strong,.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:40px; }
+.language-switch a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.language-switch a:hover { color:var(--link-color,#14479e); }
+
+.corpus-top, .corpus-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.15rem; }
+.corpus-top { padding:.75rem clamp(1rem,3vw,1.5rem) 0; justify-content:space-between; }
+.corpus-top .breadcrumbs { padding:0; min-width:0; }
+.corpus-actions { margin-left:auto; }
+.other-genre { display:inline-flex; gap:.5rem; align-items:center; min-height:44px; font: .8125rem/1.5 var(--font-mono); color:var(--text-muted); text-decoration:none; }
+.other-genre:hover,.other-genre:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:.25em; }
+@media(max-width: 720px) {
+  .corpus-actions { width:100%; justify-content:space-between; }
+  .corpus-actions .language-switch { margin-left:auto; }
+}
+
+</style>
+<script>
+(() => {
+  const key = 'jb-language';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const link = document.querySelector('[data-language]');
+    if (!link) return;
+    function updateAnchor() {
+      link.href = '/phd/corpus_policier.html' + location.search + location.hash;
+    }
+    updateAnchor();
+    window.addEventListener('hashchange', updateAnchor);
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(key, link.dataset.language); } catch {}
+    });
+  });
+})();
+</script>
+</head>
+<body>
+
+<div class="corpus-top">
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  <ol>
+    <li><a href="/"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
+    <li><a href="/en/phd/corpus_fictions_gallica_raffine.html">Main corpus</a></li>
+    <li aria-current="page">Detective fiction</li>
+  </ol>
+</nav>
+  <div class="corpus-actions">
+    <a class="other-genre" href="/en/phd/corpus_aventures.html">Adventure fiction <span aria-hidden="true">→</span></a>
+    <span class="language-switch" role="group" aria-label="Language">
+  
+  
+  <strong lang="en" aria-current="true">EN</strong>
+  
+  
+  <span class="divider" aria-hidden="true">|</span>
+  <a href="/phd/corpus_policier.html" lang="fr" hreflang="fr" aria-label="Français" data-language="fr">FR</a>
+  
+</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-label fade-in">Genre collection</div>
+    <h1 class="fade-in">Detective <em>fiction</em></h1>
+    <p class="hero-sub fade-in">Supervised classification followed by corrections based on a similarity graph identified 601 detective novels in the Gallica corpus.</p>
+    <div class="stats-row fade-in">
+      <div class="stat-item">
+        <div class="stat-num">601</div>
+        <div class="stat-label">Novels identified</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1880–1930</div>
+        <div class="stat-label">Period of growth</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-label">Method</div>
+    <h2>Identifying detective fiction</h2>
+    <div class="methodo">
+      <strong>Training sample.</strong> Historical detective novels annotated in the Chapitres corpus.<br><br>
+    <strong>Classifier.</strong> A linear support vector machine uses a bag-of-words representation based on the 5,000 most frequent words.<br><br>
+    <strong>Graph-based correction.</strong> We used the same method as for adventure fiction, building a <em>k</em>-nearest neighbour graph from paragraph embeddings.<br><br>
+    <em>A future update will include genre membership scores for this collection.</em>
+    </div>
+
+    <div class="section-label" style="margin-top: 2rem;">Full list</div>
+    <h2>Browse the corpus</h2>
+
+    <div class="table-controls">
+      <input type="text" class="search-box" id="searchInput" aria-label="Search by author, title or year" placeholder="Search by author or title…">
+      <select class="filter-select" id="decadeFilter" aria-label="Decade">
+        <option value="">All decades</option>
+      </select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <div class="table-scroll" role="region" aria-label="List of novels" tabindex="0">
+    <table class="corpus-table">
+      <thead>
+        <tr>
+          <th class="col-author" data-sort="a" onclick="sortTable('a')">Author <span class="sort-arrow">▲</span></th>
+          <th class="col-bio">Dates</th>
+          <th class="col-title" data-sort="t" onclick="sortTable('t')">Title <span class="sort-arrow"></span></th>
+          <th class="col-year" data-sort="y" onclick="sortTable('y')">Year <span class="sort-arrow"></span></th>
+        </tr>
+      </thead>
+      <tbody id="corpusBody"></tbody>
+    </table>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Jean Barré · PhD thesis · September 2026 corpus</p>
+  <p><a href="/en/phd/corpus_fictions_gallica_raffine.html">Back to the main corpus</a> · <a href="/">jeanbarre.eu</a></p>
+</footer>
+
+<script>
+const CORPUS=[{"y":1876,"a":"A. Dominique","t":"Les évadés de Cayenne","b":"","s":"...","doc_uid":"HDU-05012","author_uid":"HDU-A1019"},{"y":1879,"a":"A. Matthey","t":"La revanche de Clodion","b":"1850–1930","s":"...","doc_uid":"HDU-05923","author_uid":"HDU-A2328"},{"y":1883,"a":"A. Matthey","t":"Cherchez la femme","b":"1850–1930","s":"...","doc_uid":"HDU-06779","author_uid":"HDU-A2328"},{"y":1884,"a":"A. Matthey","t":"La belle Julie","b":"1850–1930","s":"...","doc_uid":"HDU-07038","author_uid":"HDU-A2328"},{"y":1885,"a":"A. Matthey","t":"Le point noir","b":"1850–1930","s":"...","doc_uid":"HDU-07279","author_uid":"HDU-A2328"},{"y":1885,"a":"A. Matthey","t":"Le roi des mendiants","b":"1850–1930","s":"...","doc_uid":"HDU-07280","author_uid":"HDU-A2328"},{"y":1885,"a":"A. Matthey","t":"Un gendre","b":"1850–1930","s":"...","doc_uid":"HDU-07281","author_uid":"HDU-A2328"},{"y":1886,"a":"A. Matthey","t":"La fête de Saint-Rémy","b":"1850–1930","s":"...","doc_uid":"HDU-07450","author_uid":"HDU-A2328"},{"y":1915,"a":"A. Matthey","t":"A. Matthey. Le Corps d\u0027Elisa","b":"1850–1930","s":"...","doc_uid":"HDU-10363","author_uid":"HDU-A2328"},{"y":1873,"a":"Abel Quinton","t":"Un gentilhomme de 89","b":"","s":"...","doc_uid":"HDU-04684","author_uid":"HDU-A2836"},{"y":1887,"a":"Abel Richard","t":"Inconduite et travail","b":"","s":"...","doc_uid":"HDU-07687","author_uid":"HDU-A2922"},{"y":1913,"a":"Abel Sibrès","t":"Dans les ténèbres","b":"1877–1950","s":"...","doc_uid":"HDU-10293","author_uid":"HDU-A3170"},{"y":1867,"a":"Adolphe Belot","t":"Le drame de la rue de la Paix","b":"1829–1890","s":"...","doc_uid":"HDU-04051","author_uid":"HDU-A0289"},{"y":1868,"a":"Adolphe Belot","t":"Mémoires d\u0027un caissier","b":"1829–1890","s":"...","doc_uid":"HDU-04182","author_uid":"HDU-A0289"},{"y":1873,"a":"Adolphe Belot","t":"Le parricide","b":"1829–1890","s":"...","doc_uid":"HDU-04603","author_uid":"HDU-A0289"},{"y":1875,"a":"Adolphe Belot","t":"Les Mystères mondains, par Adolphe Belot","b":"1829–1890","s":"...","doc_uid":"HDU-04830","author_uid":"HDU-A0289"},{"y":1875,"a":"Adolphe Belot","t":"Une Maison centrale de femmes","b":"1829–1890","s":"...","doc_uid":"HDU-04831","author_uid":"HDU-A0289"},{"y":1876,"a":"Adolphe Belot","t":"Le secret terrible","b":"1829–1890","s":"...","doc_uid":"HDU-04975","author_uid":"HDU-A0289"},{"y":1879,"a":"Adolphe Belot","t":"La grande Florine","b":"1829–1890","s":"...","doc_uid":"HDU-05757","author_uid":"HDU-A0289"},{"y":1879,"a":"Adolphe Belot","t":"Les Étrangleurs, par Adolphe Belot","b":"1829–1890","s":"...","doc_uid":"HDU-05759","author_uid":"HDU-A0289"},{"y":1879,"a":"Adolphe Belot","t":"Mme Vitel et Mlle Lelièvre","b":"1829–1890","s":"...","doc_uid":"HDU-05760","author_uid":"HDU-A0289"},{"y":1881,"a":"Adolphe Belot","t":"Le roi des Grecs","b":"1829–1890","s":"...","doc_uid":"HDU-06232","author_uid":"HDU-A0289"},{"y":1882,"a":"Adolphe Belot","t":"Fleur-de-crime","b":"1829–1890","s":"...","doc_uid":"HDU-06440","author_uid":"HDU-A0289"},{"y":1883,"a":"Adolphe Belot","t":"Reine de beauté","b":"1829–1890","s":"...","doc_uid":"HDU-06656","author_uid":"HDU-A0289"},{"y":1885,"a":"Adolphe Belot","t":"Adulter","b":"1829–1890","s":"...","doc_uid":"HDU-07156","author_uid":"HDU-A0289"},{"y":1885,"a":"Adolphe Belot","t":"La couleuvre","b":"1829–1890","s":"...","doc_uid":"HDU-07159","author_uid":"HDU-A0289"},{"y":1885,"a":"Adolphe Belot","t":"Une affolée d\u0027amour","b":"1829–1890","s":"...","doc_uid":"HDU-07160","author_uid":"HDU-A0289"},{"y":1887,"a":"Adolphe Belot","t":"Alphonsine","b":"1829–1890","s":"...","doc_uid":"HDU-07542","author_uid":"HDU-A0289"},{"y":1890,"a":"Adolphe Belot","t":"La bouche de madame X...","b":"1829–1890","s":"...","doc_uid":"HDU-08152","author_uid":"HDU-A0289"},{"y":1891,"a":"Adolphe Belot","t":"Les étrangleurs","b":"1829–1890","s":"...","doc_uid":"HDU-08356","author_uid":"HDU-A0289"},{"y":1896,"a":"Adolphe d\u0027 Ennery","t":"Seule !","b":"1811–1899","s":"...","doc_uid":"HDU-08939","author_uid":"HDU-A1164"},{"y":1860,"a":"Adolphe de Lescure","t":"Eux et elles, histoire d\u0027un scandale, par M. de Lescure","b":"1833–1892","s":"...","doc_uid":"HDU-03087","author_uid":"HDU-A2112"},{"y":1904,"a":"Adrien Guignery","t":"La conscience du juge","b":"","s":"...","doc_uid":"HDU-09693","author_uid":"HDU-A1585"},{"y":1866,"a":"Adrien Robert","t":"Les proscrits de 93","b":"1822–1869","s":"...","doc_uid":"HDU-04003","author_uid":"HDU-A2938"},{"y":1913,"a":"Albert Cim","t":"Le gros lot","b":"1845–1924","s":"...","doc_uid":"HDU-10251","author_uid":"HDU-A0735"},{"y":1874,"a":"Albert Delpit","t":"La Vengeresse, par Albert Delpit","b":"1849–1893","s":"...","doc_uid":"HDU-04739","author_uid":"HDU-A0926"},{"y":1880,"a":"Albert Humbert","t":"Les Tribulations de Poudrevec, par A. Humbert,... 2e édition","b":"1835–1886","s":"...","doc_uid":"HDU-06110","author_uid":"HDU-A1719"},{"y":1895,"a":"Albert Laurent","t":"La bande Michelou","b":"","s":"...","doc_uid":"HDU-08833","author_uid":"HDU-A1998"},{"y":1901,"a":"Albert Savine","t":"Le crime de Corancez","b":"1859–1927","s":"...","doc_uid":"HDU-09512","author_uid":"HDU-A3114"},{"y":1854,"a":"Alexandre Dumas","t":"Catherine Blum","b":"1802–1870","s":"...","doc_uid":"HDU-02438","author_uid":"HDU-A1097"},{"y":1876,"a":"Alexis Bouvier","t":"Les créanciers de l\u0027échafaud","b":"1836–1892","s":"...","doc_uid":"HDU-04985","author_uid":"HDU-A0481"},{"y":1879,"a":"Alexis Bouvier","t":"La grande Iza","b":"1836–1892","s":"...","doc_uid":"HDU-05773","author_uid":"HDU-A0481"},{"y":1880,"a":"Alexis Bouvier","t":"Caulot le garde-chasse","b":"1836–1892","s":"...","doc_uid":"HDU-06050","author_uid":"HDU-A0481"},{"y":1880,"a":"Alexis Bouvier","t":"Mademoiselle Olympe (ancienne maison Palmyre)","b":"1836–1892","s":"...","doc_uid":"HDU-06052","author_uid":"HDU-A0481"},{"y":1881,"a":"Alexis Bouvier","t":"Mademoiselle Beau-Sourire","b":"1836–1892","s":"...","doc_uid":"HDU-06241","author_uid":"HDU-A0481"},{"y":1882,"a":"Alexis Bouvier","t":"La Bouginotte, ou Le drame de Saint-Cyr","b":"1836–1892","s":"...","doc_uid":"HDU-06451","author_uid":"HDU-A0481"},{"y":1882,"a":"Alexis Bouvier","t":"La princesse saltimbanque","b":"1836–1892","s":"...","doc_uid":"HDU-06452","author_uid":"HDU-A0481"},{"y":1883,"a":"Alexis Bouvier","t":"Le Bel Alphonse, grand roman inédit, par Alexis Bouvier","b":"1836–1892","s":"...","doc_uid":"HDU-06674","author_uid":"HDU-A0481"},{"y":1889,"a":"Alexis Bouvier","t":"Les amours de sang","b":"1836–1892","s":"...","doc_uid":"HDU-07980","author_uid":"HDU-A0481"},{"y":1903,"a":"Alexis Bouvier","t":"Bayonnette","b":"1836–1892","s":"...","doc_uid":"HDU-09611","author_uid":"HDU-A0481"},{"y":1900,"a":"Alfred Capus","t":"Qui perd gagne","b":"1858–1922","s":"...","doc_uid":"HDU-09356","author_uid":"HDU-A0603"},{"y":1887,"a":"Alfred Sirven","t":"Une gueuse","b":"","s":"...","doc_uid":"HDU-07695","author_uid":"HDU-A3187"},{"y":1866,"a":"Alfred de Bréhat","t":"Une parenté fatale, par Alfred de Bréhat","b":"1822–1866","s":"...","doc_uid":"HDU-03886","author_uid":"HDU-A0503"},{"y":1913,"a":"Alphonse Allais","t":"L\u0027affaire Blaireau","b":"1854–1905","s":"...","doc_uid":"HDU-10240","author_uid":"HDU-A0041"},{"y":1868,"a":"Alphonse Pagès","t":"Un arrêt d\u0027outre-tombe","b":"1836–1894","s":"...","doc_uid":"HDU-04248","author_uid":"HDU-A2615"},{"y":1853,"a":"Amédée Aufauvre","t":"Les Masques noirs, ou le Chirurgien de Bar-sur-Seine (1815), par M. Amédé Aufauvre","b":"1817–1864","s":"...","doc_uid":"HDU-02312","author_uid":"HDU-A0131"},{"y":1895,"a":"André Talmont","t":"Au pays des kanguroos","b":"","s":"...","doc_uid":"HDU-08892","author_uid":"HDU-A3277"},{"y":1855,"a":"Anonyme","t":"Les Misérables de Londres","b":"","s":"...","doc_uid":"HDU-02595","author_uid":""},{"y":1862,"a":"Anonyme","t":"La Femme du condamné, scène de la vie australienne, publiées par Amédée Pichot...","b":"","s":"...","doc_uid":"HDU-03424","author_uid":""},{"y":1877,"a":"Anonyme","t":"Souvenirs d\u0027un bourreau de Paris","b":"","s":"...","doc_uid":"HDU-05417","author_uid":""},{"y":1877,"a":"Anonyme","t":"Une soirée dans le monde des chats","b":"","s":"...","doc_uid":"HDU-05418","author_uid":""},{"y":1883,"a":"Anonyme","t":"Les amoureuses de Paris","b":"","s":"...","doc_uid":"HDU-06875","author_uid":""},{"y":1884,"a":"Anonyme","t":"Pommes d\u0027Eve","b":"","s":"...","doc_uid":"HDU-07142","author_uid":""},{"y":1885,"a":"Anonyme","t":"Le trésor de Monte-Cristo","b":"","s":"...","doc_uid":"HDU-07350","author_uid":""},{"y":1887,"a":"Anonyme","t":"Jeanne l\u0027alsacienne","b":"","s":"...","doc_uid":"HDU-07720","author_uid":""},{"y":1891,"a":"Anonyme","t":"Les mystères de Saint Lazare","b":"","s":"...","doc_uid":"HDU-08474","author_uid":""},{"y":1892,"a":"Anonyme","t":"Les exploits de Ravachol, l\u0027homme à la dynamite","b":"","s":"...","doc_uid":"HDU-08576","author_uid":""},{"y":1914,"a":"Anonyme","t":"Raoul Verneuil. Le Roman d\u0027un prince. Ce que femme veut","b":"","s":"...","doc_uid":"HDU-10346","author_uid":""},{"y":1881,"a":"Anthony Trollope","t":"Le cousin Henry","b":"1815–1882","s":"...","doc_uid":"HDU-06401","author_uid":"HDU-A3383"},{"y":1899,"a":"Antoine Baumann","t":"Souvenirs de magistrat","b":"1860–1925","s":"...","doc_uid":"HDU-09249","author_uid":"HDU-A0240"},{"y":1885,"a":"Antoine Mathivet","t":"L\u0027assassin de M. Le Doussat","b":"1852–1897","s":"...","doc_uid":"HDU-07278","author_uid":"HDU-A2326"},{"y":1914,"a":"Antoine Roum","t":"Le docteur Quentin","b":"","s":"...","doc_uid":"HDU-10338","author_uid":"HDU-A2998"},{"y":1906,"a":"Antonin Baratier","t":"La hache sanglante","b":"","s":"...","doc_uid":"HDU-09835","author_uid":"HDU-A0197"},{"y":1907,"a":"Antonin Baratier","t":"Le bâtard de Kervan","b":"","s":"...","doc_uid":"HDU-09902","author_uid":"HDU-A0197"},{"y":1907,"a":"Antonin Baratier","t":"Les millions de l\u0027espionne","b":"","s":"...","doc_uid":"HDU-09903","author_uid":"HDU-A0197"},{"y":1888,"a":"Armand Dubarry","t":"Une allemande","b":"1836–1910","s":"...","doc_uid":"HDU-07788","author_uid":"HDU-A1068"},{"y":1890,"a":"Armand Dubarry","t":"Service des moeurs","b":"1836–1910","s":"...","doc_uid":"HDU-08198","author_uid":"HDU-A1068"},{"y":1898,"a":"Armand Dubarry","t":"Les déséquilibrés de l\u0027amour","b":"1836–1910","s":"...","doc_uid":"HDU-09165","author_uid":"HDU-A1068"},{"y":1898,"a":"Armand Grébauval","t":"Le gabelou","b":"1864–1913","s":"...","doc_uid":"HDU-09182","author_uid":"HDU-A1545"},{"y":1880,"a":"Arnold Mortier","t":"Le monstre amoureux","b":"1843–1885","s":"...","doc_uid":"HDU-06145","author_uid":"HDU-A2495"},{"y":1926,"a":"Arnould Galopin","t":"La ténébreuse affaire de Green-Park","b":"1863–1934","s":"...","doc_uid":"HDU-10769","author_uid":"HDU-A1370"},{"y":1928,"a":"Arnould Galopin","t":"Le bacille","b":"1863–1934","s":"...","doc_uid":"HDU-10878","author_uid":"HDU-A1370"},{"y":1934,"a":"Arnould Galopin","t":"Le petit détective","b":"1863–1934","s":"...","doc_uid":"HDU-11069","author_uid":"HDU-A1370"},{"y":1912,"a":"Arthur Bernède","t":"Les amours d\u0027un petit soldat","b":"1871–1937","s":"...","doc_uid":"HDU-10181","author_uid":"HDU-A0315"},{"y":1925,"a":"Arthur Bernède","t":"Arthur Bernède et Louis Feuillade. Les Nouveaux exploits de Judex, grand roman dramatique abondamment illustr…","b":"1871–1937","s":"...","doc_uid":"HDU-10679","author_uid":"HDU-A0315"},{"y":1928,"a":"Arthur Bernède","t":"Les Nouveaux exploits de Chantecoq. La Maison hantée","b":"1871–1937","s":"...","doc_uid":"HDU-10870","author_uid":"HDU-A0315"},{"y":1913,"a":"Arthur Conan Doyle","t":"Premières aventures de Sherlock Holmes...","b":"1859–1930","s":"...","doc_uid":"HDU-10259","author_uid":"HDU-A1030"},{"y":1930,"a":"Arthur Conan Doyle","t":"Nouveaux exploits de Sherlock Holmes","b":"1859–1930","s":"...","doc_uid":"HDU-10951","author_uid":"HDU-A1030"},{"y":1948,"a":"Arthur Conan Doyle","t":"La Vallée de la Peur, traduit de l\u0027anglais par Lucien Maricourt","b":"1859–1930","s":"...","doc_uid":"HDU-11217","author_uid":"HDU-A1030"},{"y":1888,"a":"Auguste Dumont","t":"La cartomancienne","b":"1843–1885","s":"...","doc_uid":"HDU-07790","author_uid":"HDU-A1104"},{"y":1897,"a":"Auguste Geoffroy","t":"La tueuse d\u0027enfants","b":"","s":"...","doc_uid":"HDU-09057","author_uid":"HDU-A1420"},{"y":1829,"a":"Auguste Ricard","t":"Le chauffeur , par Auguste Ricard","b":"1768–1834","s":"...","doc_uid":"HDU-00841","author_uid":"HDU-A2916"},{"y":1867,"a":"Aurélien Scholl","t":"Les nouveaux mystères de Paris","b":"1833–1902","s":"...","doc_uid":"HDU-04143","author_uid":"HDU-A3124"},{"y":1894,"a":"B. Guyot","t":"Amours de prince, d\u0027après Autour du trône du romancier russe Papow... [2e édition.]","b":"","s":"...","doc_uid":"HDU-08724","author_uid":"HDU-A1601"},{"y":1882,"a":"Camille Bonheur","t":"Le roi du crime Luro, Véloce et Cie,","b":"","s":"...","doc_uid":"HDU-06446","author_uid":"HDU-A0417"},{"y":1880,"a":"Camille Debans","t":"La peau du mort","b":"1832–1919","s":"...","doc_uid":"HDU-06075","author_uid":"HDU-A0885"},{"y":1885,"a":"Camille Debans","t":"Les pudeurs de Martha","b":"1832–1919","s":"...","doc_uid":"HDU-07200","author_uid":"HDU-A0885"},{"y":1884,"a":"Camille Déa","t":"Les crimes de la rousse","b":"","s":"...","doc_uid":"HDU-06960","author_uid":"HDU-A0884"},{"y":1926,"a":"Captain Hidden","t":"Rio Mix","b":"1862–1939","s":"...","doc_uid":"HDU-10775","author_uid":"HDU-A1675"},{"y":1878,"a":"Carl Georg Fullborn","t":"La muette de Portici ou Le soulèvement de Naples","b":"","s":"...","doc_uid":"HDU-05538","author_uid":"HDU-A1349"},{"y":1860,"a":"Charles Barbara","t":"L\u0027assassinat du Pont-Rouge","b":"1822–1886","s":"...","doc_uid":"HDU-03012","author_uid":"HDU-A0199"},{"y":1897,"a":"Charles Buet","t":"Acquitté !","b":"1846–1897","s":"...","doc_uid":"HDU-09030","author_uid":"HDU-A0547"},{"y":1879,"a":"Charles Deslys","t":"Le serment de Madeleine","b":"1821–1885","s":"...","doc_uid":"HDU-05811","author_uid":"HDU-A0972"},{"y":1916,"a":"Charles Dodeman","t":"La bombe silencieuse","b":"1873–1934","s":"...","doc_uid":"HDU-10380","author_uid":"HDU-A1009"},{"y":1915,"a":"Charles Esquier","t":"Amant et juge","b":"1871–1931","s":"...","doc_uid":"HDU-10348","author_uid":"HDU-A1179"},{"y":1877,"a":"Charles Guy","t":"Scènes de la vie rustique","b":"","s":"...","doc_uid":"HDU-05279","author_uid":"HDU-A1603"},{"y":1863,"a":"Charles Guénot","t":"Les empoisonneurs","b":"1833–?","s":"...","doc_uid":"HDU-03493","author_uid":"HDU-A1568"},{"y":1880,"a":"Charles Leroy","t":"Les S\u0027crongnieugnieu du colonel Ramollot","b":"1816–1879","s":"...","doc_uid":"HDU-06121","author_uid":"HDU-A2108"},{"y":1883,"a":"Charles Leroy","t":"Le colonel Ramollot","b":"1816–1879","s":"...","doc_uid":"HDU-06763","author_uid":"HDU-A2108"},{"y":1887,"a":"Charles Leroy","t":"Les malheurs du capitaine Lorgnegrut","b":"1816–1879","s":"...","doc_uid":"HDU-07639","author_uid":"HDU-A2108"},{"y":1873,"a":"Charles Monselet","t":"Les Mystères du boulevard des Invalides, par Charles Monselet","b":"1825–1888","s":"...","doc_uid":"HDU-04665","author_uid":"HDU-A2446"},{"y":1949,"a":"Charles Mérouvel","t":"Enfin vengée !","b":"1832–1920","s":"...","doc_uid":"HDU-11236","author_uid":"HDU-A2381"},{"y":1938,"a":"Charles Quinel","t":"Le cavalier blanc","b":"1868–1942","s":"...","doc_uid":"HDU-11150","author_uid":"HDU-A2833"},{"y":1925,"a":"Charles Vayre","t":"Ch. Vayre et R. Florigni. L\u0027Aviateur masqué. Grand roman dramatique illustré par les photographies du film Pa…","b":"1873–1941","s":"...","doc_uid":"HDU-10733","author_uid":"HDU-A3444"},{"y":1837,"a":"Charles-Victor d\u0027 Arlincourt","t":"La Estrangera, o la Muger misteriosa, por el vizconde de Arlincourt,...","b":"1788–1856","s":"...","doc_uid":"HDU-01294","author_uid":"HDU-A0091"},{"y":1898,"a":"Claire-Julie de Nanteuil","t":"Monnaie de singe","b":"1834–1897","s":"...","doc_uid":"HDU-09213","author_uid":"HDU-A2533"},{"y":1938,"a":"Claude Renaudy","t":"L\u0027homme en gris","b":"1904–1943","s":"...","doc_uid":"HDU-11152","author_uid":"HDU-A2891"},{"y":1932,"a":"Claude Syrvall","t":"La fiancée du bandit corse","b":"1865–1943","s":"...","doc_uid":"HDU-11030","author_uid":"HDU-A3271"},{"y":1869,"a":"Claude Vignon","t":"Un naufrage parisien, par Claude Vignon","b":"1828–1888","s":"...","doc_uid":"HDU-04410","author_uid":"HDU-A3491"},{"y":1875,"a":"Claude Vignon","t":"Élisabeth Verdier, par Claude Vignon","b":"1828–1888","s":"...","doc_uid":"HDU-04941","author_uid":"HDU-A3491"},{"y":1878,"a":"Clémence Altemer","t":"Le Complice, par René de Camors (Mme Clémence Altemer)","b":"","s":"...","doc_uid":"HDU-05430","author_uid":"HDU-A0050"},{"y":1878,"a":"Constant Guéroult","t":"La tabatière de M. Lubin","b":"1814–1882","s":"...","doc_uid":"HDU-05562","author_uid":"HDU-A1576"},{"y":1880,"a":"Constant Guéroult","t":"La bande à Fifi Vollard","b":"1814–1882","s":"...","doc_uid":"HDU-06104","author_uid":"HDU-A1576"},{"y":1884,"a":"Constant Guéroult","t":"L\u0027affaire de la rue du Temple","b":"1814–1882","s":"...","doc_uid":"HDU-06988","author_uid":"HDU-A1576"},{"y":1905,"a":"Delphi Fabrice","t":"Nuit montmartroise","b":"1877–1937","s":"...","doc_uid":"HDU-09770","author_uid":"HDU-A1203"},{"y":1898,"a":"E Grand","t":"Théâtre du Châtelet. La maison du baigneur","b":"","s":"...","doc_uid":"HDU-09180","author_uid":"HDU-A1533"},{"y":1927,"a":"E. M. Laumann","t":"L\u0027Enfant de Paris, roman","b":"1862–1928","s":"...","doc_uid":"HDU-10844","author_uid":"HDU-A1990"},{"y":1897,"a":"Edgar Allan Poe","t":"Quinze histoires d\u0027Edgar Poe","b":"1809–1849","s":"...","doc_uid":"HDU-09108","author_uid":"HDU-A2745"},{"y":1904,"a":"Edgar Allan Poe","t":"Le système du docteur Goudron et du professeur Plume","b":"1809–1849","s":"...","doc_uid":"HDU-09726","author_uid":"HDU-A2745"},{"y":1925,"a":"Edgar Allan Poe","t":"Les plus beaux contes","b":"1809–1849","s":"...","doc_uid":"HDU-10722","author_uid":"HDU-A2745"},{"y":1882,"a":"Edgar Monteil","t":"Rochefière","b":"1845–1926","s":"...","doc_uid":"HDU-06558","author_uid":"HDU-A2455"},{"y":1889,"a":"Edgar Monteil","t":"Jean des Galères","b":"1845–1926","s":"...","doc_uid":"HDU-08068","author_uid":"HDU-A2455"},{"y":1931,"a":"Edgar Wallace","t":"Le faussaire","b":"1875–1932","s":"...","doc_uid":"HDU-11004","author_uid":"HDU-A3560"},{"y":1856,"a":"Edmond About","t":"Les mariages de Paris","b":"1828–1885","s":"...","doc_uid":"HDU-02596","author_uid":"HDU-A0003"},{"y":1882,"a":"Edmond Auguste Texier","t":"L\u0027inconnue","b":"1815–1887","s":"...","doc_uid":"HDU-06615","author_uid":"HDU-A3304"},{"y":1913,"a":"Edmond Coz","t":"La faute d\u0027autrui","b":"1854–1923","s":"...","doc_uid":"HDU-10253","author_uid":"HDU-A0814"},{"y":1901,"a":"Edmond Deschaumes","t":"L\u0027auteur mondain","b":"1856–1916","s":"...","doc_uid":"HDU-09461","author_uid":"HDU-A0966"},{"y":1939,"a":"Edward Phillips Oppenheim","t":"La Tour hantée, roman policier traduit de l\u0027anglais par Mme Jacques Lamolle","b":"1866–1946","s":"...","doc_uid":"HDU-11167","author_uid":"HDU-A2602"},{"y":1864,"a":"Ernest Boissières","t":"Un crime inconnu","b":"","s":"...","doc_uid":"HDU-03577","author_uid":"HDU-A0407"},{"y":1867,"a":"Ernest Capendu","t":"Le Joug de l\u0027aigle, roman historique, par Ernest Capendu","b":"1825–1868","s":"...","doc_uid":"HDU-04060","author_uid":"HDU-A0601"},{"y":1874,"a":"Ernest Capendu","t":"Bibi-Tapin (2e série du Tambour de la 32e), par Ernest Capendu","b":"1825–1868","s":"...","doc_uid":"HDU-04726","author_uid":"HDU-A0601"},{"y":1877,"a":"Ernest Daudet","t":"Le crime de Jean Malory","b":"1837–1921","s":"...","doc_uid":"HDU-05224","author_uid":"HDU-A0872"},{"y":1875,"a":"Ernest Hupin","t":"Au temps du muguet","b":"1849–?","s":"...","doc_uid":"HDU-04877","author_uid":"HDU-A1724"},{"y":1932,"a":"Etienne de Riche","t":"Un jour d\u0027orage","b":"1875–1950","s":"...","doc_uid":"HDU-11027","author_uid":"HDU-A2930"},{"y":1871,"a":"Eugenie Marlitt","t":"Élisabeth aux cheveux d\u0027or, par E. Marlitt, traduit de l\u0027allemand par Mme Emmeline Raymond","b":"1825–1887","s":"...","doc_uid":"HDU-04490","author_uid":"HDU-A2284"},{"y":1878,"a":"Eugène Berthoud","t":"Le cousin du diable","b":"1828–1872","s":"...","doc_uid":"HDU-05453","author_uid":"HDU-A0325"},{"y":1886,"a":"Eugène Carré","t":"La ceinture de chasteté","b":"","s":"...","doc_uid":"HDU-07374","author_uid":"HDU-A0618"},{"y":1874,"a":"Eugène Chavette","t":"Défunt Brichet","b":"1827–1902","s":"...","doc_uid":"HDU-04728","author_uid":"HDU-A0704"},{"y":1874,"a":"Eugène Chavette","t":"L\u0027héritage d\u0027un pique-assiette","b":"1827–1902","s":"...","doc_uid":"HDU-04730","author_uid":"HDU-A0704"},{"y":1875,"a":"Eugène Chavette","t":"La Chambre du crime, par Eugène Chavette","b":"1827–1902","s":"...","doc_uid":"HDU-04845","author_uid":"HDU-A0704"},{"y":1878,"a":"Eugène Chavette","t":"La recherche d\u0027un pourquoi","b":"1827–1902","s":"...","doc_uid":"HDU-05476","author_uid":"HDU-A0704"},{"y":1881,"a":"Eugène Chavette","t":"Le comte Omnibus","b":"1827–1902","s":"...","doc_uid":"HDU-06253","author_uid":"HDU-A0704"},{"y":1881,"a":"Eugène Chavette","t":"Un notaire en fuite","b":"1827–1902","s":"...","doc_uid":"HDU-06254","author_uid":"HDU-A0704"},{"y":1882,"a":"Eugène Chavette","t":"La bande de la belle Alliette","b":"1827–1902","s":"...","doc_uid":"HDU-06462","author_uid":"HDU-A0704"},{"y":1886,"a":"Eugène Chavette","t":"Si j\u0027étais riche !","b":"1827–1902","s":"...","doc_uid":"HDU-07379","author_uid":"HDU-A0704"},{"y":1898,"a":"Eugène Chavette","t":"Le saucisson à pattes","b":"1827–1902","s":"...","doc_uid":"HDU-09154","author_uid":"HDU-A0704"},{"y":1874,"a":"Eugène Deligny","t":"Les Cabotins, par Eugène Deligny","b":"1816–1881","s":"...","doc_uid":"HDU-04737","author_uid":"HDU-A0918"},{"y":1865,"a":"Eugène Moret","t":"Le Médecin des femmes, par Jules Rouquette et Eugène Moret","b":"1835–1890","s":"...","doc_uid":"HDU-03808","author_uid":"HDU-A2483"},{"y":1876,"a":"Eugène Moret","t":"La grande criminelle","b":"1835–1890","s":"...","doc_uid":"HDU-05088","author_uid":"HDU-A2483"},{"y":1884,"a":"Eugène Vachette","t":"Le saucisson à pattes","b":"1827–1902","s":"...","doc_uid":"HDU-07126","author_uid":"HDU-A3401"},{"y":1906,"a":"Fergus Hume","t":"Miss Méphistophélès","b":"1856–1932","s":"...","doc_uid":"HDU-09858","author_uid":"HDU-A1721"},{"y":1914,"a":"Fergus Hume","t":"Le mystère d\u0027un hansom cab (Melbourne, Australie)","b":"1856–1932","s":"...","doc_uid":"HDU-10324","author_uid":"HDU-A1721"},{"y":1900,"a":"Fernand Lafargue","t":"Les ciseaux d\u0027or","b":"1856–1903","s":"...","doc_uid":"HDU-09386","author_uid":"HDU-A1933"},{"y":1907,"a":"Fernand Lafargue","t":"Dette d\u0027honneur","b":"1856–1903","s":"...","doc_uid":"HDU-09936","author_uid":"HDU-A1933"},{"y":1890,"a":"Fortuné Du-Boisgob","t":"Le Chêne Capitaine","b":"1821–1891","s":"...","doc_uid":"HDU-08194","author_uid":"HDU-A1046"},{"y":1886,"a":"François Oswald","t":"Jeu mortel","b":"1839–1894","s":"...","doc_uid":"HDU-07472","author_uid":"HDU-A2608"},{"y":1936,"a":"François Poncetton","t":"Les fantômes d\u0027Ardentes","b":"1877–1950","s":"...","doc_uid":"HDU-11116","author_uid":"HDU-A2761"},{"y":1937,"a":"François Poncetton","t":"Le sou d\u0027or","b":"1877–1950","s":"...","doc_uid":"HDU-11131","author_uid":"HDU-A2761"},{"y":1874,"a":"Friedrich Gerstäcker","t":"Les voleurs de chevaux","b":"1816–1872","s":"...","doc_uid":"HDU-04753","author_uid":"HDU-A1437"},{"y":1876,"a":"Friedrich Gerstäcker","t":"Les pirates du Mississippi","b":"1816–1872","s":"...","doc_uid":"HDU-05044","author_uid":"HDU-A1437"},{"y":1843,"a":"Frédéric Soulié","t":"Le Château des Pyrénées","b":"1800–1847","s":"...","doc_uid":"HDU-01737","author_uid":"HDU-A3210"},{"y":1858,"a":"Frédéric Soulié","t":"Si jeunesse savait, si vieillesse pouvait, par Frédéric Soulié","b":"1800–1847","s":"...","doc_uid":"HDU-02877","author_uid":"HDU-A3210"},{"y":1870,"a":"Frédéric Soulié","t":"Le Lion amoureux. La Femme d\u0027un Russe. Les Drames invisibles. Marguerite Lambrun. L\u0027Art de dire non. Le Bas-B…","b":"1800–1847","s":"...","doc_uid":"HDU-04459","author_uid":"HDU-A3210"},{"y":1927,"a":"Frédéric Soulié","t":"Le Sacrifice d\u0027Eulalie Pontois","b":"1800–1847","s":"...","doc_uid":"HDU-10857","author_uid":"HDU-A3210"},{"y":1830,"a":"Frédéric de Castillon","t":"La maîtresse et la femme mariée , par Frédéric de Castillon","b":"1747–1814","s":"...","doc_uid":"HDU-00866","author_uid":"HDU-A0633"},{"y":1925,"a":"Félicien Champsaur","t":"Tuer les vieux, jouir !","b":"1858–1934","s":"...","doc_uid":"HDU-10686","author_uid":"HDU-A0669"},{"y":1850,"a":"Félix Deriège","t":"Les mystères de Rome","b":"1810–1872","s":"...","doc_uid":"HDU-02136","author_uid":"HDU-A0950"},{"y":1905,"a":"Félix Duquesnel","t":"Le mystère de Gaude","b":"1832–1915","s":"...","doc_uid":"HDU-09768","author_uid":"HDU-A1119"},{"y":1913,"a":"Gaspard de Weede","t":"Haine ou amour","b":"1857–1940","s":"...","doc_uid":"HDU-10296","author_uid":"HDU-A3572"},{"y":1926,"a":"Gaspard de Weede","t":"L\u0027assassin double","b":"1857–1940","s":"...","doc_uid":"HDU-10807","author_uid":"HDU-A3572"},{"y":1884,"a":"Gaston Bergeret","t":"Dans le monde officiel","b":"1840–1921","s":"...","doc_uid":"HDU-06900","author_uid":"HDU-A0302"},{"y":1912,"a":"Gaston Leroux","t":"Balaoo","b":"1854–1942","s":"...","doc_uid":"HDU-10213","author_uid":"HDU-A2103"},{"y":1932,"a":"Gaston Leroux","t":"Le mystère de la chambre jaune","b":"1854–1942","s":"...","doc_uid":"HDU-11020","author_uid":"HDU-A2103"},{"y":1948,"a":"Gaston Leroux","t":"Chéri-Bibi et Cécily","b":"1854–1942","s":"...","doc_uid":"HDU-11220","author_uid":"HDU-A2103"},{"y":1846,"a":"George Sand","t":"Teverino","b":"1804–1876","s":"...","doc_uid":"HDU-01970","author_uid":"HDU-A3089"},{"y":1866,"a":"George W. M. Reynolds","t":"Les mystères de la cour de Londres","b":"1814–1879","s":"...","doc_uid":"HDU-04001","author_uid":"HDU-A2910"},{"y":1946,"a":"Georges Bernanos","t":"Nouvelle histoire de Mouchette","b":"1888–1948","s":"...","doc_uid":"HDU-11189","author_uid":"HDU-A0306"},{"y":1886,"a":"Georges Duval","t":"Le tonnelier","b":"1847–1919","s":"...","doc_uid":"HDU-07401","author_uid":"HDU-A1134"},{"y":1875,"a":"Georges Fath","t":"Perdus au milieu de Paris","b":"1818–1900","s":"...","doc_uid":"HDU-04860","author_uid":"HDU-A1216"},{"y":1885,"a":"Georges Grison","t":"13, rue des Chantres (au 2e étage), célérité et discrétion, roman parisien","b":"1841–1928","s":"...","doc_uid":"HDU-07232","author_uid":"HDU-A1556"},{"y":1928,"a":"Georges Grison","t":"Épouse quand même, roman sentimental inédit, par Georges Grison","b":"1841–1928","s":"...","doc_uid":"HDU-10880","author_uid":"HDU-A1556"},{"y":1902,"a":"Georges Hohrod","t":"Le Roman d\u0027un rallié","b":"1863–1937","s":"...","doc_uid":"HDU-09564","author_uid":"HDU-A1689"},{"y":1911,"a":"Georges Maldague","t":"La Boscotte","b":"1857–1938","s":"...","doc_uid":"HDU-10160","author_uid":"HDU-A2234"},{"y":1883,"a":"Georges Pradel","t":"L\u0027oeillet bleu","b":"1840–1908","s":"...","doc_uid":"HDU-06815","author_uid":"HDU-A2789"},{"y":1887,"a":"Georges Pradel","t":"Les baisers du monstre","b":"1840–1908","s":"...","doc_uid":"HDU-07683","author_uid":"HDU-A2789"},{"y":1888,"a":"Georges Pradel","t":"L\u0027écaillère","b":"1840–1908","s":"...","doc_uid":"HDU-07904","author_uid":"HDU-A2789"},{"y":1905,"a":"Georges Pradel","t":"L\u0027oeil-de-tigre","b":"1840–1908","s":"...","doc_uid":"HDU-09811","author_uid":"HDU-A2789"},{"y":1932,"a":"Georges Steff","t":"Fleur de Paname","b":"1876–1949","s":"...","doc_uid":"HDU-11029","author_uid":"HDU-A3234"},{"y":1937,"a":"Georges Steff","t":"La tigresse amoureuse","b":"1876–1949","s":"...","doc_uid":"HDU-11135","author_uid":"HDU-A3234"},{"y":1938,"a":"Georges Steff","t":"L\u0027opale au charme mortel","b":"1876–1949","s":"...","doc_uid":"HDU-11155","author_uid":"HDU-A3234"},{"y":1933,"a":"Georges Trombert","t":"Le speaker mystérieux","b":"1874–1949","s":"...","doc_uid":"HDU-11057","author_uid":"HDU-A3385"},{"y":1934,"a":"Georges Trombert","t":"La chance du pendu","b":"1874–1949","s":"...","doc_uid":"HDU-11083","author_uid":"HDU-A3385"},{"y":1935,"a":"Georges Trombert","t":"Un crime au palais d\u0027hiver","b":"1874–1949","s":"...","doc_uid":"HDU-11105","author_uid":"HDU-A3385"},{"y":1936,"a":"Georges Trombert","t":"Sous la griffe de la mort","b":"1874–1949","s":"...","doc_uid":"HDU-11118","author_uid":"HDU-A3385"},{"y":1946,"a":"Georges Trombert","t":"L\u0027atome complice","b":"1874–1949","s":"...","doc_uid":"HDU-11197","author_uid":"HDU-A3385"},{"y":1946,"a":"Georges Trombert","t":"Paris 148 K","b":"1874–1949","s":"...","doc_uid":"HDU-11198","author_uid":"HDU-A3385"},{"y":1876,"a":"Georges Vautier","t":"Le crime du substitut","b":"1842–1911","s":"...","doc_uid":"HDU-05150","author_uid":"HDU-A3442"},{"y":1911,"a":"Georges de Labruyère","t":"Chantereine","b":"1856–1920","s":"...","doc_uid":"HDU-10153","author_uid":"HDU-A1915"},{"y":1867,"a":"Gustave Aimard","t":"Le Comte de Warrens","b":"1818–1883","s":"...","doc_uid":"HDU-04040","author_uid":"HDU-A0022"},{"y":1876,"a":"Gustave Aimard","t":"Les invisibles de Paris","b":"1818–1883","s":"...","doc_uid":"HDU-04959","author_uid":"HDU-A0022"},{"y":1877,"a":"Gustave Aimard","t":"Le baron Frédérick","b":"1818–1883","s":"...","doc_uid":"HDU-05172","author_uid":"HDU-A0022"},{"y":1882,"a":"Gustave Cane","t":"Le Crime de Clamart. (2e édition.)","b":"1846–1908","s":"...","doc_uid":"HDU-06457","author_uid":"HDU-A0590"},{"y":1900,"a":"Gustave Toudouze","t":"Le mystère de la Chauve-souris","b":"1847–1904","s":"...","doc_uid":"HDU-09423","author_uid":"HDU-A3361"},{"y":1888,"a":"Gyp","t":"Pour ne pas l\u0027être ?...","b":"1849–1932","s":"...","doc_uid":"HDU-07812","author_uid":"HDU-A1607"},{"y":1915,"a":"Gyp","t":"Geneviève","b":"1849–1932","s":"...","doc_uid":"HDU-10355","author_uid":"HDU-A1607"},{"y":1891,"a":"Hector-de Montperreu","t":"Mariée en blanc","b":"1850–1917","s":"...","doc_uid":"HDU-08428","author_uid":"HDU-A2470"},{"y":1898,"a":"Henri Allais","t":"Histoires pénales","b":"1856–1905","s":"...","doc_uid":"HDU-09141","author_uid":"HDU-A0042"},{"y":1883,"a":"Henri Chabrillat","t":"Les amours d\u0027une millionnaire","b":"1841–1893","s":"...","doc_uid":"HDU-06684","author_uid":"HDU-A0659"},{"y":1890,"a":"Henri Demesse","t":"Une fille de marbre","b":"1854–1908","s":"...","doc_uid":"HDU-08187","author_uid":"HDU-A0934"},{"y":1892,"a":"Henri Demesse","t":"La petite orpheline","b":"1854–1908","s":"...","doc_uid":"HDU-08506","author_uid":"HDU-A0934"},{"y":1895,"a":"Henri Demesse","t":"La dame blonde","b":"1854–1908","s":"...","doc_uid":"HDU-08798","author_uid":"HDU-A0934"},{"y":1897,"a":"Henri Demesse","t":"L\u0027enfant de la morte","b":"1854–1908","s":"...","doc_uid":"HDU-09039","author_uid":"HDU-A0934"},{"y":1897,"a":"Henri Demesse","t":"Les drames de la famille","b":"1854–1908","s":"...","doc_uid":"HDU-09040","author_uid":"HDU-A0934"},{"y":1908,"a":"Henri Germain","t":"La Belle Louison","b":"1824–1905","s":"...","doc_uid":"HDU-09994","author_uid":"HDU-A1433"},{"y":1911,"a":"Henri Germain","t":"Le Calvaire d\u0027Yvonne, roman","b":"1824–1905","s":"...","doc_uid":"HDU-10142","author_uid":"HDU-A1433"},{"y":1929,"a":"Henri Jeanne","t":"Trois ombres sur Paris","b":"1877–1947","s":"...","doc_uid":"HDU-10918","author_uid":"HDU-A1765"},{"y":1932,"a":"Henri Jeanne","t":"Jean de La Tardoire. Pour deux beaux yeux","b":"1912–1992","s":"...","doc_uid":"HDU-11018","author_uid":"HDU-A1766"},{"y":1933,"a":"Henri Jeanne","t":"H. J. Magog. Le Visage à la fenêtre","b":"1912–1992","s":"...","doc_uid":"HDU-11043","author_uid":"HDU-A1766"},{"y":1934,"a":"Henri Jeanne","t":"H.-J. Magog. La Marianne de Paris","b":"1912–1992","s":"...","doc_uid":"HDU-11074","author_uid":"HDU-A1766"},{"y":1937,"a":"Henri Jeanne","t":"H.-J. Magog. Un coeur masqué","b":"1912–1992","s":"...","doc_uid":"HDU-11126","author_uid":"HDU-A1766"},{"y":1881,"a":"Henri Rochefort","t":"Mademoiselle Bismarck","b":"1831–1913","s":"...","doc_uid":"HDU-06371","author_uid":"HDU-A2946"},{"y":1887,"a":"Henri Tessier","t":"La marée rouge","b":"","s":"...","doc_uid":"HDU-07699","author_uid":"HDU-A3298"},{"y":1861,"a":"Henri de Lacretelle","t":"La Poste aux chevaux, par Henri de Lacretelle","b":"1815–1899","s":"...","doc_uid":"HDU-03218","author_uid":"HDU-A1922"},{"y":1927,"a":"Henri de Testard","t":"Conchita, farouche amante","b":"","s":"...","doc_uid":"HDU-10859","author_uid":"HDU-A3300"},{"y":1936,"a":"Henri-Jeanne Magog","t":"Le roi des dandys","b":"1877–1947","s":"...","doc_uid":"HDU-11113","author_uid":"HDU-A2216"},{"y":1874,"a":"Henriette de Witt","t":"Une soeur, par Mme de Witt, née Guizot. Ouvrage illustré de 65 vignettes par Émile Bayard","b":"1829–1908","s":"...","doc_uid":"HDU-04811","author_uid":"HDU-A3597"},{"y":1837,"a":"Henriette-Étiennette-Fanny Reybaud","t":"Deux à deux","b":"1802–1870","s":"...","doc_uid":"HDU-01334","author_uid":"HDU-A2907"},{"y":1875,"a":"Henry Cauvain","t":"Maximilien Heller","b":"1847–1899","s":"...","doc_uid":"HDU-04839","author_uid":"HDU-A0639"},{"y":1882,"a":"Henry Cauvain","t":"Un cas de folie","b":"1847–1899","s":"...","doc_uid":"HDU-06460","author_uid":"HDU-A0639"},{"y":1918,"a":"Henry de Chazel","t":"Nénette et Rintintin","b":"","s":"...","doc_uid":"HDU-10421","author_uid":"HDU-A0705"},{"y":1906,"a":"Henry de Graffigny","t":"Manuel pratique du conducteur d\u0027automobiles","b":"1863–1934","s":"...","doc_uid":"HDU-09855","author_uid":"HDU-A1522"},{"y":1912,"a":"Henry de Graffigny","t":"Le menuisier amateur","b":"1863–1934","s":"...","doc_uid":"HDU-10198","author_uid":"HDU-A1522"},{"y":1857,"a":"Henry de Kock","t":"Le médecin des voleurs ou Paris en 1780","b":"1819–1892","s":"...","doc_uid":"HDU-02740","author_uid":"HDU-A1845"},{"y":1867,"a":"Henry de Kock","t":"Les trois luronnes","b":"1819–1892","s":"...","doc_uid":"HDU-04097","author_uid":"HDU-A1845"},{"y":1884,"a":"Henry de Kock","t":"Les treize nuits de Jane","b":"1819–1892","s":"...","doc_uid":"HDU-07006","author_uid":"HDU-A1845"},{"y":1890,"a":"Hippolyte Gautier","t":"En se cherchant","b":"1835–1927","s":"...","doc_uid":"HDU-08212","author_uid":"HDU-A1397"},{"y":1879,"a":"Hippolyte Ruy","t":"Les chevaliers du Crucifix, grand roman contemporain...","b":"","s":"...","doc_uid":"HDU-05982","author_uid":"HDU-A3028"},{"y":1842,"a":"Honoré de Balzac","t":"Une ténébreuse affaire","b":"1799–1850","s":"...","doc_uid":"HDU-01619","author_uid":"HDU-A0188"},{"y":1847,"a":"Honoré de Balzac","t":"La dernière incarnation de Vautrin","b":"1799–1850","s":"...","doc_uid":"HDU-01997","author_uid":"HDU-A0188"},{"y":1899,"a":"Honoré de Balzac","t":"Tony sans soin","b":"1799–1850","s":"...","doc_uid":"HDU-09248","author_uid":"HDU-A0188"},{"y":1913,"a":"J. de Neyrac","t":"Le roman de l\u0027infidèle","b":"","s":"...","doc_uid":"HDU-10284","author_uid":"HDU-A2554"},{"y":1913,"a":"Jacques Desvosges","t":"Le sommeil qui tue","b":"","s":"...","doc_uid":"HDU-10258","author_uid":"HDU-A0985"},{"y":1917,"a":"Jacques Dreux","t":"Le coeur brisé","b":"","s":"...","doc_uid":"HDU-10404","author_uid":"HDU-A1034"},{"y":1930,"a":"James Oliver Curwood","t":"Le piège d\u0027or","b":"1878–1927","s":"...","doc_uid":"HDU-10949","author_uid":"HDU-A0839"},{"y":1882,"a":"Jean Bruno","t":"Le prince choucroute","b":"1786–1832","s":"...","doc_uid":"HDU-06453","author_uid":"HDU-A0539"},{"y":1888,"a":"Jean Bruno","t":"Les reptiles prussiens en France","b":"1786–1832","s":"...","doc_uid":"HDU-07757","author_uid":"HDU-A0539"},{"y":1899,"a":"Jean Guétary","t":"Les Compagnons de l\u0027alliance","b":"1850–?","s":"...","doc_uid":"HDU-09285","author_uid":"HDU-A1580"},{"y":1907,"a":"Jean Manore","t":"La victoire de l\u0027enfant","b":"","s":"...","doc_uid":"HDU-09942","author_uid":"HDU-A2253"},{"y":1892,"a":"Jean Richepin","t":"Cauchemars","b":"1849–1926","s":"...","doc_uid":"HDU-08557","author_uid":"HDU-A2929"},{"y":1881,"a":"Jean Vindex","t":"La belle dévote","b":"","s":"...","doc_uid":"HDU-06409","author_uid":"HDU-A3525"},{"y":1881,"a":"Jean Vindex","t":"L\u0027alcôve du cardinal","b":"","s":"...","doc_uid":"HDU-06410","author_uid":"HDU-A3525"},{"y":1882,"a":"Jean Vindex","t":"Les amours de l\u0027archevêque","b":"","s":"...","doc_uid":"HDU-06629","author_uid":"HDU-A3525"},{"y":1844,"a":"Jean-Baptiste-Pierre Lafitte","t":"Le docteur rouge","b":"1796–1879","s":"...","doc_uid":"HDU-01785","author_uid":"HDU-A1935"},{"y":1891,"a":"Jean-Louis Dubut-de-L","t":"Colette et Renée","b":"","s":"...","doc_uid":"HDU-08387","author_uid":"HDU-A1075"},{"y":1933,"a":"Jean-Toussaint Samat","t":"Jean-Toussaint Samat. Le Mort à la fenêtre, roman policier","b":"1891–1944","s":"...","doc_uid":"HDU-11054","author_uid":"HDU-A3082"},{"y":1803,"a":"Johann Wolfgang von Goethe","t":"Werther , traduit de l\u0027allemand de Goethe, en français et en espagnol...","b":"1749–1832","s":"...","doc_uid":"HDU-00117","author_uid":"HDU-A1484"},{"y":1879,"a":"John Frederick Smith","t":"Dick Tarleton","b":"1806–1890","s":"...","doc_uid":"HDU-05996","author_uid":"HDU-A3192"},{"y":1880,"a":"John Habberton","t":"Récits d\u0027un humoriste","b":"1842–1921","s":"...","doc_uid":"HDU-06105","author_uid":"HDU-A1608"},{"y":1917,"a":"José Moselli","t":"John Strobbins, le détective-cambrioleur","b":"1882–1941","s":"...","doc_uid":"HDU-10411","author_uid":"HDU-A2497"},{"y":1924,"a":"José Moselli","t":"Assiégés par les convicts","b":"1882–1941","s":"...","doc_uid":"HDU-10651","author_uid":"HDU-A2497"},{"y":1924,"a":"José Moselli","t":"L\u0027Auberge du Nandou","b":"1882–1941","s":"...","doc_uid":"HDU-10652","author_uid":"HDU-A2497"},{"y":1924,"a":"José Moselli","t":"Les Diamants de l\u0027Idole","b":"1882–1941","s":"...","doc_uid":"HDU-10653","author_uid":"HDU-A2497"},{"y":1925,"a":"José Moselli","t":"Les Mystères de la mer de Corail : aux prises avec les cannibales","b":"1882–1941","s":"...","doc_uid":"HDU-10720","author_uid":"HDU-A2497"},{"y":1888,"a":"Jules Beaujoint","t":"Les auberges sanglantes","b":"1830–1892","s":"...","doc_uid":"HDU-07741","author_uid":"HDU-A0257"},{"y":1865,"a":"Jules Boulabert","t":"Le fils du supplicié","b":"1830–1887","s":"...","doc_uid":"HDU-03741","author_uid":"HDU-A0460"},{"y":1865,"a":"Jules Boulabert","t":"Les Catacombes sous la Terreur","b":"1830–1887","s":"...","doc_uid":"HDU-03742","author_uid":"HDU-A0460"},{"y":1867,"a":"Jules Boulabert","t":"La femme bandit","b":"1830–1887","s":"...","doc_uid":"HDU-04057","author_uid":"HDU-A0460"},{"y":1869,"a":"Jules Boulabert","t":"Les Mystères du Lapin blanc, drames de la cité, par Jules Boulabert","b":"1830–1887","s":"...","doc_uid":"HDU-04306","author_uid":"HDU-A0460"},{"y":1870,"a":"Jules Boulabert","t":"La Bande des Caroubleurs, par Jules Boulabert","b":"1830–1887","s":"...","doc_uid":"HDU-04424","author_uid":"HDU-A0460"},{"y":1882,"a":"Jules Boulabert","t":"Les crimes du capital, ou Les intrigues de Paris","b":"1830–1887","s":"...","doc_uid":"HDU-06448","author_uid":"HDU-A0460"},{"y":1884,"a":"Jules Boulabert","t":"Les Ratichons","b":"1830–1887","s":"...","doc_uid":"HDU-06907","author_uid":"HDU-A0460"},{"y":1891,"a":"Jules Dautin","t":"Dacolard et Lubin, suite du Pa","b":"1828–1878","s":"...","doc_uid":"HDU-08382","author_uid":"HDU-A0876"},{"y":1842,"a":"Jules David","t":"Le Procureur du roi, par Jules-A. David","b":"1808–1897","s":"...","doc_uid":"HDU-01628","author_uid":"HDU-A0878"},{"y":1883,"a":"Jules Freval","t":"Paris coupe-gorge","b":"","s":"...","doc_uid":"HDU-06723","author_uid":"HDU-A1341"},{"y":1887,"a":"Jules Freval","t":"Le secret de Tropmann","b":"","s":"...","doc_uid":"HDU-07606","author_uid":"HDU-A1341"},{"y":1909,"a":"Jules Girardin","t":"La famille Gaudry","b":"1832–1888","s":"...","doc_uid":"HDU-10047","author_uid":"HDU-A1462"},{"y":1919,"a":"Jules Hoche","t":"Fédora","b":"1858–1926","s":"...","doc_uid":"HDU-10490","author_uid":"HDU-A1682"},{"y":1906,"a":"Jules Jovelet","t":"Le secret de Jeanne","b":"","s":"...","doc_uid":"HDU-09860","author_uid":"HDU-A1803"},{"y":1840,"a":"Jules Lacroix","t":"Le Banquier de Bristol, par Jules Lacroix","b":"1809–1887","s":"...","doc_uid":"HDU-01530","author_uid":"HDU-A1926"},{"y":1877,"a":"Jules Lermina","t":"La succession Tricoche et Cacolet","b":"1839–1915","s":"...","doc_uid":"HDU-05320","author_uid":"HDU-A2099"},{"y":1879,"a":"Jules Lermina","t":"Les mille et une femmes","b":"1839–1915","s":"...","doc_uid":"HDU-05899","author_uid":"HDU-A2099"},{"y":1880,"a":"Jules Lermina","t":"Les mariages maudits","b":"1839–1915","s":"...","doc_uid":"HDU-06120","author_uid":"HDU-A2099"},{"y":1881,"a":"Jules Lermina","t":"La criminelle","b":"1839–1915","s":"...","doc_uid":"HDU-06324","author_uid":"HDU-A2099"},{"y":1881,"a":"Jules Lermina","t":"La haute canaille","b":"1839–1915","s":"...","doc_uid":"HDU-06325","author_uid":"HDU-A2099"},{"y":1881,"a":"Jules Lermina","t":"Les chasseurs de femmes","b":"1839–1915","s":"...","doc_uid":"HDU-06326","author_uid":"HDU-A2099"},{"y":1883,"a":"Jules Lermina","t":"Les loups de Paris","b":"1839–1915","s":"...","doc_uid":"HDU-06761","author_uid":"HDU-A2099"},{"y":1883,"a":"Jules Lermina","t":"Vive la République !","b":"1839–1915","s":"...","doc_uid":"HDU-06762","author_uid":"HDU-A2099"},{"y":1885,"a":"Jules Lermina","t":"Les hystériques de Paris","b":"1839–1915","s":"...","doc_uid":"HDU-07259","author_uid":"HDU-A2099"},{"y":1889,"a":"Jules Lermina","t":"À tes pieds !","b":"1839–1915","s":"...","doc_uid":"HDU-08051","author_uid":"HDU-A2099"},{"y":1890,"a":"Jules Lermina","t":"Martyres damour","b":"1839–1915","s":"...","doc_uid":"HDU-08249","author_uid":"HDU-A2099"},{"y":1893,"a":"Jules Lermina","t":"Alise","b":"1839–1915","s":"...","doc_uid":"HDU-08623","author_uid":"HDU-A2099"},{"y":1895,"a":"Jules Lermina","t":"Histoires incroyables","b":"1839–1915","s":"...","doc_uid":"HDU-08836","author_uid":"HDU-A2099"},{"y":1895,"a":"Jules Lermina","t":"L\u0027énigme","b":"1839–1915","s":"...","doc_uid":"HDU-08838","author_uid":"HDU-A2099"},{"y":1903,"a":"Jules Lermina","t":"Dix mille lieues sans le vouloir","b":"1839–1915","s":"...","doc_uid":"HDU-09641","author_uid":"HDU-A2099"},{"y":1903,"a":"Jules Lermina","t":"Le fils de Monte-Cristo","b":"1839–1915","s":"...","doc_uid":"HDU-09642","author_uid":"HDU-A2099"},{"y":1912,"a":"Jules Lermina","t":"Calvaire d\u0027amour","b":"1839–1915","s":"...","doc_uid":"HDU-10212","author_uid":"HDU-A2099"},{"y":1913,"a":"Jules Lermina","t":"L\u0027effrayante aventure","b":"1839–1915","s":"...","doc_uid":"HDU-10272","author_uid":"HDU-A2099"},{"y":1931,"a":"Jules Lévy","t":"Les gaietés de la correctionnelle","b":"1857–1935","s":"...","doc_uid":"HDU-10998","author_uid":"HDU-A2135"},{"y":1886,"a":"Jules Mary","t":"Le Wagon 303, roman parisien","b":"1851–1922","s":"...","doc_uid":"HDU-07448","author_uid":"HDU-A2311"},{"y":1887,"a":"Jules Mary","t":"Le baiser","b":"1851–1922","s":"...","doc_uid":"HDU-07651","author_uid":"HDU-A2311"},{"y":1887,"a":"Jules Mary","t":"Roger-la-Honte","b":"1851–1922","s":"...","doc_uid":"HDU-07652","author_uid":"HDU-A2311"},{"y":1888,"a":"Jules Mary","t":"Un coup de revolver","b":"1851–1922","s":"...","doc_uid":"HDU-07855","author_uid":"HDU-A2311"},{"y":1889,"a":"Jules Mary","t":"Guet-apens","b":"1851–1922","s":"...","doc_uid":"HDU-08061","author_uid":"HDU-A2311"},{"y":1890,"a":"Jules Mary","t":"Amour défendu","b":"1851–1922","s":"...","doc_uid":"HDU-08261","author_uid":"HDU-A2311"},{"y":1895,"a":"Jules Mary","t":"Blessée au coeur","b":"1851–1922","s":"...","doc_uid":"HDU-08861","author_uid":"HDU-A2311"},{"y":1902,"a":"Jules Mary","t":"Les dernières cartouches","b":"1851–1922","s":"...","doc_uid":"HDU-09580","author_uid":"HDU-A2311"},{"y":1913,"a":"Jules Mary","t":"L\u0027Avocat des gueux. Aimée jusqu\u0027à la mort","b":"1851–1922","s":"...","doc_uid":"HDU-10276","author_uid":"HDU-A2311"},{"y":1914,"a":"Jules Mary","t":"Trompe-la-mort","b":"1851–1922","s":"...","doc_uid":"HDU-10329","author_uid":"HDU-A2311"},{"y":1915,"a":"Jules Mary","t":"Gringalette","b":"1851–1922","s":"...","doc_uid":"HDU-10362","author_uid":"HDU-A2311"},{"y":1916,"a":"Jules Mary","t":"Soldats de demain","b":"1851–1922","s":"...","doc_uid":"HDU-10384","author_uid":"HDU-A2311"},{"y":1925,"a":"Jules Mary","t":"La fille sauvage","b":"1851–1922","s":"...","doc_uid":"HDU-10717","author_uid":"HDU-A2311"},{"y":1926,"a":"Jules Mary","t":"La goutte de sang...","b":"1851–1922","s":"...","doc_uid":"HDU-10792","author_uid":"HDU-A2311"},{"y":1930,"a":"Jules Mary","t":"En détresse !","b":"1851–1922","s":"...","doc_uid":"HDU-10970","author_uid":"HDU-A2311"},{"y":1937,"a":"Jules Mary","t":"Les amours de Collivet","b":"1851–1922","s":"...","doc_uid":"HDU-11129","author_uid":"HDU-A2311"},{"y":1869,"a":"Jules Noriac","t":"Les coquins triomphants","b":"1826–1882","s":"...","doc_uid":"HDU-04371","author_uid":"HDU-A2577"},{"y":1905,"a":"Jules Perrin","t":"Les bonshommes en papier","b":"1862–1944","s":"...","doc_uid":"HDU-09810","author_uid":"HDU-A2682"},{"y":1867,"a":"Jules Rouquette","t":"Les drames de l\u0027amour","b":"","s":"...","doc_uid":"HDU-04136","author_uid":"HDU-A3001"},{"y":1874,"a":"Jules Rouquette","t":"Ce que coûtent les femmes","b":"1853–1889","s":"...","doc_uid":"HDU-04795","author_uid":"HDU-A3000"},{"y":1881,"a":"Jules Verne","t":"La Jangada, huit cents lieues sur l\u0027Amazone, par Jules Verne. Dessins par Benett. De Rotterdam à Copenhague à…","b":"1828–1905","s":"...","doc_uid":"HDU-06406","author_uid":"HDU-A3466"},{"y":1886,"a":"Jules Verne","t":"Robur-le-conquérant","b":"1828–1905","s":"...","doc_uid":"HDU-07514","author_uid":"HDU-A3466"},{"y":1893,"a":"Jules Verne","t":"P\u0027tit-bonhomme","b":"1828–1905","s":"...","doc_uid":"HDU-08668","author_uid":"HDU-A3466"},{"y":1903,"a":"Jules Verne","t":"Les Frères Kip, par Jules Verne. Illustrations de George Roux... Grandes chromotypographies, nombreuses vues…","b":"1828–1905","s":"...","doc_uid":"HDU-09661","author_uid":"HDU-A3466"},{"y":1904,"a":"Jules Verne","t":"Un drame en Livonie","b":"1828–1905","s":"...","doc_uid":"HDU-09745","author_uid":"HDU-A3466"},{"y":1906,"a":"Jules Verne","t":"Maître du monde","b":"1828–1905","s":"...","doc_uid":"HDU-09892","author_uid":"HDU-A3466"},{"y":1920,"a":"Jules Verne","t":"Le pilote du Danube","b":"1828–1905","s":"...","doc_uid":"HDU-10525","author_uid":"HDU-A3466"},{"y":1883,"a":"Jules de Gastyne","t":"La Femme nue, par Jules de Gastyne","b":"1847–1920","s":"...","doc_uid":"HDU-06728","author_uid":"HDU-A1392"},{"y":1884,"a":"Jules de Gastyne","t":"La grotte du milliard","b":"1847–1920","s":"...","doc_uid":"HDU-06977","author_uid":"HDU-A1392"},{"y":1886,"a":"Jules de Gastyne","t":"L\u0027abandonné","b":"1847–1920","s":"...","doc_uid":"HDU-07410","author_uid":"HDU-A1392"},{"y":1888,"a":"Jules de Gastyne","t":"Le drame des Chartrons","b":"1847–1920","s":"...","doc_uid":"HDU-07799","author_uid":"HDU-A1392"},{"y":1892,"a":"Jules de Gastyne","t":"Le secret de Daniel","b":"1847–1920","s":"...","doc_uid":"HDU-08513","author_uid":"HDU-A1392"},{"y":1911,"a":"Jules de Gastyne","t":"Le Secret de l\u0027inconnue, grand roman dramatique","b":"1847–1920","s":"...","doc_uid":"HDU-10141","author_uid":"HDU-A1392"},{"y":1915,"a":"Jules de Gastyne","t":"La Nuit rouge","b":"1847–1920","s":"...","doc_uid":"HDU-10351","author_uid":"HDU-A1392"},{"y":1890,"a":"Jules-de Grandpré","t":"La malle sanglante","b":"1830–1892","s":"...","doc_uid":"HDU-08218","author_uid":"HDU-A1529"},{"y":1875,"a":"Józef Lubomirski","t":"Chaste et infâme, par le prince Lubomirski","b":"1839–1891","s":"...","doc_uid":"HDU-04889","author_uid":"HDU-A2182"},{"y":1879,"a":"Józef Lubomirski","t":"Les viveurs d\u0027hier","b":"1839–1891","s":"...","doc_uid":"HDU-05904","author_uid":"HDU-A2182"},{"y":1844,"a":"L.-T. Houat","t":"Les Marrons, par L.-T. Houat,...","b":"","s":"...","doc_uid":"HDU-01777","author_uid":"HDU-A1700"},{"y":1883,"a":"Louis Boussenard","t":"Les pirates des champs d\u0027or","b":"1847–1910","s":"...","doc_uid":"HDU-06669","author_uid":"HDU-A0478"},{"y":1909,"a":"Louis Forest","t":"On vole des enfants à Paris","b":"1872–1933","s":"...","doc_uid":"HDU-10039","author_uid":"HDU-A1289"},{"y":1869,"a":"Louis Gallet","t":"Le Petit docteur, roman inédit, par Louis Gallet","b":"1835–1898","s":"...","doc_uid":"HDU-04334","author_uid":"HDU-A1363"},{"y":1876,"a":"Louis Gallet","t":"Le capitaine Satan","b":"1835–1898","s":"...","doc_uid":"HDU-05036","author_uid":"HDU-A1363"},{"y":1876,"a":"Louis Gallet","t":"Le petit docteur","b":"1835–1898","s":"...","doc_uid":"HDU-05037","author_uid":"HDU-A1363"},{"y":1939,"a":"Louis Hermance","t":"Pas-de-Chance","b":"","s":"...","doc_uid":"HDU-11163","author_uid":"HDU-A1665"},{"y":1887,"a":"Louis Jacolliot","t":"Les mangeurs de feu","b":"1837–1890","s":"...","doc_uid":"HDU-07625","author_uid":"HDU-A1745"},{"y":1888,"a":"Louis Jacolliot","t":"Le crime du moulin d\u0027Usor","b":"1837–1890","s":"...","doc_uid":"HDU-07823","author_uid":"HDU-A1745"},{"y":1888,"a":"Louis Jacolliot","t":"Vengeance de forçats","b":"1837–1890","s":"...","doc_uid":"HDU-07824","author_uid":"HDU-A1745"},{"y":1877,"a":"Louis Noir","t":"La femme coupée en morceaux","b":"1837–1901","s":"...","doc_uid":"HDU-05346","author_uid":"HDU-A2573"},{"y":1881,"a":"Louis Ulbach","t":"La fleuriotte","b":"1822–1889","s":"...","doc_uid":"HDU-06402","author_uid":"HDU-A3395"},{"y":1885,"a":"Louis Ulbach","t":"L\u0027espion des écoles","b":"1822–1889","s":"...","doc_uid":"HDU-07337","author_uid":"HDU-A3395"},{"y":1895,"a":"Louis de Caters","t":"Le lion de Camors","b":"1856–1932","s":"...","doc_uid":"HDU-08790","author_uid":"HDU-A0635"},{"y":1888,"a":"Luc Chardall","t":"Les mystères du Parc aux cerfs","b":"1829–?","s":"...","doc_uid":"HDU-07767","author_uid":"HDU-A0677"},{"y":1895,"a":"Lucien Thomin","t":"La route de la Sibérie","b":"","s":"...","doc_uid":"HDU-08895","author_uid":"HDU-A3327"},{"y":1895,"a":"Lucien Thomin","t":"Le carnet sanglant","b":"","s":"...","doc_uid":"HDU-08896","author_uid":"HDU-A3327"},{"y":1879,"a":"Léo Taxil","t":"Le fils du jésuite","b":"1854–1907","s":"...","doc_uid":"HDU-06000","author_uid":"HDU-A3287"},{"y":1884,"a":"Léo Taxil","t":"Les maîtresses du pape","b":"1854–1907","s":"...","doc_uid":"HDU-07116","author_uid":"HDU-A3287"},{"y":1891,"a":"Léo Trézenik","t":"Le magot de loncle Cyrille","b":"1855–1902","s":"...","doc_uid":"HDU-08463","author_uid":"HDU-A3377"},{"y":1879,"a":"Léon Hennique","t":"Élisabeth Couronneau","b":"1851–1935","s":"...","doc_uid":"HDU-05855","author_uid":"HDU-A1653"},{"y":1884,"a":"Léon Hennique","t":"L\u0027accident de Monsieur Hébert","b":"1851–1935","s":"...","doc_uid":"HDU-06993","author_uid":"HDU-A1653"},{"y":1877,"a":"Léopold Stapleaux","t":"Un scandale parisien","b":"1831–1891","s":"...","doc_uid":"HDU-05383","author_uid":"HDU-A3232"},{"y":1882,"a":"Léopold Stapleaux","t":"Sergent l\u0027empoisonneur","b":"1831–1891","s":"...","doc_uid":"HDU-06606","author_uid":"HDU-A3232"},{"y":1918,"a":"Marc Janin","t":"L\u0027Empire de la Sierra","b":"1852–1915","s":"...","doc_uid":"HDU-10443","author_uid":"HDU-A1755"},{"y":1850,"a":"Marc de Montifaud","t":"La fille de Rodin","b":"","s":"...","doc_uid":"HDU-02158","author_uid":"HDU-A2464"},{"y":1938,"a":"Marcel Olivier","t":"Un sauvetage","b":"1879–1945","s":"...","doc_uid":"HDU-11148","author_uid":"HDU-A2597"},{"y":1883,"a":"Marcellin La Garde","t":"L\u0027Enfant du carrefour maudit (1792-1815), par Marcellin La Garde","b":"1818–1889","s":"...","doc_uid":"HDU-06752","author_uid":"HDU-A1878"},{"y":1866,"a":"Marie Rattazzi","t":"Les débuts de la forgeronne","b":"1831–1902","s":"...","doc_uid":"HDU-03996","author_uid":"HDU-A2866"},{"y":1883,"a":"Marie Robert Halt","t":"Histoire d\u0027un petit homme, par Marie Robert Halt","b":"1849–1908","s":"...","doc_uid":"HDU-06738","author_uid":"HDU-A1620"},{"y":1860,"a":"Marie de L\u0027Épinay","t":"Clara de Noirmont","b":"1802–1864","s":"...","doc_uid":"HDU-03089","author_uid":"HDU-A1861"},{"y":1913,"a":"Marie-François Goron","t":"Mémoires de Poum, chien de police...","b":"1847–1933","s":"...","doc_uid":"HDU-10265","author_uid":"HDU-A1499"},{"y":1889,"a":"Marthe Bertin","t":"Qui est-elle ?","b":"1855–1940","s":"...","doc_uid":"HDU-07969","author_uid":"HDU-A0327"},{"y":1863,"a":"Mary Elizabeth Braddon","t":"Le capitaine du Vautour","b":"1835–1915","s":"...","doc_uid":"HDU-03442","author_uid":"HDU-A0491"},{"y":1864,"a":"Mary Elizabeth Braddon","t":"La trace du serpent","b":"1835–1915","s":"...","doc_uid":"HDU-03581","author_uid":"HDU-A0491"},{"y":1869,"a":"Mary Elizabeth Braddon","t":"Henry Dunbar","b":"1835–1915","s":"...","doc_uid":"HDU-04307","author_uid":"HDU-A0491"},{"y":1869,"a":"Mary Elizabeth Braddon","t":"Le secret de lady Audley","b":"1835–1915","s":"...","doc_uid":"HDU-04309","author_uid":"HDU-A0491"},{"y":1885,"a":"Maurice Drack","t":"La dent du rat","b":"1834–1897","s":"...","doc_uid":"HDU-07207","author_uid":"HDU-A1031"},{"y":1885,"a":"Maurice Drack","t":"La goutte de sang","b":"1834–1897","s":"...","doc_uid":"HDU-07208","author_uid":"HDU-A1031"},{"y":1885,"a":"Maurice Drack","t":"La revanche de Caillebotte","b":"1834–1897","s":"...","doc_uid":"HDU-07209","author_uid":"HDU-A1031"},{"y":1887,"a":"Maurice Drack","t":"Chair fraîche","b":"1834–1897","s":"...","doc_uid":"HDU-07587","author_uid":"HDU-A1031"},{"y":1884,"a":"Maurice Jogand","t":"La Bréban, ou L\u0027affaire du Courrier de Lyon","b":"1850–1917","s":"...","doc_uid":"HDU-07000","author_uid":"HDU-A1779"},{"y":1884,"a":"Maurice Jogand","t":"Les amours de Dumollard","b":"1850–1917","s":"...","doc_uid":"HDU-07001","author_uid":"HDU-A1779"},{"y":1885,"a":"Maurice Jogand","t":"Les forçats de l\u0027amour","b":"1850–1917","s":"...","doc_uid":"HDU-07244","author_uid":"HDU-A1779"},{"y":1887,"a":"Maurice Jogand","t":"Le testament du pendu","b":"1850–1917","s":"...","doc_uid":"HDU-07626","author_uid":"HDU-A1779"},{"y":1899,"a":"Maurice Jogand","t":"Mariage in-extremis","b":"1850–1917","s":"...","doc_uid":"HDU-09292","author_uid":"HDU-A1779"},{"y":1908,"a":"Maurice Level","t":"L\u0027épouvante","b":"1875–1926","s":"...","doc_uid":"HDU-10005","author_uid":"HDU-A2128"},{"y":1948,"a":"Maurice Renard","t":"Le maître de la lumière","b":"1885–1939","s":"...","doc_uid":"HDU-11228","author_uid":"HDU-A2890"},{"y":1914,"a":"Maurice Strauss","t":"Adam Worth","b":"1854–?","s":"...","doc_uid":"HDU-10342","author_uid":"HDU-A3254"},{"y":1863,"a":"Max Valrey","t":"Les victimes du mariage","b":"1822–1865","s":"...","doc_uid":"HDU-03539","author_uid":"HDU-A3419"},{"y":1893,"a":"Maxime Juillet","t":"La nuit du crime","b":"","s":"...","doc_uid":"HDU-08619","author_uid":"HDU-A1808"},{"y":1866,"a":"Michel Masson","t":"Les Drames de la conscience, par Michel Masson","b":"","s":"...","doc_uid":"HDU-03957","author_uid":"HDU-A2321"},{"y":1886,"a":"Michel Morphy","t":"Le vampire","b":"1863–1928","s":"...","doc_uid":"HDU-07462","author_uid":"HDU-A2493"},{"y":1907,"a":"Michel Morphy","t":"La bambine","b":"1863–1928","s":"...","doc_uid":"HDU-09949","author_uid":"HDU-A2493"},{"y":1915,"a":"Michel Morphy","t":"La Dame aux violettes","b":"1863–1928","s":"...","doc_uid":"HDU-10366","author_uid":"HDU-A2493"},{"y":1948,"a":"Michel Zévaco","t":"Borgia","b":"1860–1918","s":"...","doc_uid":"HDU-11229","author_uid":"HDU-A3622"},{"y":1948,"a":"Michel Zévaco","t":"Marie-Rose vengée","b":"1860–1918","s":"...","doc_uid":"HDU-11230","author_uid":"HDU-A3622"},{"y":1878,"a":"Mrs Henry Wood","t":"Le serment de lady Adelaïde","b":"1814–1887","s":"...","doc_uid":"HDU-05721","author_uid":"HDU-A3604"},{"y":1905,"a":"Musette","t":"Cagayous à la course","b":"","s":"...","doc_uid":"HDU-09800","author_uid":"HDU-A2514"},{"y":1866,"a":"Octave Féré","t":"La Bergère d\u0027Ivry, par Octave Féré","b":"1815–1875","s":"...","doc_uid":"HDU-03919","author_uid":"HDU-A1231"},{"y":1867,"a":"Octave Féré","t":"Fualdès, par Octave Féré","b":"1815–1875","s":"...","doc_uid":"HDU-04082","author_uid":"HDU-A1231"},{"y":1872,"a":"Octave Féré","t":"Le juge-médecin","b":"1815–1875","s":"...","doc_uid":"HDU-04539","author_uid":"HDU-A1231"},{"y":1880,"a":"Odysse Barot","t":"John Marcy","b":"1830–1907","s":"...","doc_uid":"HDU-06038","author_uid":"HDU-A0216"},{"y":1882,"a":"Odysse Barot","t":"Le casier judiciaire","b":"1830–1907","s":"...","doc_uid":"HDU-06436","author_uid":"HDU-A0216"},{"y":1882,"a":"Odysse Barot","t":"Les crimes du procureur impérial","b":"1830–1907","s":"...","doc_uid":"HDU-06437","author_uid":"HDU-A0216"},{"y":1883,"a":"Odysse Barot","t":"Le Fort de la halle","b":"1830–1907","s":"...","doc_uid":"HDU-06649","author_uid":"HDU-A0216"},{"y":1883,"a":"Odysse Barot","t":"Les crimes de la duchesse","b":"1830–1907","s":"...","doc_uid":"HDU-06650","author_uid":"HDU-A0216"},{"y":1883,"a":"Odysse Barot","t":"Madame la Présidente","b":"1830–1907","s":"...","doc_uid":"HDU-06652","author_uid":"HDU-A0216"},{"y":1884,"a":"Odysse Barot","t":"Filles-mères","b":"1830–1907","s":"...","doc_uid":"HDU-06896","author_uid":"HDU-A0216"},{"y":1884,"a":"Odysse Barot","t":"Les trois Bâtards","b":"1830–1907","s":"...","doc_uid":"HDU-06897","author_uid":"HDU-A0216"},{"y":1861,"a":"Paul Bocage","t":"Fragon \u0026amp; Cie","b":"1824–1887","s":"...","doc_uid":"HDU-03170","author_uid":"HDU-A0400"},{"y":1887,"a":"Paul Bourget","t":"André Cornélis","b":"1852–1935","s":"...","doc_uid":"HDU-07555","author_uid":"HDU-A0472"},{"y":1934,"a":"Paul Bourget","t":"La dame qui a perdu son peintre","b":"1852–1935","s":"...","doc_uid":"HDU-11065","author_uid":"HDU-A0472"},{"y":1883,"a":"Paul Celières","t":"Quand il pleut","b":"1836–1883","s":"...","doc_uid":"HDU-06682","author_uid":"HDU-A0647"},{"y":1868,"a":"Paul Dumanoir","t":"Les oubliettes de la tour François Ier","b":"","s":"...","doc_uid":"HDU-04199","author_uid":"HDU-A1096"},{"y":1844,"a":"Paul Féval","t":"Les mystères de Londres","b":"1816–1887","s":"...","doc_uid":"HDU-01768","author_uid":"HDU-A1249"},{"y":1845,"a":"Paul Féval","t":"La Forêt de Rennes, par Paul Féval (Sir Francis Trolopp). [Le Banquier de cire.]","b":"1816–1887","s":"...","doc_uid":"HDU-01869","author_uid":"HDU-A1249"},{"y":1845,"a":"Paul Féval","t":"Les amours de Paris","b":"1816–1887","s":"...","doc_uid":"HDU-01870","author_uid":"HDU-A1249"},{"y":1847,"a":"Paul Féval","t":"Les Bandits, par Paul Féval. [Le Tour du bâton.]","b":"1816–1887","s":"...","doc_uid":"HDU-02021","author_uid":"HDU-A1249"},{"y":1853,"a":"Paul Féval","t":"Le tueur de tigres","b":"1816–1887","s":"...","doc_uid":"HDU-02346","author_uid":"HDU-A1249"},{"y":1863,"a":"Paul Féval","t":"Les Habits noirs, par Paul Féval","b":"1816–1887","s":"...","doc_uid":"HDU-03483","author_uid":"HDU-A1249"},{"y":1872,"a":"Paul Féval","t":"Les Compagnons du trésor, par Paul Féval","b":"1816–1887","s":"...","doc_uid":"HDU-04541","author_uid":"HDU-A1249"},{"y":1873,"a":"Paul Féval","t":"L\u0027homme du gaz","b":"1816–1887","s":"...","doc_uid":"HDU-04639","author_uid":"HDU-A1249"},{"y":1875,"a":"Paul Féval","t":"La Bande Cadet, par Paul Féval","b":"1816–1887","s":"...","doc_uid":"HDU-04867","author_uid":"HDU-A1249"},{"y":1876,"a":"Paul Féval","t":"Les habits noirs","b":"1816–1887","s":"...","doc_uid":"HDU-05033","author_uid":"HDU-A1249"},{"y":1877,"a":"Paul Féval","t":"Jean-Diable","b":"1816–1887","s":"...","doc_uid":"HDU-05257","author_uid":"HDU-A1249"},{"y":1879,"a":"Paul Féval","t":"Le mendiant noir","b":"1816–1887","s":"...","doc_uid":"HDU-05833","author_uid":"HDU-A1249"},{"y":1880,"a":"Paul Féval","t":"Les errants de nuit","b":"1816–1887","s":"...","doc_uid":"HDU-06094","author_uid":"HDU-A1249"},{"y":1881,"a":"Paul Féval","t":"La cavalière","b":"1816–1887","s":"...","doc_uid":"HDU-06296","author_uid":"HDU-A1249"},{"y":1881,"a":"Paul Féval","t":"Roger Bontemps","b":"1816–1887","s":"...","doc_uid":"HDU-06298","author_uid":"HDU-A1249"},{"y":1881,"a":"Paul Féval","t":"Une histoire de revenants","b":"1816–1887","s":"...","doc_uid":"HDU-06299","author_uid":"HDU-A1249"},{"y":1883,"a":"Paul Féval","t":"Le loup blanc","b":"1816–1887","s":"...","doc_uid":"HDU-06726","author_uid":"HDU-A1249"},{"y":1890,"a":"Paul Féval","t":"Maman Léo","b":"1816–1887","s":"...","doc_uid":"HDU-08210","author_uid":"HDU-A1249"},{"y":1891,"a":"Paul Féval","t":"La vampire","b":"1816–1887","s":"...","doc_uid":"HDU-08395","author_uid":"HDU-A1249"},{"y":1907,"a":"Paul Féval","t":"Les Cinq","b":"1816–1887","s":"...","doc_uid":"HDU-09925","author_uid":"HDU-A1249"},{"y":1908,"a":"Paul Féval","t":"La hache d\u0027abordage","b":"1816–1887","s":"...","doc_uid":"HDU-09990","author_uid":"HDU-A1249"},{"y":1927,"a":"Paul Féval","t":"L\u0027aventurier","b":"1816–1887","s":"...","doc_uid":"HDU-10836","author_uid":"HDU-A1249"},{"y":1927,"a":"Paul Féval","t":"L\u0027homme de paille","b":"1816–1887","s":"...","doc_uid":"HDU-10837","author_uid":"HDU-A1249"},{"y":1888,"a":"Paul Ginisty","t":"Un crime de province","b":"1855–1932","s":"...","doc_uid":"HDU-07803","author_uid":"HDU-A1456"},{"y":1841,"a":"Paul Lacroix","t":"Le Chevalier de Chaville, histoire du temps de la Terreur, par Paul-L. Jacob (bibliophile)","b":"1806–1884","s":"...","doc_uid":"HDU-01583","author_uid":"HDU-A1928"},{"y":1884,"a":"Paul Mahalin","t":"La Belle limonadière, par Paul Mahalin","b":"1828–1899","s":"...","doc_uid":"HDU-07031","author_uid":"HDU-A2218"},{"y":1885,"a":"Paul Mahalin","t":"La filleule de Lagardère","b":"1828–1899","s":"...","doc_uid":"HDU-07267","author_uid":"HDU-A2218"},{"y":1885,"a":"Paul Mahalin","t":"L\u0027hôtellerie sanglante","b":"1828–1899","s":"...","doc_uid":"HDU-07268","author_uid":"HDU-A2218"},{"y":1877,"a":"Paul Parfait","t":"L\u0027agent secret","b":"1841–1881","s":"...","doc_uid":"HDU-05349","author_uid":"HDU-A2623"},{"y":1875,"a":"Paul Saunière","t":"Monseigneur","b":"1827–1894","s":"...","doc_uid":"HDU-04924","author_uid":"HDU-A3104"},{"y":1876,"a":"Paul Saunière","t":"L\u0027agence Aubert","b":"1827–1894","s":"...","doc_uid":"HDU-05136","author_uid":"HDU-A3104"},{"y":1878,"a":"Paul Saunière","t":"Mamzell\u0027 Rossignol","b":"1827–1894","s":"...","doc_uid":"HDU-05686","author_uid":"HDU-A3104"},{"y":1879,"a":"Paul Saunière","t":"Le legs du pendu","b":"1827–1894","s":"...","doc_uid":"HDU-05991","author_uid":"HDU-A3104"},{"y":1880,"a":"Paul Saunière","t":"Monseigneur, par P. Saunière, et le Secret d\u0027or","b":"1827–1894","s":"...","doc_uid":"HDU-06182","author_uid":"HDU-A3104"},{"y":1881,"a":"Paul Saunière","t":"La Succession Marignan","b":"1827–1894","s":"...","doc_uid":"HDU-06381","author_uid":"HDU-A3104"},{"y":1884,"a":"Paul Saunière","t":"La petite marquise","b":"1827–1894","s":"...","doc_uid":"HDU-07097","author_uid":"HDU-A3104"},{"y":1907,"a":"Paul Segonzac","t":"La comtesse Fernande","b":"1852–1925","s":"...","doc_uid":"HDU-09967","author_uid":"HDU-A3142"},{"y":1908,"a":"Paul Segonzac","t":"Petite princesse","b":"1852–1925","s":"...","doc_uid":"HDU-10015","author_uid":"HDU-A3142"},{"y":1897,"a":"Paul Verdun","t":"Pour la Patrie !","b":"1861–1936","s":"...","doc_uid":"HDU-09131","author_uid":"HDU-A3457"},{"y":1928,"a":"Paul Vincent","t":"Le fantôme vert","b":"","s":"...","doc_uid":"HDU-10897","author_uid":"HDU-A3522"},{"y":1913,"a":"Paul d\u0027 Aigremont","t":"Tragique amour (père inconnu)","b":"1841–1907","s":"...","doc_uid":"HDU-10239","author_uid":"HDU-A0021"},{"y":1950,"a":"Paul d\u0027 Aigremont","t":"Magali","b":"1841–1907","s":"...","doc_uid":"HDU-11238","author_uid":"HDU-A0021"},{"y":1911,"a":"Paul d\u0027 Ivoi","t":"L\u0027aéroplane fantôme...","b":"1856–1915","s":"...","doc_uid":"HDU-10149","author_uid":"HDU-A1743"},{"y":1920,"a":"Paul de Garros","t":"Forban d\u0027amour","b":"1867–1923","s":"...","doc_uid":"HDU-10516","author_uid":"HDU-A1385"},{"y":1852,"a":"Paul de Kock","t":"La Jolie fille du faubourg, par Ch.-Paul de Kock","b":"1793–1871","s":"...","doc_uid":"HDU-02268","author_uid":"HDU-A1846"},{"y":1835,"a":"Philarète Chasles","t":"Le sachet","b":"1798–1873","s":"...","doc_uid":"HDU-01180","author_uid":"HDU-A0688"},{"y":1874,"a":"Philibert Audebrand","t":"Le Drame de la Sauvagère, par Philibert Audebrand","b":"1815–1906","s":"...","doc_uid":"HDU-04720","author_uid":"HDU-A0123"},{"y":1884,"a":"Philibert Audebrand","t":"La dot volée","b":"1815–1906","s":"...","doc_uid":"HDU-06889","author_uid":"HDU-A0123"},{"y":1884,"a":"Philippe Chaperon","t":"Histoires tragiques et contes gais","b":"1823–1906","s":"...","doc_uid":"HDU-06929","author_uid":"HDU-A0675"},{"y":1901,"a":"Philippe Chaperon","t":"Les aventures d\u0027une émigrée","b":"1823–1906","s":"...","doc_uid":"HDU-09453","author_uid":"HDU-A0675"},{"y":1916,"a":"Pierre Adam","t":"Démasqués, par Pierre Adam, roman d\u0027amour et de haine de la grande guerre, inédit","b":"","s":"...","doc_uid":"HDU-10376","author_uid":"HDU-A0011"},{"y":1923,"a":"Pierre Billotey","t":"La Fortune de Fortuné, roman gai...","b":"1886–1932","s":"...","doc_uid":"HDU-10599","author_uid":"HDU-A0356"},{"y":1876,"a":"Pierre Coeur","t":"La fille du rabbin","b":"","s":"...","doc_uid":"HDU-04994","author_uid":"HDU-A0753"},{"y":1881,"a":"Pierre Delcourt","t":"L\u0027Agence Taboureau (célérité et discrétion)","b":"1852–1931","s":"...","doc_uid":"HDU-06275","author_uid":"HDU-A0911"},{"y":1892,"a":"Pierre Delcourt","t":"Les compagnons de Ravachol","b":"1852–1931","s":"...","doc_uid":"HDU-08504","author_uid":"HDU-A0911"},{"y":1882,"a":"Pierre Durandal","t":"Le supplicié vivant","b":"1837–1916","s":"...","doc_uid":"HDU-06494","author_uid":"HDU-A1120"},{"y":1878,"a":"Pierre L\u0027Estoile","t":"Un scandale en province","b":"","s":"...","doc_uid":"HDU-05591","author_uid":"HDU-A1862"},{"y":1907,"a":"Pierre Luguet","t":"La Flèche rouge, grand roman d\u0027aventures américaines, adapté de l\u0027anglais par Pierre Luguet,...","b":"1859–1908","s":"...","doc_uid":"HDU-09941","author_uid":"HDU-A2191"},{"y":1915,"a":"Pierre Luguet","t":"La prisonnière de la Sierra...","b":"1859–1908","s":"...","doc_uid":"HDU-10360","author_uid":"HDU-A2191"},{"y":1908,"a":"Pierre Maël","t":"La fille de l\u0027aiguilleur","b":"1851–1920","s":"...","doc_uid":"HDU-10009","author_uid":"HDU-A2209"},{"y":1915,"a":"Pierre Maël","t":"La Roche-qui-tue","b":"1851–1920","s":"...","doc_uid":"HDU-10365","author_uid":"HDU-A2209"},{"y":1886,"a":"Pierre Sales","t":"Incendiaire !","b":"1854–1914","s":"...","doc_uid":"HDU-07488","author_uid":"HDU-A3072"},{"y":1891,"a":"Pierre Sales","t":"Le diamant noir","b":"","s":"...","doc_uid":"HDU-08443","author_uid":"HDU-A3072"},{"y":1915,"a":"Pierre Sales","t":"Moins fort que l\u0027amour !","b":"1854–1914","s":"...","doc_uid":"HDU-10373","author_uid":"HDU-A3072"},{"y":1851,"a":"Pierre Zaccone","t":"Marguerite et Béatrix, par Émile Souvestre et Pierre Zaccone...","b":"1818–1895","s":"...","doc_uid":"HDU-02230","author_uid":"HDU-A3617"},{"y":1854,"a":"Pierre Zaccone","t":"Les Mystères du vieux Paris, par Pierre Zaccone...","b":"1818–1895","s":"...","doc_uid":"HDU-02501","author_uid":"HDU-A3617"},{"y":1861,"a":"Pierre Zaccone","t":"Une banqueroute frauduleuse","b":"1818–1895","s":"...","doc_uid":"HDU-03287","author_uid":"HDU-A3617"},{"y":1863,"a":"Pierre Zaccone","t":"Les drames des catacombes","b":"1818–1895","s":"...","doc_uid":"HDU-03553","author_uid":"HDU-A3617"},{"y":1868,"a":"Pierre Zaccone","t":"Le courrier de Lyon","b":"1818–1895","s":"...","doc_uid":"HDU-04286","author_uid":"HDU-A3617"},{"y":1872,"a":"Pierre Zaccone","t":"Un drame sur les pontons","b":"1818–1895","s":"...","doc_uid":"HDU-04594","author_uid":"HDU-A3617"},{"y":1873,"a":"Pierre Zaccone","t":"La Lanterne rouge, par Pierre Zaccone","b":"1818–1895","s":"...","doc_uid":"HDU-04705","author_uid":"HDU-A3617"},{"y":1874,"a":"Pierre Zaccone","t":"La Cellule n° 7","b":"1818–1895","s":"...","doc_uid":"HDU-04813","author_uid":"HDU-A3617"},{"y":1878,"a":"Pierre Zaccone","t":"Le gamin de Paris","b":"1818–1895","s":"...","doc_uid":"HDU-05722","author_uid":"HDU-A3617"},{"y":1878,"a":"Pierre Zaccone","t":"Les pieuvres de Paris","b":"1818–1895","s":"...","doc_uid":"HDU-05724","author_uid":"HDU-A3617"},{"y":1879,"a":"Pierre Zaccone","t":"Mémoires d\u0027un commissaire de police","b":"1818–1895","s":"...","doc_uid":"HDU-06025","author_uid":"HDU-A3617"},{"y":1882,"a":"Pierre Zaccone","t":"La recluse","b":"1818–1895","s":"...","doc_uid":"HDU-06634","author_uid":"HDU-A3617"},{"y":1883,"a":"Pierre Zaccone","t":"La belle Diane","b":"1818–1895","s":"...","doc_uid":"HDU-06865","author_uid":"HDU-A3617"},{"y":1883,"a":"Pierre Zaccone","t":"Une haine au bagne","b":"1818–1895","s":"...","doc_uid":"HDU-06866","author_uid":"HDU-A3617"},{"y":1868,"a":"Pierre-Sébastien Laurentie","t":"Épisode de l\u0027émigration française, par M. de [sic] Laurentie","b":"1793–1876","s":"...","doc_uid":"HDU-04227","author_uid":"HDU-A1997"},{"y":1881,"a":"Raoul Vast","t":"La haute pègre","b":"1850–1889","s":"...","doc_uid":"HDU-06405","author_uid":"HDU-A3434"},{"y":1936,"a":"Raoul Whitfield","t":"La vierge fatale","b":"1896–1945","s":"...","doc_uid":"HDU-11119","author_uid":"HDU-A3584"},{"y":1879,"a":"Raoul de Navery","t":"L\u0027accusé","b":"1829–1885","s":"...","doc_uid":"HDU-05947","author_uid":"HDU-A2544"},{"y":1883,"a":"Raoul de Navery","t":"Les mystères de Jumièges","b":"1829–1885","s":"...","doc_uid":"HDU-06799","author_uid":"HDU-A2544"},{"y":1879,"a":"René Delorme","t":"Une coquine","b":"1848–1890","s":"...","doc_uid":"HDU-05805","author_uid":"HDU-A0924"},{"y":1935,"a":"René Pujol","t":"La Résurrection de M. Corme, roman policier. [Inédit.]","b":"1887–1942","s":"...","doc_uid":"HDU-11103","author_uid":"HDU-A2814"},{"y":1934,"a":"René Vincy","t":"La tendresse émerveillée","b":"1874–1944","s":"...","doc_uid":"HDU-11084","author_uid":"HDU-A3523"},{"y":1872,"a":"René de Pont-Jest","t":"Les Régicides, par René de Pont-Jest","b":"1830–1904","s":"...","doc_uid":"HDU-04572","author_uid":"HDU-A2767"},{"y":1877,"a":"René de Pont-Jest","t":"Le n° 13 de la rue Marlot","b":"1830–1904","s":"...","doc_uid":"HDU-05358","author_uid":"HDU-A2767"},{"y":1887,"a":"René de Pont-Jest","t":"Le cas du docteur Plemen","b":"1830–1904","s":"...","doc_uid":"HDU-07681","author_uid":"HDU-A2767"},{"y":1888,"a":"René de Pont-Jest","t":"Sang-maudit","b":"1830–1904","s":"...","doc_uid":"HDU-07902","author_uid":"HDU-A2767"},{"y":1891,"a":"Richard Viller","t":"Le drame de la rue Paradis","b":"","s":"...","doc_uid":"HDU-08468","author_uid":"HDU-A3511"},{"y":1905,"a":"Robert Louis Stevenson","t":"Le mort vivant","b":"1850–1894","s":"...","doc_uid":"HDU-09821","author_uid":"HDU-A3243"},{"y":1925,"a":"Rodolphe Bringer","t":"Un drôle de fiancé","b":"1869–1943","s":"...","doc_uid":"HDU-10682","author_uid":"HDU-A0515"},{"y":1927,"a":"Rodolphe Bringer","t":"Le Mystère du B 14","b":"1869–1943","s":"...","doc_uid":"HDU-10818","author_uid":"HDU-A0515"},{"y":1932,"a":"Rodolphe Bringer","t":"Le secret du baron des Adrets","b":"1869–1943","s":"...","doc_uid":"HDU-11008","author_uid":"HDU-A0515"},{"y":1888,"a":"Simon Boubée","t":"Main-de-Cire","b":"1844–1901","s":"...","doc_uid":"HDU-07752","author_uid":"HDU-A0445"},{"y":1863,"a":"Sophie de Ségur","t":"Les bons enfants","b":"1799–1874","s":"...","doc_uid":"HDU-03536","author_uid":"HDU-A3147"},{"y":1947,"a":"Stéphen Lemonnier","t":"La bande de l\u0027oiseau sans tête","b":"1867–1912","s":"...","doc_uid":"HDU-11206","author_uid":"HDU-A2084"},{"y":1803,"a":"T.-J. Du Wicquet, Bon d\u0027 Ordre","t":"Voyage sentimental mêlé de prose et de vers, ou Les souvenirs d\u0027un jeune émigré, rentré dans sa patrie...","b":"","s":"...","doc_uid":"HDU-00127","author_uid":"HDU-A2604"},{"y":1828,"a":"Theodore Edward Hook","t":"Destinée, traduit librement de l\u0027anglais de Th. Hooke [sic] par M. Alphonse Viollet...","b":"1788–1841","s":"...","doc_uid":"HDU-00773","author_uid":"HDU-A1695"},{"y":1883,"a":"Thomas Mayne Reid","t":"Les partisans","b":"1818–1883","s":"...","doc_uid":"HDU-06821","author_uid":"HDU-A2881"},{"y":1894,"a":"Théodore Cahu","t":"Perdus dans l\u0027espace","b":"1854–1928","s":"...","doc_uid":"HDU-08694","author_uid":"HDU-A0571"},{"y":1882,"a":"Théodore Henry","t":"Les chauffeurs","b":"1849–1926","s":"...","doc_uid":"HDU-06524","author_uid":"HDU-A1658"},{"y":1888,"a":"Théodore Henry","t":"La belle Miette","b":"1849–1926","s":"...","doc_uid":"HDU-07816","author_uid":"HDU-A1658"},{"y":1868,"a":"Théodore Labourieu","t":"Les Carrières d\u0027Amérique, par Théodore Labourieu...","b":"1822–1889","s":"...","doc_uid":"HDU-04223","author_uid":"HDU-A1913"},{"y":1874,"a":"Théodore Labourieu","t":"Les Bandits des deux-mondes, roman contemporain inédit, par Théodore Labourieu,...","b":"1822–1889","s":"...","doc_uid":"HDU-04767","author_uid":"HDU-A1913"},{"y":1883,"a":"Théodore Labourieu","t":"Les crimes de Paris","b":"1822–1889","s":"...","doc_uid":"HDU-06754","author_uid":"HDU-A1913"},{"y":1853,"a":"Théodore de Foudras","t":"Suzanne d\u0027Estouteville","b":"1800–1872","s":"...","doc_uid":"HDU-02344","author_uid":"HDU-A1304"},{"y":1857,"a":"Théodore de Foudras","t":"Le Bonhomme de Maurevert, par le Mis de Foudras","b":"1800–1872","s":"...","doc_uid":"HDU-02725","author_uid":"HDU-A1304"},{"y":1891,"a":"Tony Bardin","t":"Le crime de Courbevoie","b":"","s":"...","doc_uid":"HDU-08351","author_uid":"HDU-A0210"},{"y":1934,"a":"Tristan Bernard","t":"Visites nocturnes","b":"1866–1947","s":"...","doc_uid":"HDU-11063","author_uid":"HDU-A0312"},{"y":1935,"a":"Tristan Bernard","t":"Robins des bois","b":"1866–1947","s":"...","doc_uid":"HDU-11086","author_uid":"HDU-A0312"},{"y":1872,"a":"Victor Perceval","t":"Un drame judiciaire. La Marquise de Douhault, par Victor Perceval","b":"1835–1887","s":"...","doc_uid":"HDU-04567","author_uid":"HDU-A2664"},{"y":1930,"a":"Victor Rickard","t":"Le double mystère de la maison vide","b":"","s":"...","doc_uid":"HDU-10973","author_uid":"HDU-A2931"},{"y":1880,"a":"Wilfrid Pagart","t":"Un héros de treize ans","b":"","s":"...","doc_uid":"HDU-06153","author_uid":"HDU-A2613"},{"y":1872,"a":"Wilkie Collins","t":"Mari et femme, roman anglais, traduit... par Charles-Bernard Derosne","b":"1824–1889","s":"...","doc_uid":"HDU-04524","author_uid":"HDU-A0759"},{"y":1872,"a":"Wilkie Collins","t":"Wilkie Collins. La Pierre de Lune, roman anglais, traduit par Mme la Ctesse Gédéon de Clermont-Tonnerre","b":"1824–1889","s":"...","doc_uid":"HDU-04525","author_uid":"HDU-A0759"},{"y":1876,"a":"Wilkie Collins","t":"La piste du crime","b":"1824–1889","s":"...","doc_uid":"HDU-04996","author_uid":"HDU-A0759"},{"y":1881,"a":"Wilkie Collins","t":"L\u0027Hôtel hanté, roman traduit de l\u0027anglais... par Henry Dallemagne","b":"1824–1889","s":"...","doc_uid":"HDU-06260","author_uid":"HDU-A0759"},{"y":1889,"a":"Wilkie Collins","t":"L\u0027hôtel hanté","b":"1824–1889","s":"...","doc_uid":"HDU-07988","author_uid":"HDU-A0759"},{"y":1892,"a":"Wilkie Collins","t":"C\u0027était écrit !","b":"1824–1889","s":"...","doc_uid":"HDU-08496","author_uid":"HDU-A0759"},{"y":1898,"a":"Wilkie Collins","t":"La pierre de lune","b":"1824–1889","s":"...","doc_uid":"HDU-09159","author_uid":"HDU-A0759"},{"y":1901,"a":"William Busnach","t":"Le crime du bois de Verrières, instruction judiciaire","b":"1832–1907","s":"...","doc_uid":"HDU-09446","author_uid":"HDU-A0558"},{"y":1874,"a":"William Cobb","t":"Les mystères de New-York","b":"","s":"...","doc_uid":"HDU-04731","author_uid":"HDU-A0749"},{"y":1868,"a":"William Godwin","t":"Caleb Williams, ou les Choses comme elles sont, par W. Godwin. Traduction nouvelle, par M. Amédée Pichot","b":"1756–1836","s":"...","doc_uid":"HDU-04208","author_uid":"HDU-A1482"},{"y":1878,"a":"William Harrison Ainsworth","t":"Jack Sheppard, ou Les chevaliers du brouillard","b":"1805–1882","s":"...","doc_uid":"HDU-05428","author_uid":"HDU-A0023"},{"y":1859,"a":"William Makepeace Thackeray","t":"Les Mémoires d\u0027un valet de pied, traduits par William L. Hughes. [Avec une préface.]","b":"1811–1863","s":"...","doc_uid":"HDU-02991","author_uid":"HDU-A3306"},{"y":1856,"a":"Xavier de Montépin","t":"L\u0027Idiot, par Xavier de Montépin","b":"1823–1902","s":"...","doc_uid":"HDU-02654","author_uid":"HDU-A2456"},{"y":1857,"a":"Xavier de Montépin","t":"Les Chevaliers du lansquenet, par le Mis de Foudras et Xavier de Montépin...","b":"1823–1902","s":"...","doc_uid":"HDU-02760","author_uid":"HDU-A2456"},{"y":1866,"a":"Xavier de Montépin","t":"La Fille du meurtrier, par Xavier de Montépin","b":"1823–1902","s":"...","doc_uid":"HDU-03966","author_uid":"HDU-A2456"},{"y":1876,"a":"Xavier de Montépin","t":"Le ventriloque","b":"1823–1902","s":"...","doc_uid":"HDU-05087","author_uid":"HDU-A2456"},{"y":1877,"a":"Xavier de Montépin","t":"Les enfers de Paris","b":"1823–1902","s":"...","doc_uid":"HDU-05337","author_uid":"HDU-A2456"},{"y":1877,"a":"Xavier de Montépin","t":"Une fleur aux enchères","b":"1823–1902","s":"...","doc_uid":"HDU-05340","author_uid":"HDU-A2456"},{"y":1878,"a":"Xavier de Montépin","t":"La Bâtarde...","b":"1823–1902","s":"...","doc_uid":"HDU-05630","author_uid":"HDU-A2456"},{"y":1878,"a":"Xavier de Montépin","t":"La veuve du caissier","b":"1823–1902","s":"...","doc_uid":"HDU-05634","author_uid":"HDU-A2456"},{"y":1878,"a":"Xavier de Montépin","t":"Les maris de Valentine","b":"1823–1902","s":"...","doc_uid":"HDU-05636","author_uid":"HDU-A2456"},{"y":1879,"a":"Xavier de Montépin","t":"Une dame de pique","b":"1823–1902","s":"...","doc_uid":"HDU-05937","author_uid":"HDU-A2456"},{"y":1880,"a":"Xavier de Montépin","t":"Le fiacre n° 13","b":"1823–1902","s":"...","doc_uid":"HDU-06141","author_uid":"HDU-A2456"},{"y":1880,"a":"Xavier de Montépin","t":"Les filles de bronze","b":"1823–1902","s":"...","doc_uid":"HDU-06142","author_uid":"HDU-A2456"},{"y":1881,"a":"Xavier de Montépin","t":"Mam\u0027zelle Mélie","b":"1823–1902","s":"...","doc_uid":"HDU-06350","author_uid":"HDU-A2456"},{"y":1883,"a":"Xavier de Montépin","t":"Le dernier duc d\u0027Hallali","b":"1823–1902","s":"...","doc_uid":"HDU-06789","author_uid":"HDU-A2456"},{"y":1883,"a":"Xavier de Montépin","t":"Simone et Marie","b":"1823–1902","s":"...","doc_uid":"HDU-06792","author_uid":"HDU-A2456"},{"y":1884,"a":"Xavier de Montépin","t":"L\u0027homme aux figures de cire","b":"1823–1902","s":"...","doc_uid":"HDU-07051","author_uid":"HDU-A2456"},{"y":1885,"a":"Xavier de Montépin","t":"Le crime d\u0027Asnières","b":"1823–1902","s":"...","doc_uid":"HDU-07291","author_uid":"HDU-A2456"},{"y":1885,"a":"Xavier de Montépin","t":"Les mystères du Palais-royal","b":"1823–1902","s":"...","doc_uid":"HDU-07292","author_uid":"HDU-A2456"},{"y":1885,"a":"Xavier de Montépin","t":"Son Altesse l\u0027Amour, grand roman dramatique, par Xavier de Montépin","b":"1823–1902","s":"...","doc_uid":"HDU-07294","author_uid":"HDU-A2456"},{"y":1888,"a":"Xavier de Montépin","t":"La belle Angèle","b":"1823–1902","s":"...","doc_uid":"HDU-07871","author_uid":"HDU-A2456"},{"y":1888,"a":"Xavier de Montépin","t":"Le gros lot","b":"1823–1902","s":"...","doc_uid":"HDU-07872","author_uid":"HDU-A2456"},{"y":1895,"a":"Xavier de Montépin","t":"La demoiselle du château","b":"1823–1902","s":"...","doc_uid":"HDU-08871","author_uid":"HDU-A2456"},{"y":1900,"a":"Xavier de Montépin","t":"Chanteuse des rues","b":"1823–1902","s":"...","doc_uid":"HDU-09406","author_uid":"HDU-A2456"},{"y":1903,"a":"Xavier de Montépin","t":"La porteuse de pain","b":"1823–1902","s":"...","doc_uid":"HDU-09647","author_uid":"HDU-A2456"},{"y":1890,"a":"Xavier-de Montépin","t":"Marâtre","b":"1823–1902","s":"...","doc_uid":"HDU-08274","author_uid":"HDU-A2456"},{"y":1887,"a":"Yves Robert","t":"La jolie blanchisseuse","b":"","s":"...","doc_uid":"HDU-07689","author_uid":"HDU-A2942"},{"y":1883,"a":"Édouard Ducret","t":"Paris canaille, moeurs contemporaines, par Édouard Ducret","b":"1854–1900","s":"...","doc_uid":"HDU-06713","author_uid":"HDU-A1083"},{"y":1919,"a":"Édouard Pinon","t":"Bon ami","b":"","s":"...","doc_uid":"HDU-10499","author_uid":"HDU-A2729"},{"y":1882,"a":"Édouard-Auguste Spoll","t":"Le banquier des jésuites","b":"1833–1914","s":"...","doc_uid":"HDU-06604","author_uid":"HDU-A3224"},{"y":1879,"a":"Élie Berthet","t":"Les cagnards de l\u0027Hôtel-Dieu de Paris","b":"1815–1891","s":"...","doc_uid":"HDU-05764","author_uid":"HDU-A0324"},{"y":1881,"a":"Élie Berthet","t":"Le charlatan","b":"1815–1891","s":"...","doc_uid":"HDU-06236","author_uid":"HDU-A0324"},{"y":1867,"a":"Émile Gaboriau","t":"Le Dossier n°113, par Émile Gaboriau","b":"1832–1873","s":"...","doc_uid":"HDU-04085","author_uid":"HDU-A1354"},{"y":1867,"a":"Émile Gaboriau","t":"Le crime d\u0027Orcival","b":"1832–1873","s":"...","doc_uid":"HDU-04086","author_uid":"HDU-A1354"},{"y":1870,"a":"Émile Gaboriau","t":"La vie infernale","b":"1832–1873","s":"...","doc_uid":"HDU-04439","author_uid":"HDU-A1354"},{"y":1870,"a":"Émile Gaboriau","t":"Les gens de bureau","b":"1832–1873","s":"...","doc_uid":"HDU-04440","author_uid":"HDU-A1354"},{"y":1874,"a":"Émile Gaboriau","t":"La corde au cou","b":"1832–1873","s":"...","doc_uid":"HDU-04752","author_uid":"HDU-A1354"},{"y":1876,"a":"Émile Gaboriau","t":"Le petit vieux des Batignolles","b":"1832–1873","s":"...","doc_uid":"HDU-05034","author_uid":"HDU-A1354"},{"y":1885,"a":"Émile Gaboriau","t":"La dégringolade","b":"1832–1873","s":"...","doc_uid":"HDU-07224","author_uid":"HDU-A1354"},{"y":1875,"a":"Émile Richebourg","t":"La dame voilée","b":"1833–1898","s":"...","doc_uid":"HDU-04913","author_uid":"HDU-A2928"},{"y":1877,"a":"Émile Richebourg","t":"La fille du chanvrier","b":"1833–1898","s":"...","doc_uid":"HDU-05364","author_uid":"HDU-A2928"},{"y":1877,"a":"Émile Richebourg","t":"Les deux berceaux","b":"1833–1898","s":"...","doc_uid":"HDU-05365","author_uid":"HDU-A2928"},{"y":1878,"a":"Émile Richebourg","t":"La fille maudite","b":"1833–1898","s":"...","doc_uid":"HDU-05673","author_uid":"HDU-A2928"},{"y":1880,"a":"Émile Richebourg","t":"Andréa la charmeuse","b":"1833–1898","s":"...","doc_uid":"HDU-06168","author_uid":"HDU-A2928"},{"y":1880,"a":"Émile Richebourg","t":"Le fils","b":"1833–1898","s":"...","doc_uid":"HDU-06169","author_uid":"HDU-A2928"},{"y":1882,"a":"Émile Richebourg","t":"Jean Loup","b":"1833–1898","s":"...","doc_uid":"HDU-06583","author_uid":"HDU-A2928"},{"y":1884,"a":"Émile Richebourg","t":"La petite Mionne","b":"1833–1898","s":"...","doc_uid":"HDU-07088","author_uid":"HDU-A2928"},{"y":1885,"a":"Émile Richebourg","t":"Les millions de monsieur Joramie","b":"1833–1898","s":"...","doc_uid":"HDU-07315","author_uid":"HDU-A2928"},{"y":1888,"a":"Émile Richebourg","t":"La comtesse Paule","b":"1833–1898","s":"...","doc_uid":"HDU-07908","author_uid":"HDU-A2928"},{"y":1888,"a":"Émile Richebourg","t":"L\u0027idiote","b":"1833–1898","s":"...","doc_uid":"HDU-07909","author_uid":"HDU-A2928"},{"y":1890,"a":"Émile Richebourg","t":"La grandmère...","b":"1833–1898","s":"...","doc_uid":"HDU-08304","author_uid":"HDU-A2928"},{"y":1898,"a":"Émile Richebourg","t":"Les millions de M. Joramie","b":"1833–1898","s":"...","doc_uid":"HDU-09224","author_uid":"HDU-A2928"},{"y":1859,"a":"Émile Souvestre","t":"Le Mendiant de Saint-Roch, par Émile Souvestre","b":"1806–1854","s":"...","doc_uid":"HDU-02984","author_uid":"HDU-A3213"},{"y":1929,"a":"Émile Zavie","t":"Les dieux de la tribu","b":"1884–1943","s":"...","doc_uid":"HDU-10937","author_uid":"HDU-A3619"},{"y":1861,"a":"Étienne Enault","t":"Les Mystères de la conscience, par Étienne Enault","b":"1816–1883","s":"...","doc_uid":"HDU-03192","author_uid":"HDU-A1162"}];
+
+const PAGE_SIZE = 50;
+let filtered = [...CORPUS];
+let currentPage = 0;
+let currentSort = { key: 'a', asc: true };
+
+// Decades from data
+const decadeSet = new Set();
+CORPUS.forEach(d => { if (d.y > 0) decadeSet.add(Math.floor(d.y/10)*10); });
+const decKeys = [...decadeSet].sort();
+const filterSelect = document.getElementById('decadeFilter');
+decKeys.forEach(d => {
+  const opt = document.createElement('option');
+  opt.value = d;
+  opt.textContent = d === 1950 ? "1950" : `${d}–${d+9}`;
+  filterSelect.appendChild(opt);
+});
+
+function esc(s) {
+  if (s == null) return '';
+  const el = document.createElement('span');
+  el.textContent = s;
+  return el.innerHTML;
+}
+
+function renderTable() {
+  const tbody = document.getElementById('corpusBody');
+  const start = currentPage * PAGE_SIZE;
+  const page = filtered.slice(start, start + PAGE_SIZE);
+
+  tbody.innerHTML = page.map(d => {
+    return `<tr>
+      <td class="col-author">${esc(d.a)}</td>
+      <td class="col-bio">${esc(d.b || '')}</td>
+      <td class="col-title">${esc(d.t)}</td>
+      <td class="col-year">${d.y || ''}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('resultCount').textContent =
+    `${filtered.length} result${filtered.length !== 1 ? 's' : ''}`;
+
+  renderPagination();
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const pag = document.getElementById('pagination');
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+
+  let html = '';
+  if (currentPage > 0) html += `<button onclick="goPage(${currentPage - 1})">← Prev.</button>`;
+
+  const start = Math.max(0, currentPage - 2);
+  const end = Math.min(totalPages, currentPage + 3);
+
+  if (start > 0) html += `<button onclick="goPage(0)">1</button>`;
+  if (start > 1) html += `<button disabled>…</button>`;
+
+  for (let i = start; i < end; i++) {
+    html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i + 1}</button>`;
+  }
+
+  if (end < totalPages - 1) html += `<button disabled>…</button>`;
+  if (end < totalPages) html += `<button onclick="goPage(${totalPages - 1})">${totalPages}</button>`;
+
+  if (currentPage < totalPages - 1) html += `<button onclick="goPage(${currentPage + 1})">Next →</button>`;
+
+  pag.innerHTML = html;
+}
+
+function goPage(n) {
+  currentPage = n;
+  renderTable();
+  document.querySelector('.corpus-table').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const dec = document.getElementById('decadeFilter').value;
+
+  filtered = CORPUS.filter(d => {
+    if (dec && Math.floor(d.y/10)*10 !== parseInt(dec)) return false;
+    if (q) {
+      const hay = ((d.a || '') + ' ' + (d.t || '') + ' ' + (d.y || '')).toLowerCase();
+      return q.split(/\s+/).every(w => hay.includes(w));
+    }
+    return true;
+  });
+  sortFiltered();
+  currentPage = 0;
+  renderTable();
+}
+
+function sortFiltered() {
+  const { key, asc } = currentSort;
+  filtered.sort((a, b) => {
+    let va = a[key], vb = b[key];
+    if (va == null) va = '';
+    if (vb == null) vb = '';
+    if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
+    if (va < vb) return asc ? -1 : 1;
+    if (va > vb) return asc ? 1 : -1;
+    return 0;
+  });
+}
+
+function sortTable(key) {
+  if (currentSort.key === key) currentSort.asc = !currentSort.asc;
+  else currentSort = { key, asc: true };
+
+  document.querySelectorAll('.corpus-table thead th').forEach(th => {
+    const arrow = th.querySelector('.sort-arrow');
+    if (!arrow) return;
+    if (th.dataset.sort === key) {
+      arrow.textContent = currentSort.asc ? '▲' : '▼';
+      th.classList.add('sorted');
+    } else {
+      arrow.textContent = '';
+      th.classList.remove('sorted');
+    }
+  });
+  sortFiltered();
+  currentPage = 0;
+  renderTable();
+}
+
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+document.getElementById('decadeFilter').addEventListener('change', applyFilters);
+
+sortFiltered();
+renderTable();
+</script>
+</body>
+</html>

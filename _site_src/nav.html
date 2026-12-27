@@ -1,0 +1,14 @@
+<nav class="sticky-nav" id="stickyNav" aria-label="[[= 'Navigation principale' if lang=='fr' else 'Main navigation' =]]">
+  <div class="nav-content">
+    <div class="nav-links" id="navLinks">
+      [% for key, en, fr in menu %]
+      <a href="[[= paths[key] =]]"[% if page==key or (page=='all_talks' and key=='talks') %] aria-current="page"[% endif %]>[[= fr if lang=='fr' else en =]]</a>
+      [% endfor %]
+    </div>
+    <div class="nav-controls">
+      [% include 'switch.html' %]
+      <button class="theme-toggle" id="themeToggle" aria-label="[[= 'Changer de thème' if lang=='fr' else 'Toggle dark mode' =]]"></button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="[[= lang =]]">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[[= t.corpus_fictions_gallica_raffine_6 =]]</title>
+<meta name="description" content="[[= t.corpus_fictions_gallica_raffine_description =]]">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-deep: #F5F5F5;
+  --text: #000000;
+  --text-muted: #5A5A5A;
+  --text-light: #8A8A8A;
+  --accent: #000000;
+  --accent-light: #000000;
+  --accent-2: #14479E;
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --red: #B3261E;
+  --blue: #14479E;
+  --gold: #767676;
+  --gold-light: #CFCFCF;
+  --border: #DCDCDC;
+  --border-light: #EDEDED;
+  --shadow: rgba(0, 0, 0, 0.07);
+  --score-high: #2F6B3C;
+  --score-mid: #8A6A2E;
+  --score-low: #8C8C8C;
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+/* [% if lang == 'en' %]Breadcrumbs[% else %]Fil d’Ariane[% endif %] */
+.breadcrumbs {
+  padding: .75rem clamp(1rem, 3vw, 1.5rem) 0;
+  color: var(--text-muted);
+  font: .8125rem/1.5 var(--font-mono);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+.breadcrumbs li + li::before {
+  content: "";
+  height: 1em;
+  border-left: 1px solid #bbb;
+  transform: skew(-18deg);
+  margin-right: .85rem;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.hero {
+  padding: 2.5rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4A882' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.7;
+}
+.hero-inner { position: relative; max-width: 820px; margin: 0 auto; }
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  font-style: italic;
+}
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+/* SECTIONS */
+.container { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 4rem 0; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+p { margin-bottom: 1rem; }
+p + p { text-indent: 1.5em; }
+
+/* PIPELINE */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr auto) 1fr;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin: 2.5rem 0;
+}
+@media (max-width: 800px) {
+  .pipeline {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .pipeline-arrow { display: none; }
+}
+.pipeline-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s;
+}
+.pipeline-step:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.pipeline-step .num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.pipeline-step .count {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.pipeline-step .label {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.pipeline-step .detail {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+.pipeline-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+/* CHART */
+.chart-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem 1.5rem 1.5rem;
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+.bar-col {
+  display: grid;
+  grid-template-rows: 200px 1.6rem;
+  margin-top: 1.5rem;
+  justify-items: center;
+  font: .75rem/1.5 var(--font-mono);
+  color: var(--text-muted);
+}
+.bar {
+  grid-row: 1;
+  height: max(2px, var(--share));
+  align-self: end;
+  width: min(80%, 28px);
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+}
+.bar-col:hover .bar { background: var(--gold); }
+.bar-label { grid-row: 2; align-self: end; }
+.bar-val { grid-area: 1 / 1; align-self: end; z-index: 1; }
+.bar-col { grid-template-columns: 100%; }
+.bar { grid-column: 1; }
+.chart-wrap .chart-note { margin: 1.25rem 0 0; font-size: .85rem; color: var(--text-muted); }
+.citation-box code { overflow-wrap: anywhere; }
+@media (max-width: 48rem) {
+  .chart-wrap { padding: 1rem; }
+  .bar-chart { grid-template-columns: 1fr; gap: .35rem; }
+  .bar-col {
+    grid-template-columns: 4ch minmax(0, 1fr) 4ch;
+    grid-template-rows: auto; margin-top: 0;
+    align-items: center;
+    gap: .75rem;
+  }
+  .bar-label { grid-area: 1 / 1; align-self: center; }
+  .bar { grid-area: 1 / 2; justify-self: start; align-self: center;
+    height: .75rem; width: max(2px, var(--share)); border-radius: 0 3px 3px 0; }
+  .bar-val { --offset: 0px; grid-area: 1 / 3; justify-self: end; align-self: center; }
+}
+
+/* AUTHORS */
+.authors-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+.author-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.82rem;
+}
+.author-tag .count {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-light);
+}
+
+/* SUB-CORPUS CARDS */
+.subcorpus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+@media (max-width: 700px) { .subcorpus-grid { grid-template-columns: 1fr; } }
+.subcorpus-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem 1.75rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+.subcorpus-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.subcorpus-card.policier::before { background: var(--accent-2); }
+.subcorpus-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+.subcorpus-card:hover::before { transform: scaleX(1); }
+.subcorpus-card .ic {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.subcorpus-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.subcorpus-card .big-num {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin: 0.5rem 0 0.3rem;
+}
+.subcorpus-card.policier .big-num { color: var(--accent-2); }
+.subcorpus-card .nlbl {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+.subcorpus-card .desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+.subcorpus-card .arrow {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.subcorpus-card.policier .arrow { color: var(--accent-2); }
+
+/* DOWNLOAD */
+.download-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.dl-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s;
+}
+.dl-item:hover { border-color: var(--gold); background: var(--accent-soft); }
+.dl-icon {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--gold);
+  width: 1.5rem;
+}
+.dl-info { display: flex; flex-direction: column; }
+.dl-name { font-weight: 600; font-size: 0.88rem; }
+.dl-desc { font-size: 0.72rem; color: var(--text-light); }
+
+/* CITATION */
+.citation-box {
+  background: var(--bg-deep);
+  border-left: 3px solid var(--gold);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 0.88rem;
+  border-radius: 0 6px 6px 0;
+}
+.citation-box code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  display: block;
+  white-space: pre-wrap;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  border-top: 1px solid var(--border-light);
+}
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+.sep {
+  width: 40px;
+  height: 2px;
+  background: var(--gold-light);
+  margin: 3rem auto;
+  border-radius: 1px;
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+.fade-in:nth-child(2) { animation-delay: 0.1s; }
+.fade-in:nth-child(3) { animation-delay: 0.2s; }
+.fade-in:nth-child(4) { animation-delay: 0.3s; }
+
+/* --- neutral pass --- */
+.hero::before { display: none; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+.hero-label, .section-label, .stat-label, .nlbl, .ic, .pipeline-step .num {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  color: var(--text-light);
+}
+.stat-num, .count, .big-num, .bar-val, .bar-label, .col-year {
+  font-variant-numeric: tabular-nums;
+}
+.stat-item { margin: 0 1.25rem; }
+.author-tag, .pipeline-step, .subcorpus-card, .download-box, .dl-item,
+.chart-wrap, .corpus-table, .methodo, .citation-box { border-radius: 4px; }
+.pipeline-step:hover, .subcorpus-card:hover, .author-tag:hover { transform: none; }
+.pipeline-step:hover { border-color: var(--text); box-shadow: none; }
+.subcorpus-card:hover { box-shadow: 0 4px 16px var(--shadow); }
+.subcorpus-card::before { background: var(--red); }
+.subcorpus-card .big-num, .subcorpus-card .arrow { color: var(--red); }
+.subcorpus-card.policier::before { background: var(--blue); }
+.subcorpus-card.policier .big-num, .subcorpus-card.policier .arrow { color: var(--blue); }
+
+@media (max-width: 600px) {
+  .container { padding-inline: 1rem; }
+  .hero { padding-inline: 1rem; }
+}
+</style>
+[% include 'languages.html' %]
+</head>
+<body>
+
+<div class="corpus-top">
+<nav class="breadcrumbs" aria-label="[% if lang == 'en' %]Breadcrumbs[% else %]Fil d’Ariane[% endif %]">
+  <ol>
+    <li><a href="[[= paths.index =]]"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
+    <li aria-current="page">Fictions Littéraires de Gallica</li>
+  </ol>
+</nav>
+  <div class="corpus-actions">
+    [% if sibling %]<a class="other-genre" href="[[= paths[sibling] =]]">[[= sibling_label =]] <span aria-hidden="true">→</span></a>[% endif %]
+    [% include 'switch.html' %]
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-label fade-in">[[= t.corpus_fictions_gallica_raffine_25 =]]</div>
+    <h1 class="fade-in">[[= t.corpus_fictions_gallica_raffine_27 =]] <em>[[= t.corpus_fictions_gallica_raffine_28 =]]<br>[[= t.corpus_fictions_gallica_raffine_29 =]]</em></h1>
+    <p class="hero-sub fade-in">[[= t.corpus_fictions_gallica_raffine_32 =]]</p>
+    <div class="stats-row fade-in">
+      <div class="stat-item">
+        <div class="stat-num">10 859</div>
+        <div class="stat-label">[[= t.corpus_fictions_gallica_raffine_38 =]]</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3 651</div>
+        <div class="stat-label">[[= t.corpus_fictions_gallica_raffine_44 =]]</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1800–1950</div>
+        <div class="stat-label">[[= t.corpus_fictions_gallica_raffine_50 =]]</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sep"></div>
+
+
+<section>
+  <div class="container">
+    <div class="section-label">[[= t.corpus_fictions_gallica_raffine_60 =]]</div>
+    <h2>[[= t.corpus_fictions_gallica_raffine_62 =]]</h2>
+    <p>[[= t.corpus_fictions_gallica_raffine_64 =]] <em>Fictions Littéraires de Gallica</em> [[= t.corpus_fictions_gallica_raffine_66 =]]<a href="https://zenodo.org/records/4751204" style="color:var(--accent)">Zenodo, 2021</a>[[= t.corpus_fictions_gallica_raffine_68 =]]</p>
+
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="num">Source</div>
+        <div class="count">19 240</div>
+        <div class="label">[[= t.corpus_fictions_gallica_raffine_76 =]]</div>
+        <div class="detail">Langlais 2021, Zenodo</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="num">[[= t.corpus_fictions_gallica_raffine_84 =]]</div>
+        <div class="count">12 176</div>
+        <div class="label">[[= t.corpus_fictions_gallica_raffine_88 =]]</div>
+        <div class="detail">[[= t.corpus_fictions_gallica_raffine_90 =]]</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="num">[[= t.corpus_fictions_gallica_raffine_96 =]]</div>
+        <div class="count">11 909</div>
+        <div class="label">[[= t.corpus_fictions_gallica_raffine_100 =]]</div>
+        <div class="detail">[[= t.corpus_fictions_gallica_raffine_102 =]]</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="num">[[= t.corpus_fictions_gallica_raffine_108 =]]</div>
+        <div class="count">10 992</div>
+        <div class="label">[[= t.corpus_fictions_gallica_raffine_112 =]]</div>
+        <div class="detail">[[= t.corpus_fictions_gallica_raffine_114 =]]</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="num">Final</div>
+        <div class="count">10 859</div>
+        <div class="label">[[= t.corpus_fictions_gallica_raffine_124 =]]</div>
+        <div class="detail">[[= t.corpus_fictions_gallica_raffine_126 =]]</div>
+      </div>
+    </div>
+
+    <p>[[= t.corpus_fictions_gallica_raffine_130 =]]</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+
+<section>
+  <div class="container">
+    <div class="section-label">[[= t.corpus_fictions_gallica_raffine_138 =]]</div>
+    <h2>[[= t.corpus_fictions_gallica_raffine_140 =]]</h2>
+    <div class="chart-wrap">
+      <div class="chart-title">[[= t.corpus_fictions_gallica_raffine_143 =]]</div>
+      <div class="bar-chart" id="decadeChart"></div>
+      <p class="chart-note">[[= t.corpus_fictions_gallica_raffine_147 =]]</p>
+    </div>
+    <p>[[= t.corpus_fictions_gallica_raffine_150 =]] [% if lang == 'en' %]19th[% else %]<span style="font-variant:small-caps">xix</span><sup>e</sup>[% endif %] [[= t.corpus_fictions_gallica_raffine_154 =]]</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+
+<section>
+  <div class="container">
+    <div class="section-label">[[= t.corpus_fictions_gallica_raffine_162 =]]</div>
+    <h2>[[= t.corpus_fictions_gallica_raffine_164 =]]</h2>
+    <p>[[= t.corpus_fictions_gallica_raffine_166 =]]</p>
+    <div class="authors-grid" id="authorsCloud"></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+
+<section>
+  <div class="container">
+    <div class="section-label">[[= t.corpus_fictions_gallica_raffine_176 =]]</div>
+    <h2>[[= t.corpus_fictions_gallica_raffine_178 =]]</h2>
+    <p>[[= t.corpus_fictions_gallica_raffine_180 =]]</p>
+
+    <div class="subcorpus-grid">
+      <a href="[[= paths.corpus_aventures =]]" class="subcorpus-card">
+        <div class="ic">[[= t.corpus_fictions_gallica_raffine_184 =]]</div>
+        <h3>[[= t.corpus_fictions_gallica_raffine_186 =]]</h3>
+        <div class="big-num">1 294</div>
+        <div class="nlbl">[[= t.corpus_fictions_gallica_raffine_190 =]]</div>
+        <div class="desc">[[= t.corpus_fictions_gallica_raffine_192 =]] <em>k</em>[[= t.corpus_fictions_gallica_raffine_194 =]]</div>
+        <div class="arrow">[[= t.corpus_fictions_gallica_raffine_196 =]]</div>
+      </a>
+
+      <a href="[[= paths.corpus_policier =]]" class="subcorpus-card policier">
+        <div class="ic">[[= t.corpus_fictions_gallica_raffine_200 =]]</div>
+        <h3>[[= t.corpus_fictions_gallica_raffine_202 =]]</h3>
+        <div class="big-num">601</div>
+        <div class="nlbl">[[= t.corpus_fictions_gallica_raffine_206 =]]</div>
+        <div class="desc">[[= t.corpus_fictions_gallica_raffine_208 =]]</div>
+        <div class="arrow">[[= t.corpus_fictions_gallica_raffine_210 =]]</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+
+<section>
+  <div class="container">
+    <div class="section-label">[[= t.corpus_fictions_gallica_raffine_220 =]]</div>
+    <h2>[[= t.corpus_fictions_gallica_raffine_222 =]]</h2>
+    <div class="download-box">
+      <p style="margin-bottom: 0.5rem;">[[= t.corpus_fictions_gallica_raffine_225 =]]</p>
+      <div class="dl-grid">
+        <a href="https://zenodo.org/records/22710922" class="dl-item">
+          <span class="dl-icon">⊞</span>
+          <div class="dl-info">
+            <span class="dl-name">metadata_gallica.tsv</span>
+            <span class="dl-desc">[[= t.corpus_fictions_gallica_raffine_234 =]]</span>
+          </div>
+        </a>
+        <a href="https://zenodo.org/records/22710922" class="dl-item">
+          <span class="dl-icon">↓</span>
+          <div class="dl-info">
+            <span class="dl-name">txts_gallica.zip</span>
+            <span class="dl-desc">[[= t.corpus_fictions_gallica_raffine_244 =]]</span>
+          </div>
+        </a>
+        <a href="[[= paths.corpus_aventures =]]" class="dl-item">
+          <span class="dl-icon">⚔</span>
+          <div class="dl-info">
+            <span class="dl-name">[[= t.corpus_fictions_gallica_raffine_252 =]]</span>
+            <span class="dl-desc">[[= t.corpus_fictions_gallica_raffine_254 =]]</span>
+          </div>
+        </a>
+        <a href="[[= paths.corpus_policier =]]" class="dl-item">
+          <span class="dl-icon">🔍</span>
+          <div class="dl-info">
+            <span class="dl-name">[[= t.corpus_fictions_gallica_raffine_262 =]]</span>
+            <span class="dl-desc">[[= t.corpus_fictions_gallica_raffine_264 =]]</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="citation-box">
+      <strong>[[= t.corpus_fictions_gallica_raffine_271 =]]</strong>
+      <code>[[= t.corpus_fictions_gallica_raffine_273 =]]</code>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>[[= t.corpus_fictions_gallica_raffine_279 =]]</p>
+  <p><a href="[[= paths.index =]]">jeanbarre.eu</a></p>
+</footer>
+
+<script>
+const SUMMARY=[[= data | tojson =]];
+
+// Decade chart
+const decades = SUMMARY.decades;
+const maxCount = Math.max(...decades.map(d => d[1]));
+const chartEl = document.getElementById('decadeChart');
+decades.forEach(([dec, count]) => {
+  const share = count / maxCount * 100;
+  const period = dec === SUMMARY.year_max ? dec : `${dec}–${Math.min(dec + 9, SUMMARY.year_max)}`;
+  const col = document.createElement('div');
+  col.className = 'bar-col';
+  col.innerHTML = `
+    <div class="bar-val" style="transform:translateY(var(--offset, -${Math.max(2,share*2)+4}px))">${count}</div>
+    <div class="bar" style="--share:${share}%" title="[% if lang == 'en' %]${period} · ${count} novels[% else %]${period} : ${count} romans[% endif %]"></div>
+    <div class="bar-label">${dec}</div>
+  `;
+  chartEl.appendChild(col);
+});
+
+// Authors cloud
+const cloud = document.getElementById('authorsCloud');
+SUMMARY.top_authors.forEach(([name, count]) => {
+  const tag = document.createElement('span');
+  tag.className = 'author-tag';
+  tag.innerHTML = `${name} <span class="count">${count}</span>`;
+  cloud.appendChild(tag);
+});
+</script>
+</body>
+</html>

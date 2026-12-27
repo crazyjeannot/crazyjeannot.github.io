@@ -1,0 +1,890 @@
+{
+  "index_48": {
+    "en": "Postdoctoral researcher at",
+    "fr": "Postdoctorant au"
+  },
+  "index_50": {
+    "en": ", Frankfurt",
+    "fr": ", à Francfort"
+  },
+  "index_51": {
+    "en": "ERC project MELT, with",
+    "fr": "Projet ERC MELT, avec"
+  },
+  "index_55": {
+    "en": "PhD (2026):",
+    "fr": "Doctorat (2026)"
+  },
+  "index_58": {
+    "en": "LaTTiCe lab",
+    "fr": "laboratoire LaTTiCe"
+  },
+  "index_68": {
+    "en": "I work in",
+    "fr": "Mes recherches en"
+  },
+  "index_69": {
+    "en": "Computational Literary Studies",
+    "fr": "études littéraires computationnelles"
+  },
+  "index_70": {
+    "en": ", combining literary theory with NLP and machine learning to study how narrative forms emerge, circulate, and change across large digital archives.",
+    "fr": " portent sur la manière dont les formes narratives émergent, circulent et se transforment. Pour les étudier dans de grandes archives numériques, je combine théorie littéraire, traitement automatique des langues et apprentissage automatique."
+  },
+  "index_72": {
+    "en": "My PhD,",
+    "fr": "Ma thèse,"
+  },
+  "index_73": {
+    "en": "Modeling Genre Literature: Computational Methods and Genre Evolution in French-Language Fiction",
+    "fr": "Modéliser la littérature de genre : méthodes computationnelles et évolution des genres dans la fiction de langue française"
+  },
+  "index_74": {
+    "en": "(ENS-PSL, 2026), focused on popular narrative fiction from the late nineteenth to the first half of the twentieth century, with a particular interest in detective and adventure subgenres.",
+    "fr": "(ENS-PSL, 2026), porte sur la fiction populaire de la fin du XIXᵉ siècle à la première moitié du XXᵉ siècle, en particulier sur les romans policiers et d’aventures."
+  },
+  "index_76": {
+    "en": "Using large-scale corpora, vector-space models, and network analysis, I trace long-term shifts in textual patterns and character archetypes, such as the emergence and transformations of the detective figure.",
+    "fr": "À partir de grands corpus, de représentations vectorielles et de l’analyse de réseaux, j’étudie l’évolution des formes textuelles et des archétypes de personnages sur le temps long. Je m’intéresse notamment à l’apparition et aux transformations de la figure du détective."
+  },
+  "index_79": {
+    "en": "📄 Download CV",
+    "fr": "📄 Télécharger mon CV"
+  },
+  "index_81": {
+    "en": "📚 Download Publications List",
+    "fr": "📚 Télécharger la liste des publications"
+  },
+  "index_105": {
+    "en": "Research Interests",
+    "fr": "Thèmes de recherche"
+  },
+  "index_108": {
+    "en": "Computational Literary Studies",
+    "fr": "Études littéraires computationnelles"
+  },
+  "index_110": {
+    "en": "Natural Language Processing",
+    "fr": "Traitement automatique des langues"
+  },
+  "index_112": {
+    "en": "Literary Genre Evolution",
+    "fr": "Évolution des genres littéraires"
+  },
+  "index_114": {
+    "en": "Intertextuality",
+    "fr": "Intertextualité"
+  },
+  "index_116": {
+    "en": "Network Analysis",
+    "fr": "Analyse de réseaux"
+  },
+  "index_118": {
+    "en": "Computational Humanities",
+    "fr": "Humanités computationnelles"
+  },
+  "index_120": {
+    "en": "French Literature (19th-20th c.)",
+    "fr": "Littérature française (XIXᵉ–XXᵉ siècles)"
+  },
+  "index_123": {
+    "en": "Recent Updates",
+    "fr": "Actualités"
+  },
+  "index_128": {
+    "en": "| On 1 November I joined the",
+    "fr": "| Le 1ᵉʳ novembre, j’ai rejoint le"
+  },
+  "index_130": {
+    "en": "in Frankfurt as a postdoc in Oleg Sobchuk's ERC project",
+    "fr": "à Francfort pour un postdoctorat dans le cadre du projet ERC d’Oleg Sobchuk,"
+  },
+  "index_136": {
+    "en": "| Invited talk at the",
+    "fr": "| Conférence invitée au"
+  },
+  "index_139": {
+    "en": "« Modéliser la littérature de genre », study day on AI & Digital Humanities (Oct. 15)",
+    "fr": "« Modéliser la littérature de genre », journée d’étude sur l’IA et les humanités numériques (15 octobre)"
+  },
+  "index_143": {
+    "en": "| New journal article published!",
+    "fr": "| Parution d’un nouvel article"
+  },
+  "index_148": {
+    "en": "TL;DR on Bluesky",
+    "fr": "Résumé sur Bluesky"
+  },
+  "index_153": {
+    "en": "| Defended my PhD on June 5 at ENS Paris!",
+    "fr": "| J’ai soutenu ma thèse le 5 juin à l’ENS de Paris."
+  },
+  "index_154": {
+    "en": "The jury included Marie-Ève Thérenty, Matthieu Letourneux, Evelyn Gius, Claire Barel-Moisan and Ted Underwood.",
+    "fr": "Le jury réunissait Marie-Ève Thérenty, Matthieu Letourneux, Evelyn Gius, Claire Barel-Moisan et Ted Underwood."
+  },
+  "index_157": {
+    "en": "Software & Projects",
+    "fr": "Logiciels et projets"
+  },
+  "index_165": {
+    "en": "A tailored NLP pipeline for processing 19th and 20th century French literature. Adapts",
+    "fr": "Cette chaîne de traitement automatique de la littérature française des XIXᵉ et XXᵉ siècles adapte"
+  },
+  "index_167": {
+    "en": "for French novels, including named entity recognition, long coreference resolution, and character attributes extraction.",
+    "fr": "aux romans en français. Elle permet de reconnaître les entités nommées, de résoudre les coréférences à longue distance et d’extraire les attributs des personnages."
+  },
+  "index_169": {
+    "en": "Website",
+    "fr": "Site du projet"
+  },
+  "index_177": {
+    "en": "Refined Gallica Corpus",
+    "fr": "Fictions littéraires de Gallica"
+  },
+  "index_180": {
+    "en": "A curated corpus of 10,859 French novels from Gallica (BnF's digital library), cleaned and processed for computational literary analysis. Includes metadata enrichment, OCR quality filtering, and two genre-specific sub-corpora (adventure and detective fiction).",
+    "fr": "Ce corpus rassemble 10 859 romans en français issus de Gallica, la bibliothèque numérique de la BnF. J’ai enrichi les métadonnées, filtré les textes selon la qualité de la reconnaissance optique de caractères et constitué deux sous-corpus, l’un consacré au roman d’aventures, l’autre au roman policier."
+  },
+  "index_182": {
+    "en": "Website",
+    "fr": "Explorer le corpus"
+  },
+  "index_184": {
+    "en": "Paper",
+    "fr": "Article"
+  },
+  "index_188": {
+    "en": "Adventure sub-corpus",
+    "fr": "Romans d’aventures"
+  },
+  "index_190": {
+    "en": "Detective sub-corpus",
+    "fr": "Romans policiers"
+  },
+  "index_195": {
+    "en": "Research Replication Materials",
+    "fr": "Ressources pour la réplication"
+  },
+  "index_197": {
+    "en": "Code and data for reproducing key findings from my publications:",
+    "fr": "Code et données permettant de reproduire les principaux résultats de mes publications"
+  },
+  "index_203": {
+    "en": "Detective Archetype",
+    "fr": "Figure du détective"
+  },
+  "index_206": {
+    "en": "Featured Publications",
+    "fr": "Sélection de publications"
+  },
+  "index_219": {
+    "en": "Proceedings",
+    "fr": "Actes"
+  },
+  "index_230": {
+    "en": "This figure shows all the detectives in our corpus as dots in a map built from their character embeddings—numerical fingerprints that summarize the verbs, adjectives and nouns most often used around their name in the novels. Three main clusters emerge: one brings together the early, very rational “puzzle-solver” detectives of the late 19th and early 20th century, another groups the more human, empathic investigators of the interwar and mid-century period (like Maigret), and a third contains the later hardboiled and néo-polar detectives, whose language is more physical, colloquial and tied to social violence. The fact that nearby dots tend to come from similar publication years shows that these clusters trace a historical trajectory: as the way authors write about detectives changes, their embeddings drift across the map and form these three successive generations of the archetype.",
+    "fr": "Chaque point représente un détective. Sa position dépend des verbes, des adjectifs et des noms qui lui sont associés dans les textes. Trois groupes se dessinent. Le premier réunit les détectives qui résolvent des énigmes par le raisonnement, à la charnière des XIXᵉ et XXᵉ siècles. Le deuxième rassemble des enquêteurs plus empathiques, comme Maigret, de l’entre-deux-guerres au milieu du siècle. Le troisième regroupe les détectives du roman noir et du néo-polar, associés à un vocabulaire plus physique, plus familier et plus marqué par la violence sociale. La proximité des dates de publication au sein de chaque groupe permet de suivre ces transformations de la figure du détective."
+  },
+  "index_234": {
+    "en": "Cite this work",
+    "fr": "Citer cette publication"
+  },
+  "index_237": {
+    "en": "Copy",
+    "fr": "Copier"
+  },
+  "index_254": {
+    "en": "Proceedings",
+    "fr": "Actes"
+  },
+  "index_264": {
+    "en": "This figure shows how much each novel “resembles” other novels published before and after it, and compares two groups: canonical works (blue) and the rest of the archive (orange). For every book, we turn its text into a numerical vector and measure how similar it is to novels from different years, centering the graph on its publication date (0 on the x-axis). Both curves peak around the year of publication: books look most like the novels of their own time. But after that, the blue curve stays higher than the orange one: canonical novels remain more similar to later fiction than ordinary novels do. In other words, once they appear, canonical works keep “speaking the language” of future literature for longer, while most other books fade more quickly from the intertextual landscape.",
+    "fr": "Dans quelle mesure un roman ressemble-t-il aux œuvres publiées avant et après lui ? Pour chaque livre, nous calculons la similarité entre sa représentation vectorielle et celles de romans publiés à différentes dates. Le zéro de l’axe horizontal correspond à l’année de publication du livre étudié. Les deux courbes culminent autour de cette date. Ensuite, celle des œuvres canoniques (en bleu) reste au-dessus de celle des autres romans (en orange). Les œuvres qui entrent dans le canon restent donc plus longtemps proches des romans que l’on publie après elles."
+  },
+  "index_268": {
+    "en": "Cite this work",
+    "fr": "Citer cette publication"
+  },
+  "index_271": {
+    "en": "Copy",
+    "fr": "Copier"
+  },
+  "index_297": {
+    "en": "This figure zooms in on a single author, Colette, and maps each of her novels as a point in a 2D space built from their writing style (using the same kind of text-based features as in the main model). The blue dots are the novels that later became canonical, the orange ones are the rest. On this map, Colette’s canonical books cluster tightly together, mostly in a region corresponding to works from the late 1920s–1930s, while earlier popular series like Claudine sit farther away. This suggests that even within one author’s oeuvre, only a subset of texts shares the stylistic “signature” that institutions tend to select and preserve as canonical.",
+    "fr": "Chaque point de cette carte représente un roman de Colette. La proximité entre deux points reflète la ressemblance stylistique des œuvres, mesurée à partir des mêmes caractéristiques textuelles que dans le modèle principal. Les romans entrés dans le canon (en bleu) se regroupent dans une zone qui correspond surtout à la fin des années 1920 et aux années 1930. Les autres (en orange), dont les premiers succès de la série des Claudine, s’en éloignent. Au sein même de l’œuvre de Colette, la sélection canonique semble donc privilégier certains traits stylistiques."
+  },
+  "index_301": {
+    "en": "Cite this work",
+    "fr": "Citer cette publication"
+  },
+  "index_304": {
+    "en": "Copy",
+    "fr": "Copier"
+  },
+  "index_309": {
+    "en": "(CC BY 4.0) Jean Barré — Template inspired by",
+    "fr": "(CC BY 4.0) Jean Barré — Site inspiré des modèles de"
+  },
+  "index_311": {
+    "en": "and",
+    "fr": "et"
+  },
+  "index_description": {
+    "en": "Personal website of Jean Barré - Dr. in Computational Literary Studies",
+    "fr": "Jean Barré, chercheur en études littéraires computationnelles à Francfort. Recherches, publications, corpus et enseignements."
+  },
+  "corpus_policier_6": {
+    "en": "Detective fiction — Fictions de Gallica",
+    "fr": "Corpus du roman policier — Fictions de Gallica"
+  },
+  "corpus_policier_20": {
+    "en": "Main corpus",
+    "fr": "Corpus général"
+  },
+  "corpus_policier_23": {
+    "en": "Detective fiction",
+    "fr": "Roman policier"
+  },
+  "corpus_policier_29": {
+    "en": "Genre collection",
+    "fr": "Sous-corpus générique"
+  },
+  "corpus_policier_31": {
+    "en": "Detective",
+    "fr": "Le roman"
+  },
+  "corpus_policier_32": {
+    "en": "fiction",
+    "fr": "policier"
+  },
+  "corpus_policier_35": {
+    "en": "Supervised classification followed by corrections based on a similarity graph identified 601 detective novels in the Gallica corpus.",
+    "fr": "601 romans policiers identifiés dans le corpus Gallica par classification supervisée et correction par graphe de similarité."
+  },
+  "corpus_policier_41": {
+    "en": "Novels identified",
+    "fr": "Romans identifiés"
+  },
+  "corpus_policier_47": {
+    "en": "Period of growth",
+    "fr": "Période d'essor"
+  },
+  "corpus_policier_55": {
+    "en": "Method",
+    "fr": "Méthode"
+  },
+  "corpus_policier_57": {
+    "en": "Identifying detective fiction",
+    "fr": "Identification du genre"
+  },
+  "corpus_policier_60": {
+    "en": "Training sample.",
+    "fr": "Amorce d'entraînement."
+  },
+  "corpus_policier_61": {
+    "en": "Historical detective novels annotated in the Chapitres corpus.",
+    "fr": "Romans policiers historiques tirés de l'annotation du corpus Chapitres."
+  },
+  "corpus_policier_64": {
+    "en": "Classifier.",
+    "fr": "Classifieur."
+  },
+  "corpus_policier_65": {
+    "en": "A linear support vector machine uses a bag-of-words representation based on the 5,000 most frequent words.",
+    "fr": "SVM linéaire sur représentation BoW (5 000 mots les plus fréquents)."
+  },
+  "corpus_policier_68": {
+    "en": "Graph-based correction.",
+    "fr": "Correction par graphe."
+  },
+  "corpus_policier_69": {
+    "en": "We used the same method as for adventure fiction, building a",
+    "fr": "Construction d'un graphe"
+  },
+  "corpus_policier_71": {
+    "en": "-nearest neighbour graph from paragraph embeddings.",
+    "fr": "-NN sur des embeddings de paragraphes ; protocole identique au sous-corpus aventures."
+  },
+  "corpus_policier_74": {
+    "en": "A future update will include genre membership scores for this collection.",
+    "fr": "Les scores d'appartenance pour ce sous-corpus seront ajoutés dans une mise à jour ultérieure."
+  },
+  "corpus_policier_77": {
+    "en": "Full list",
+    "fr": "Liste complète"
+  },
+  "corpus_policier_79": {
+    "en": "Browse the corpus",
+    "fr": "Parcourir le corpus"
+  },
+  "corpus_policier_84": {
+    "en": "All decades",
+    "fr": "Toutes les décennies"
+  },
+  "corpus_policier_94": {
+    "en": "Author",
+    "fr": "Auteur"
+  },
+  "corpus_policier_98": {
+    "en": "Dates",
+    "fr": "Dates"
+  },
+  "corpus_policier_100": {
+    "en": "Title",
+    "fr": "Titre"
+  },
+  "corpus_policier_104": {
+    "en": "Year",
+    "fr": "Année"
+  },
+  "corpus_policier_119": {
+    "en": "Jean Barré · PhD thesis · September 2026 corpus",
+    "fr": "Jean Barré · Thèse de doctorat · corpus septembre 2026"
+  },
+  "corpus_policier_122": {
+    "en": "Back to the main corpus",
+    "fr": "Retour au corpus général"
+  },
+  "corpus_policier_description": {
+    "en": "Explore 601 detective novels from the Gallica corpus.",
+    "fr": "Liste des 601 romans policiers identifiés dans les Fictions Littéraires de Gallica."
+  },
+  "corpus_aventures_6": {
+    "en": "Adventure fiction — Fictions de Gallica",
+    "fr": "Corpus du roman d'aventures — Fictions de Gallica"
+  },
+  "corpus_aventures_20": {
+    "en": "Main corpus",
+    "fr": "Corpus général"
+  },
+  "corpus_aventures_23": {
+    "en": "Adventure fiction",
+    "fr": "Roman d’aventures"
+  },
+  "corpus_aventures_29": {
+    "en": "Genre collection",
+    "fr": "Sous-corpus générique"
+  },
+  "corpus_aventures_31": {
+    "en": "Adventure",
+    "fr": "Le roman"
+  },
+  "corpus_aventures_32": {
+    "en": "fiction",
+    "fr": "d'aventures"
+  },
+  "corpus_aventures_35": {
+    "en": "Supervised classification followed by corrections based on a similarity graph identified 1,294 adventure novels in the Gallica corpus.",
+    "fr": "1 294 romans identifiés dans le corpus Gallica par classification supervisée et correction par graphe de similarité."
+  },
+  "corpus_aventures_41": {
+    "en": "Novels",
+    "fr": "Romans"
+  },
+  "corpus_aventures_47": {
+    "en": "Period of growth",
+    "fr": "Période d'essor"
+  },
+  "corpus_aventures_53": {
+    "en": "Homophily",
+    "fr": "Homophilie"
+  },
+  "corpus_aventures_61": {
+    "en": "Method",
+    "fr": "Méthode"
+  },
+  "corpus_aventures_63": {
+    "en": "Identifying adventure fiction",
+    "fr": "Identification du genre"
+  },
+  "corpus_aventures_66": {
+    "en": "Training sample.",
+    "fr": "Amorce d'entraînement."
+  },
+  "corpus_aventures_67": {
+    "en": "The sample pairs 101 novels cited by Matthieu Letourneux in",
+    "fr": "101 romans cités par Matthieu Letourneux dans"
+  },
+  "corpus_aventures_69": {
+    "en": "(PULIM, 2010) with 101 randomly selected negative examples.",
+    "fr": "(PULIM, 2010), augmentés de 101 négatifs aléatoires."
+  },
+  "corpus_aventures_72": {
+    "en": "Classifiers.",
+    "fr": "Classifieurs."
+  },
+  "corpus_aventures_73": {
+    "en": "Two linear support vector machines use complementary representations of the texts. The",
+    "fr": "Deux SVM linéaires sur représentations textuelles complémentaires :\n      le"
+  },
+  "corpus_aventures_75": {
+    "en": " model uses the full texts of the 101 seed novels and a bag of the 5,000 most frequent words. The",
+    "fr": ", entraîné sur l'ensemble des textes des 101 amorces (BoW, 5 000 MFW), et le"
+  },
+  "corpus_aventures_77": {
+    "en": " model uses chapter sequences to capture narrative structure. The classifiers achieved a balanced accuracy of",
+    "fr": ", entraîné sur des séquences de chapitres pour capturer la dimension structurelle du récit. Balanced accuracy :"
+  },
+  "corpus_aventures_82": {
+    "en": "Graph-based correction.",
+    "fr": "Correction par graphe."
+  },
+  "corpus_aventures_83": {
+    "en": "We built a",
+    "fr": "Construction d'un graphe"
+  },
+  "corpus_aventures_85": {
+    "en": "-nearest neighbour graph from paragraph embeddings. We removed 113 isolated false positives and added 129 centrally located false negatives.",
+    "fr": "-NN sur des embeddings de paragraphes ; retrait de 113 faux positifs isolés et ajout de 129 faux négatifs centraux."
+  },
+  "corpus_aventures_87": {
+    "en": "Full list",
+    "fr": "Liste complète"
+  },
+  "corpus_aventures_89": {
+    "en": "Browse the corpus",
+    "fr": "Parcourir le corpus"
+  },
+  "corpus_aventures_91": {
+    "en": "The score averages the Letourneux and Chapitres SVM scores. Hover over a score or focus on it with the keyboard to see both values. The previous classification run produced scores for 1,027 of the 1,294 titles. The remaining 267 titles, including later additions, appear with a dash. Select “No score” to find them.",
+    "fr": "Le score affiché est la moyenne des deux scores SVM (Letourneux + Chapitres). Survolez un score pour voir le détail.\n      Les scores proviennent de la campagne de classification précédente : 1 027 des 1 294 titres en disposent ; les 267 autres —\n      entrés depuis dans le corpus, ou déjà sans score — s'affichent avec un tiret (filtre « Sans score »)."
+  },
+  "corpus_aventures_94": {
+    "en": "Mean score",
+    "fr": "Score moyen :"
+  },
+  "corpus_aventures_112": {
+    "en": "All decades",
+    "fr": "Toutes les décennies"
+  },
+  "corpus_aventures_116": {
+    "en": "All scores",
+    "fr": "Tous les scores"
+  },
+  "corpus_aventures_118": {
+    "en": "High (≥ 0.80)",
+    "fr": "Score élevé (≥ 0.80)"
+  },
+  "corpus_aventures_120": {
+    "en": "Medium (≥ 0.60 and < 0.80)",
+    "fr": "Score moyen (≥ 0.60 et < 0.80)"
+  },
+  "corpus_aventures_122": {
+    "en": "Low (< 0.60)",
+    "fr": "Score faible (< 0.60)"
+  },
+  "corpus_aventures_124": {
+    "en": "No score",
+    "fr": "Sans score"
+  },
+  "corpus_aventures_134": {
+    "en": "Author",
+    "fr": "Auteur"
+  },
+  "corpus_aventures_138": {
+    "en": "Dates",
+    "fr": "Dates"
+  },
+  "corpus_aventures_140": {
+    "en": "Title",
+    "fr": "Titre"
+  },
+  "corpus_aventures_144": {
+    "en": "Year",
+    "fr": "Année"
+  },
+  "corpus_aventures_163": {
+    "en": "Jean Barré · PhD thesis · September 2026 corpus",
+    "fr": "Jean Barré · Thèse de doctorat · corpus septembre 2026"
+  },
+  "corpus_aventures_166": {
+    "en": "Back to the main corpus",
+    "fr": "Retour au corpus général"
+  },
+  "corpus_aventures_description": {
+    "en": "Explore 1,294 adventure novels from Gallica and their genre classification scores.",
+    "fr": "Liste des 1 294 romans d'aventures identifiés dans les Fictions Littéraires de Gallica avec scores d'appartenance générique."
+  },
+  "corpus_fictions_gallica_raffine_6": {
+    "en": "Fictions Littéraires de Gallica — Research corpus",
+    "fr": "Fictions Littéraires de Gallica — corpus de travail"
+  },
+  "corpus_fictions_gallica_raffine_25": {
+    "en": "Digital corpus · PhD thesis",
+    "fr": "Corpus numérique · Thèse"
+  },
+  "corpus_fictions_gallica_raffine_27": {
+    "en": "The",
+    "fr": "Les"
+  },
+  "corpus_fictions_gallica_raffine_28": {
+    "en": "Fictions Littéraires",
+    "fr": "Fictions Littéraires"
+  },
+  "corpus_fictions_gallica_raffine_29": {
+    "en": "de Gallica corpus",
+    "fr": "de Gallica"
+  },
+  "corpus_fictions_gallica_raffine_32": {
+    "en": "A research corpus of 10,859 novels from the Bibliothèque nationale de France (BnF). The texts were filtered, deduplicated and enriched for the computational study of genre fiction.",
+    "fr": "Un corpus de travail de 10 859 romans, dérivé de la collection BnF, filtré, dédoublonné et enrichi pour l'analyse computationnelle de la littérature de genre."
+  },
+  "corpus_fictions_gallica_raffine_38": {
+    "en": "Novels",
+    "fr": "Romans"
+  },
+  "corpus_fictions_gallica_raffine_44": {
+    "en": "Authors",
+    "fr": "Auteurs"
+  },
+  "corpus_fictions_gallica_raffine_50": {
+    "en": "Period",
+    "fr": "Période"
+  },
+  "corpus_fictions_gallica_raffine_60": {
+    "en": "Building the corpus",
+    "fr": "Constitution du corpus"
+  },
+  "corpus_fictions_gallica_raffine_62": {
+    "en": "From the Zenodo release to the research corpus",
+    "fr": "Du dépôt Zenodo au corpus de travail"
+  },
+  "corpus_fictions_gallica_raffine_64": {
+    "en": "The starting point was the",
+    "fr": "Le point de départ est la collection"
+  },
+  "corpus_fictions_gallica_raffine_66": {
+    "en": "collection published by Pierre-Carl Langlais (",
+    "fr": "publiée par Pierre-Carl Langlais ("
+  },
+  "corpus_fictions_gallica_raffine_68": {
+    "en": "), comprising 19,240 novels digitised by the BnF. Four steps produced the corpus used in my thesis. I first filtered the texts by OCR quality, then removed duplicates in three passes.",
+    "fr": "), qui rassemble 19 240 romans numérisés par la BnF. Ce corpus brut a été retravaillé en quatre étapes — filtrage de la qualité d'OCR, puis trois passes de dédoublonnage — pour produire la base utilisée dans la thèse."
+  },
+  "corpus_fictions_gallica_raffine_76": {
+    "en": "Fictions de Gallica",
+    "fr": "Fictions de Gallica"
+  },
+  "corpus_fictions_gallica_raffine_84": {
+    "en": "Step 1",
+    "fr": "Étape 1"
+  },
+  "corpus_fictions_gallica_raffine_88": {
+    "en": "OCR filtering",
+    "fr": "Filtrage OCR"
+  },
+  "corpus_fictions_gallica_raffine_90": {
+    "en": "Quality threshold and exclusion of collected works",
+    "fr": "Seuil de qualité, hors œuvres complètes"
+  },
+  "corpus_fictions_gallica_raffine_96": {
+    "en": "Step 2",
+    "fr": "Étape 2"
+  },
+  "corpus_fictions_gallica_raffine_100": {
+    "en": "Date-based deduplication",
+    "fr": "Dédoublonnage temporel"
+  },
+  "corpus_fictions_gallica_raffine_102": {
+    "en": "Dated reprints",
+    "fr": "Rééditions datées"
+  },
+  "corpus_fictions_gallica_raffine_108": {
+    "en": "Step 3",
+    "fr": "Étape 3"
+  },
+  "corpus_fictions_gallica_raffine_112": {
+    "en": "Hybrid deduplication",
+    "fr": "Dédoublonnage hybride"
+  },
+  "corpus_fictions_gallica_raffine_114": {
+    "en": "MinHash and metadata",
+    "fr": "MinHash + métadonnées"
+  },
+  "corpus_fictions_gallica_raffine_124": {
+    "en": "Enriched corpus",
+    "fr": "Corpus enrichi"
+  },
+  "corpus_fictions_gallica_raffine_126": {
+    "en": "BnF and Wikidata metadata",
+    "fr": "Métadonnées BnF + Wikidata"
+  },
+  "corpus_fictions_gallica_raffine_130": {
+    "en": "I corrected OCR errors in names and titles, cross-referenced BnF and Wikidata records for authors’ dates, and reconciled pseudonyms and spelling variants. I then used automated classification to identify two major genres, adventure fiction and detective fiction.",
+    "fr": "Au-delà du simple filtrage, chaque entrée a été enrichie : correction des artefacts d'OCR sur les noms et titres, récupération des dates auteur via croisement BnF / Wikidata, normalisation des identités auctoriales (résolution des pseudonymes et variantes orthographiques), et identification automatique de deux sous-genres majeurs — le roman d'aventures et le roman policier."
+  },
+  "corpus_fictions_gallica_raffine_138": {
+    "en": "Distribution",
+    "fr": "Répartition"
+  },
+  "corpus_fictions_gallica_raffine_140": {
+    "en": "Publication dates",
+    "fr": "Distribution temporelle"
+  },
+  "corpus_fictions_gallica_raffine_143": {
+    "en": "Novels by decade (n = 10,859)",
+    "fr": "Romans par décennie (n = 10 859)"
+  },
+  "corpus_fictions_gallica_raffine_147": {
+    "en": "Each label marks the start of a decade. The final bar covers 1950 alone.",
+    "fr": "Chaque date indique le début d’une décennie. La dernière barre couvre uniquement l’année 1950."
+  },
+  "corpus_fictions_gallica_raffine_150": {
+    "en": "The distribution peaks in the 1880s (2,030 titles), during the heyday of serial fiction and the expansion of mass publishing in the last third of the",
+    "fr": "La distribution culmine dans la décennie 1880 (2 030 titres), reflet de l'âge d'or du roman-feuilleton et de la massification éditoriale du dernier tiers du"
+  },
+  "corpus_fictions_gallica_raffine_151": {
+    "en": "19",
+    "fr": "xix"
+  },
+  "corpus_fictions_gallica_raffine_153": {
+    "en": "th",
+    "fr": "e"
+  },
+  "corpus_fictions_gallica_raffine_154": {
+    "en": "century. Gaps in Gallica’s digitisation coverage partly explain the decline after 1900.",
+    "fr": "siècle. Le déclin après 1900 tient pour partie aux limites de la numérisation Gallica."
+  },
+  "corpus_fictions_gallica_raffine_162": {
+    "en": "Authors",
+    "fr": "Auteurs"
+  },
+  "corpus_fictions_gallica_raffine_164": {
+    "en": "Who wrote the novels?",
+    "fr": "Signatures du corpus"
+  },
+  "corpus_fictions_gallica_raffine_166": {
+    "en": "The corpus includes 3,651 identified authors and 307 anonymous records. Alexandre Dumas, Xavier de Montépin, Paul Féval and Paul de Kock have the most titles, but hundreds of less canonical writers account for most of the collection. In all, 1,103 novels qualify as canonical by author (987), title (232) or both.",
+    "fr": "Sur 3 651 auteurs identifiés — auxquels s'ajoutent 307 notices anonymes —, une longue traîne caractéristique : Alexandre Dumas, Xavier de Montépin, Paul Féval, Paul de Kock dominent en volume, mais l'essentiel de la production se distribue parmi des centaines de signatures peu canoniques. 1 103 titres relèvent par ailleurs du canon, par auteur (987) ou par titre (232)."
+  },
+  "corpus_fictions_gallica_raffine_176": {
+    "en": "Genre collections",
+    "fr": "Sous-corpus génériques"
+  },
+  "corpus_fictions_gallica_raffine_178": {
+    "en": "Two genres in the corpus",
+    "fr": "Deux genres identifiés"
+  },
+  "corpus_fictions_gallica_raffine_180": {
+    "en": "I used supervised classification and a similarity graph to identify two groups of novels. The training examples came from Matthieu Letourneux’s list for adventure fiction and the annotated list of detective novels in the Chapitres corpus for detective fiction.",
+    "fr": "Au sein du corpus général, deux ensembles génériques ont été extraits par classification supervisée et correction par graphe de similarité, à partir de la liste de Matthieu Letourneux pour le roman d’aventures et de la liste des romans policiers annotés dans le corpus Chapitres pour le roman policier."
+  },
+  "corpus_fictions_gallica_raffine_184": {
+    "en": "Collection 1",
+    "fr": "Sous-corpus 1"
+  },
+  "corpus_fictions_gallica_raffine_186": {
+    "en": "Adventure fiction",
+    "fr": "Roman d'aventures"
+  },
+  "corpus_fictions_gallica_raffine_190": {
+    "en": "Novels",
+    "fr": "Romans"
+  },
+  "corpus_fictions_gallica_raffine_192": {
+    "en": "A linear SVM classified bag-of-words representations. I refined the results using a",
+    "fr": "Identifiés par SVM linéaire sur représentation BoW, corrigés via graphe"
+  },
+  "corpus_fictions_gallica_raffine_194": {
+    "en": "-nearest neighbour graph of paragraph embeddings. The genre grew between 1860 and 1910. This collection shares 159 titles with the detective corpus.",
+    "fr": "-NN d'embeddings de paragraphes. Période d'essor : 1860–1910. 159 titres sont partagés avec le sous-corpus policier."
+  },
+  "corpus_fictions_gallica_raffine_196": {
+    "en": "BROWSE THE LIST →",
+    "fr": "CONSULTER LA LISTE →"
+  },
+  "corpus_fictions_gallica_raffine_200": {
+    "en": "Collection 2",
+    "fr": "Sous-corpus 2"
+  },
+  "corpus_fictions_gallica_raffine_202": {
+    "en": "Detective fiction",
+    "fr": "Roman policier"
+  },
+  "corpus_fictions_gallica_raffine_206": {
+    "en": "Novels",
+    "fr": "Romans"
+  },
+  "corpus_fictions_gallica_raffine_208": {
+    "en": "The same procedure used training examples from the Chapitres corpus. The genre grew from 1880 to 1920 and remained prominent into the 1930s.",
+    "fr": "Identifiés par la même chaîne de traitement, à partir de la liste du corpus Chapitres. Période d'essor : 1880–1920, avec persistance jusque dans les années 1930."
+  },
+  "corpus_fictions_gallica_raffine_210": {
+    "en": "BROWSE THE LIST →",
+    "fr": "CONSULTER LA LISTE →"
+  },
+  "corpus_fictions_gallica_raffine_220": {
+    "en": "Data",
+    "fr": "Données"
+  },
+  "corpus_fictions_gallica_raffine_222": {
+    "en": "Downloads and citation",
+    "fr": "Téléchargement et citation"
+  },
+  "corpus_fictions_gallica_raffine_225": {
+    "en": "The files are available under CC BY 4.0. Gallica’s persistent identifiers (ARKs) also provide access to the full texts.",
+    "fr": "L'ensemble des fichiers est distribué sous licence CC-BY 4.0 ; les textes intégraux restent accessibles via les identifiants Gallica (ARK)."
+  },
+  "corpus_fictions_gallica_raffine_234": {
+    "en": "10,859 records · 40 columns",
+    "fr": "10 859 notices · 40 colonnes"
+  },
+  "corpus_fictions_gallica_raffine_244": {
+    "en": "Full texts · Zenodo",
+    "fr": "Textes intégraux · Zenodo"
+  },
+  "corpus_fictions_gallica_raffine_252": {
+    "en": "Adventure fiction",
+    "fr": "aventures"
+  },
+  "corpus_fictions_gallica_raffine_254": {
+    "en": "1,294 titles",
+    "fr": "1 294 titres"
+  },
+  "corpus_fictions_gallica_raffine_262": {
+    "en": "Detective fiction",
+    "fr": "policier"
+  },
+  "corpus_fictions_gallica_raffine_264": {
+    "en": "601 titles",
+    "fr": "601 titres"
+  },
+  "corpus_fictions_gallica_raffine_271": {
+    "en": "How to cite this corpus",
+    "fr": "Pour citer ce corpus :"
+  },
+  "corpus_fictions_gallica_raffine_273": {
+    "en": "Barré, J. (2026). Hors d'usage: Curated French Fiction from Gallica, 1800–1950. Journal of Open Humanities Data, 12. https://doi.org/10.5334/johd.597 — Dataset https://zenodo.org/records/22710922",
+    "fr": "Barré, J. (2026). Hors d'usage: Curated French Fiction from Gallica, 1800–1950.\nJournal of Open Humanities Data, 12. https://doi.org/10.5334/johd.597\n\nJeu de données : https://zenodo.org/records/22710922"
+  },
+  "corpus_fictions_gallica_raffine_279": {
+    "en": "Jean Barré · PhD thesis · September 2026 corpus",
+    "fr": "Jean Barré · Thèse de doctorat · corpus septembre 2026"
+  },
+  "corpus_fictions_gallica_raffine_description": {
+    "en": "Explore 10,859 novels from Gallica, with information about OCR filtering, deduplication, metadata and genre classification.",
+    "fr": "Corpus de 10 859 romans constitué à partir des Fictions Littéraires de Gallica : filtrage, correction OCR, dédoublonnage, enrichissement des métadonnées et identification des genres."
+  },
+  "teaching_6": {
+    "en": "Teaching - Jean Barré",
+    "fr": "Enseignement – Jean Barré"
+  },
+  "teaching_43": {
+    "en": "Teaching",
+    "fr": "Enseignement"
+  },
+  "teaching_45": {
+    "en": "Courses in Literary Studies, Computational Literary Studies, NLP, Digital Humanities, and Python programming at various institutions.",
+    "fr": "J’enseigne la littérature, les études littéraires computationnelles, le traitement automatique des langues, les humanités numériques et la programmation en Python."
+  },
+  "teaching_60": {
+    "en": "NLP for Computational Literary Studies",
+    "fr": "Traitement automatique des langues pour les études littéraires computationnelles"
+  },
+  "teaching_74": {
+    "en": "Python for Computational Humanities",
+    "fr": "Python pour les humanités computationnelles"
+  },
+  "teaching_86": {
+    "en": "NLP for Computational Literary Studies",
+    "fr": "Traitement automatique des langues pour les études littéraires computationnelles"
+  },
+  "teaching_100": {
+    "en": "Python for Computational Humanities",
+    "fr": "Python pour les humanités computationnelles"
+  },
+  "teaching_112": {
+    "en": "Le Genre des Personnages de Fiction – Introduction to Computational Literary Studies",
+    "fr": "Le genre des personnages de fiction – Introduction aux études littéraires computationnelles"
+  },
+  "teaching_124": {
+    "en": "Classifier des Genres Littéraires – Introduction to Computational Literary Studies",
+    "fr": "Classifier des genres littéraires – Introduction aux études littéraires computationnelles"
+  },
+  "teaching_136": {
+    "en": "Using Large Language Models to Study Fiction",
+    "fr": "Étudier la fiction avec les grands modèles de langue"
+  },
+  "teaching_139": {
+    "en": "Digital Humanities meet Artificial Intelligence – PSL intensive week",
+    "fr": "Digital Humanities meet Artificial Intelligence – Semaine intensive de PSL"
+  },
+  "teaching_162": {
+    "en": "Python for Computational Humanities",
+    "fr": "Python pour les humanités computationnelles"
+  },
+  "teaching_174": {
+    "en": "Introduction to Computational Literary Studies",
+    "fr": "Introduction aux études littéraires computationnelles"
+  },
+  "teaching_186": {
+    "en": "Introduction to NLP for DH",
+    "fr": "Introduction au traitement automatique des langues pour les humanités numériques"
+  },
+  "teaching_189": {
+    "en": "École Normale Supérieure (with Thierry Poibeau)",
+    "fr": "École normale supérieure (avec Thierry Poibeau)"
+  },
+  "teaching_198": {
+    "en": "A Computational Literary History of Gender in Fiction",
+    "fr": "Une histoire littéraire computationnelle du genre dans la fiction"
+  },
+  "teaching_201": {
+    "en": "DHAI – PSL intensive week",
+    "fr": "DHAI – Semaine intensive de PSL"
+  },
+  "teaching_description": {
+    "en": "Teaching Experience of Jean Barré ",
+    "fr": "Enseignements de Jean Barré en littérature, humanités numériques et programmation."
+  },
+  "all_talks_6": {
+    "en": "All Talks - Jean Barré",
+    "fr": "Toutes les communications – Jean Barré"
+  },
+  "all_talks_42": {
+    "en": "All Talks",
+    "fr": "Toutes les communications"
+  },
+  "all_talks_45": {
+    "en": "← Back to selected talks",
+    "fr": "← Retour à la sélection"
+  },
+  "all_talks_description": {
+    "en": "Complete archive of talks and conference presentations of Jean Barré",
+    "fr": "Toutes les communications de Jean Barré."
+  },
+  "talks_6": {
+    "en": "Selected Talks - Jean Barré",
+    "fr": "Sélection de communications – Jean Barré"
+  },
+  "talks_42": {
+    "en": "Selected Talks",
+    "fr": "Sélection de communications"
+  },
+  "talks_44": {
+    "en": "A selection of conference presentations, workshops, and research talks.",
+    "fr": "Quelques interventions en colloque, en atelier et en séminaire."
+  },
+  "talks_45": {
+    "en": "View all talks →",
+    "fr": "Toutes les communications →"
+  },
+  "talks_description": {
+    "en": "Selected talks and conference presentations of Jean Barré",
+    "fr": "Sélection de communications de Jean Barré."
+  },
+  "publications_45": {
+    "en": "Journal Articles",
+    "fr": "Articles de revue"
+  },
+  "publications_115": {
+    "en": "Conference Articles",
+    "fr": "Articles dans des actes de colloque"
+  },
+  "publications_description": {
+    "en": "Publications of Jean Barré - Computational Literary Studies",
+    "fr": "Publications de Jean Barré en études littéraires computationnelles."
+  }
+}

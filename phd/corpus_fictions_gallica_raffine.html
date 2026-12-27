@@ -501,21 +501,81 @@ h1, h2, h3 { letter-spacing: -0.015em; }
   .hero { padding-inline: 1rem; }
 }
 </style>
+<link rel="canonical" href="https://jeanbarre.eu/phd/corpus_fictions_gallica_raffine.html">
+
+<link rel="alternate" hreflang="en" href="https://jeanbarre.eu/en/phd/corpus_fictions_gallica_raffine.html">
+
+<link rel="alternate" hreflang="fr" href="https://jeanbarre.eu/phd/corpus_fictions_gallica_raffine.html">
+
+<link rel="alternate" hreflang="x-default" href="https://jeanbarre.eu/en/phd/corpus_fictions_gallica_raffine.html">
+
+<style>
+.language-switch { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font: 14px/1.2 system-ui,sans-serif; }
+.language-switch .divider { opacity:.4; }
+.language-switch strong,.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:40px; }
+.language-switch a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.language-switch a:hover { color:var(--link-color,#14479e); }
+
+.corpus-top, .corpus-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.15rem; }
+.corpus-top { padding:.75rem clamp(1rem,3vw,1.5rem) 0; justify-content:space-between; }
+.corpus-top .breadcrumbs { padding:0; min-width:0; }
+.corpus-actions { margin-left:auto; }
+.other-genre { display:inline-flex; gap:.5rem; align-items:center; min-height:44px; font: .8125rem/1.5 var(--font-mono); color:var(--text-muted); text-decoration:none; }
+.other-genre:hover,.other-genre:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:.25em; }
+@media(max-width: 720px) {
+  .corpus-actions { width:100%; justify-content:space-between; }
+  .corpus-actions .language-switch { margin-left:auto; }
+}
+
+</style>
+<script>
+(() => {
+  const key = 'jb-language';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const link = document.querySelector('[data-language]');
+    if (!link) return;
+    function updateAnchor() {
+      link.href = '/en/phd/corpus_fictions_gallica_raffine.html' + location.search + location.hash;
+    }
+    updateAnchor();
+    window.addEventListener('hashchange', updateAnchor);
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(key, link.dataset.language); } catch {}
+    });
+  });
+})();
+</script>
 </head>
 <body>
 
+<div class="corpus-top">
 <nav class="breadcrumbs" aria-label="Fil d’Ariane">
   <ol>
-    <li><a href="https://jeanbarre.eu/"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
+    <li><a href="/fr/"><span aria-hidden="true">←&nbsp;</span>Jean Barré</a></li>
     <li aria-current="page">Fictions Littéraires de Gallica</li>
   </ol>
 </nav>
+  <div class="corpus-actions">
+    
+    <span class="language-switch" role="group" aria-label="Langue">
+  
+  
+  <a href="/en/phd/corpus_fictions_gallica_raffine.html" lang="en" hreflang="en" aria-label="English" data-language="en">EN</a>
+  
+  <span class="divider" aria-hidden="true">|</span>
+  <strong lang="fr" aria-current="true">FR</strong>
+  
+  
+</span>
+  </div>
+</div>
 
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-label fade-in">Corpus numérique · Thèse</div>
     <h1 class="fade-in">Les <em>Fictions Littéraires<br>de Gallica</em></h1>
-    <p class="hero-sub fade-in">Un corpus de travail de 10 859 romans, dérivé de la collection BnF, filtré, dédoublonné et enrichi pour l'analyse computationnelle de la littérature de genre.</p>
+    <p class="hero-sub fade-in">Un corpus de travail de 10 859 romans, dérivé de la collection BnF, filtré, dédoublonné et enrichi pour l&#39;analyse computationnelle de la littérature de genre.</p>
     <div class="stats-row fade-in">
       <div class="stat-item">
         <div class="stat-num">10 859</div>
@@ -535,12 +595,12 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 
 <div class="sep"></div>
 
-<!-- PIPELINE -->
+
 <section>
   <div class="container">
     <div class="section-label">Constitution du corpus</div>
     <h2>Du dépôt Zenodo au corpus de travail</h2>
-    <p>Le point de départ est la collection <em>Fictions Littéraires de Gallica</em> publiée par Pierre-Carl Langlais (<a href="https://zenodo.org/records/4751204" style="color:var(--accent)">Zenodo, 2021</a>), qui rassemble 19 240 romans numérisés par la BnF. Ce corpus brut a été retravaillé en quatre étapes — filtrage de la qualité d'OCR, puis trois passes de dédoublonnage — pour produire la base utilisée dans la thèse.</p>
+    <p>Le point de départ est la collection <em>Fictions Littéraires de Gallica</em> publiée par Pierre-Carl Langlais (<a href="https://zenodo.org/records/4751204" style="color:var(--accent)">Zenodo, 2021</a>), qui rassemble 19 240 romans numérisés par la BnF. Ce corpus brut a été retravaillé en quatre étapes — filtrage de la qualité d&#39;OCR, puis trois passes de dédoublonnage — pour produire la base utilisée dans la thèse.</p>
 
     <div class="pipeline">
       <div class="pipeline-step">
@@ -579,13 +639,13 @@ h1, h2, h3 { letter-spacing: -0.015em; }
       </div>
     </div>
 
-    <p>Au-delà du simple filtrage, chaque entrée a été enrichie : correction des artefacts d'OCR sur les noms et titres, récupération des dates auteur via croisement BnF / Wikidata, normalisation des identités auctoriales (résolution des pseudonymes et variantes orthographiques), et identification automatique de deux sous-genres majeurs — le roman d'aventures et le roman policier.</p>
+    <p>Au-delà du simple filtrage, chaque entrée a été enrichie : correction des artefacts d&#39;OCR sur les noms et titres, récupération des dates auteur via croisement BnF / Wikidata, normalisation des identités auctoriales (résolution des pseudonymes et variantes orthographiques), et identification automatique de deux sous-genres majeurs — le roman d&#39;aventures et le roman policier.</p>
   </div>
 </section>
 
 <div class="sep"></div>
 
-<!-- DISTRIBUTION -->
+
 <section>
   <div class="container">
     <div class="section-label">Répartition</div>
@@ -595,25 +655,25 @@ h1, h2, h3 { letter-spacing: -0.015em; }
       <div class="bar-chart" id="decadeChart"></div>
       <p class="chart-note">Chaque date indique le début d’une décennie. La dernière barre couvre uniquement l’année 1950.</p>
     </div>
-    <p>La distribution culmine dans la décennie 1880 (2 030 titres), reflet de l'âge d'or du roman-feuilleton et de la massification éditoriale du dernier tiers du <span style="font-variant:small-caps">xix</span><sup>e</sup> siècle. Le déclin après 1900 tient pour partie aux limites de la numérisation Gallica.</p>
+    <p>La distribution culmine dans la décennie 1880 (2 030 titres), reflet de l&#39;âge d&#39;or du roman-feuilleton et de la massification éditoriale du dernier tiers du <span style="font-variant:small-caps">xix</span><sup>e</sup> siècle. Le déclin après 1900 tient pour partie aux limites de la numérisation Gallica.</p>
   </div>
 </section>
 
 <div class="sep"></div>
 
-<!-- AUTHORS -->
+
 <section>
   <div class="container">
     <div class="section-label">Auteurs</div>
     <h2>Signatures du corpus</h2>
-    <p>Sur 3 651 auteurs identifiés — auxquels s'ajoutent 307 notices anonymes —, une longue traîne caractéristique : Alexandre Dumas, Xavier de Montépin, Paul Féval, Paul de Kock dominent en volume, mais l'essentiel de la production se distribue parmi des centaines de signatures peu canoniques. 1 103 titres relèvent par ailleurs du canon, par auteur (987) ou par titre (232).</p>
+    <p>Sur 3 651 auteurs identifiés — auxquels s&#39;ajoutent 307 notices anonymes —, une longue traîne caractéristique : Alexandre Dumas, Xavier de Montépin, Paul Féval, Paul de Kock dominent en volume, mais l&#39;essentiel de la production se distribue parmi des centaines de signatures peu canoniques. 1 103 titres relèvent par ailleurs du canon, par auteur (987) ou par titre (232).</p>
     <div class="authors-grid" id="authorsCloud"></div>
   </div>
 </section>
 
 <div class="sep"></div>
 
-<!-- SUB-CORPORA -->
+
 <section>
   <div class="container">
     <div class="section-label">Sous-corpus génériques</div>
@@ -621,21 +681,21 @@ h1, h2, h3 { letter-spacing: -0.015em; }
     <p>Au sein du corpus général, deux ensembles génériques ont été extraits par classification supervisée et correction par graphe de similarité, à partir de la liste de Matthieu Letourneux pour le roman d’aventures et de la liste des romans policiers annotés dans le corpus Chapitres pour le roman policier.</p>
 
     <div class="subcorpus-grid">
-      <a href="corpus_aventures.html" class="subcorpus-card">
+      <a href="/phd/corpus_aventures.html" class="subcorpus-card">
         <div class="ic">Sous-corpus 1</div>
-        <h3>Roman d'aventures</h3>
+        <h3>Roman d&#39;aventures</h3>
         <div class="big-num">1 294</div>
         <div class="nlbl">Romans</div>
-        <div class="desc">Identifiés par SVM linéaire sur représentation BoW, corrigés via graphe <em>k</em>-NN d'embeddings de paragraphes. Période d'essor : 1860–1910. 159 titres sont partagés avec le sous-corpus policier.</div>
+        <div class="desc">Identifiés par SVM linéaire sur représentation BoW, corrigés via graphe <em>k</em>-NN d&#39;embeddings de paragraphes. Période d&#39;essor : 1860–1910. 159 titres sont partagés avec le sous-corpus policier.</div>
         <div class="arrow">CONSULTER LA LISTE →</div>
       </a>
 
-      <a href="corpus_policier.html" class="subcorpus-card policier">
+      <a href="/phd/corpus_policier.html" class="subcorpus-card policier">
         <div class="ic">Sous-corpus 2</div>
         <h3>Roman policier</h3>
         <div class="big-num">601</div>
         <div class="nlbl">Romans</div>
-        <div class="desc">Identifiés par la même chaîne de traitement, à partir de la liste du corpus Chapitres. Période d'essor : 1880–1920, avec persistance jusque dans les années 1930.</div>
+        <div class="desc">Identifiés par la même chaîne de traitement, à partir de la liste du corpus Chapitres. Période d&#39;essor : 1880–1920, avec persistance jusque dans les années 1930.</div>
         <div class="arrow">CONSULTER LA LISTE →</div>
       </a>
     </div>
@@ -644,13 +704,13 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 
 <div class="sep"></div>
 
-<!-- DOWNLOAD -->
+
 <section>
   <div class="container">
     <div class="section-label">Données</div>
     <h2>Téléchargement et citation</h2>
     <div class="download-box">
-      <p style="margin-bottom: 0.5rem;">L'ensemble des fichiers est distribué sous licence CC-BY 4.0 ; les textes intégraux restent accessibles via les identifiants Gallica (ARK).</p>
+      <p style="margin-bottom: 0.5rem;">L&#39;ensemble des fichiers est distribué sous licence CC-BY 4.0 ; les textes intégraux restent accessibles via les identifiants Gallica (ARK).</p>
       <div class="dl-grid">
         <a href="https://zenodo.org/records/22710922" class="dl-item">
           <span class="dl-icon">⊞</span>
@@ -666,14 +726,14 @@ h1, h2, h3 { letter-spacing: -0.015em; }
             <span class="dl-desc">Textes intégraux · Zenodo</span>
           </div>
         </a>
-        <a href="corpus_aventures.html" class="dl-item">
+        <a href="/phd/corpus_aventures.html" class="dl-item">
           <span class="dl-icon">⚔</span>
           <div class="dl-info">
             <span class="dl-name">aventures</span>
             <span class="dl-desc">1 294 titres</span>
           </div>
         </a>
-        <a href="corpus_policier.html" class="dl-item">
+        <a href="/phd/corpus_policier.html" class="dl-item">
           <span class="dl-icon">🔍</span>
           <div class="dl-info">
             <span class="dl-name">policier</span>
@@ -685,7 +745,7 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 
     <div class="citation-box">
       <strong>Pour citer ce corpus :</strong>
-      <code>Barré, J. (2026). Hors d'usage: Curated French Fiction from Gallica, 1800–1950.
+      <code>Barré, J. (2026). Hors d&#39;usage: Curated French Fiction from Gallica, 1800–1950.
 Journal of Open Humanities Data, 12. https://doi.org/10.5334/johd.597
 
 Jeu de données : https://zenodo.org/records/22710922</code>
@@ -695,11 +755,11 @@ Jeu de données : https://zenodo.org/records/22710922</code>
 
 <footer>
   <p>Jean Barré · Thèse de doctorat · corpus septembre 2026</p>
-  <p><a href="https://jeanbarre.eu">jeanbarre.eu</a></p>
+  <p><a href="/fr/">jeanbarre.eu</a></p>
 </footer>
 
 <script>
-const SUMMARY={"total":10859,"authors":3651,"anonymous":307,"year_min":1800,"year_max":1950,"decades":[[1800,202],[1810,213],[1820,412],[1830,627],[1840,604],[1850,821],[1860,1359],[1870,1565],[1880,2030],[1890,1169],[1900,713],[1910,426],[1920,421],[1930,228],[1940,65],[1950,4]],"top_authors":[["Alexandre Dumas",96],["Xavier de Montépin",85],["Paul Féval",84],["Paul de Kock",80],["Jules Verne",72],["George Sand",58],["Thomas Mayne Reid",58],["Pierre-Alexis Ponson du Terrail",54],["Hector Malot",50],["Élie Berthet",49],["Zénaïde Fleuriot",47],["Adolphe Belot",43],["Arsène Houssaye",41],["Joseph Méry",40],["Armand Silvestre",40],["Gustave Aimard",39],["Gyp",39],["Fortuné Du Boisgobey",38],["Eugène Sue",37],["Paul Lacroix",36],["Émile Souvestre",36],["Walter Scott",35],["Honoré de Balzac",35],["Clémence Robert",35],["Alfred Assollant",35],["Alphonse Karr",34],["Frédéric Soulié",34],["Ernest Daudet",34],["Catulle Mendès",34],["Alexis Bouvier",34],["Richard O'Monroy",34],["Jules Mary",34],["Louis Ulbach",31],["André Theuriet",31],["Henry de Kock",30],["Raoul de Navery",30],["Émile Richebourg",30],["Gabriel de La Landelle",29],["Jules Claretie",29],["Émile Zola",29]]};
+const SUMMARY={"total":10859,"authors":3651,"anonymous":307,"year_min":1800,"year_max":1950,"decades":[[1800,202],[1810,213],[1820,412],[1830,627],[1840,604],[1850,821],[1860,1359],[1870,1565],[1880,2030],[1890,1169],[1900,713],[1910,426],[1920,421],[1930,228],[1940,65],[1950,4]],"top_authors":[["Alexandre Dumas",96],["Xavier de Montépin",85],["Paul Féval",84],["Paul de Kock",80],["Jules Verne",72],["George Sand",58],["Thomas Mayne Reid",58],["Pierre-Alexis Ponson du Terrail",54],["Hector Malot",50],["Élie Berthet",49],["Zénaïde Fleuriot",47],["Adolphe Belot",43],["Arsène Houssaye",41],["Joseph Méry",40],["Armand Silvestre",40],["Gustave Aimard",39],["Gyp",39],["Fortuné Du Boisgobey",38],["Eugène Sue",37],["Paul Lacroix",36],["Émile Souvestre",36],["Walter Scott",35],["Honoré de Balzac",35],["Clémence Robert",35],["Alfred Assollant",35],["Alphonse Karr",34],["Frédéric Soulié",34],["Ernest Daudet",34],["Catulle Mendès",34],["Alexis Bouvier",34],["Richard O\u0027Monroy",34],["Jules Mary",34],["Louis Ulbach",31],["André Theuriet",31],["Henry de Kock",30],["Raoul de Navery",30],["Émile Richebourg",30],["Gabriel de La Landelle",29],["Jules Claretie",29],["Émile Zola",29]]};
 
 // Decade chart
 const decades = SUMMARY.decades;

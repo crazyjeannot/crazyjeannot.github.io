@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jean Barré, chercheur en études littéraires computationnelles à Francfort. Recherches, publications, corpus et enseignements.">
+
+  <title>Jean Barré</title>
+  
+  <script>
+    function readTheme(){ try { return localStorage.getItem('theme'); } catch { return null; } }
+  if (readTheme() === 'dark') {
+      document.documentElement.classList.add('dark-mode');
+    }
+  </script>
+
+  <link rel="icon" type="image/jpg" href="/images/jean.jpg">
+  <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://jeanbarre.eu/fr/">
+
+<link rel="alternate" hreflang="en" href="https://jeanbarre.eu/">
+
+<link rel="alternate" hreflang="fr" href="https://jeanbarre.eu/fr/">
+
+<link rel="alternate" hreflang="x-default" href="https://jeanbarre.eu/">
+
+<style>
+.language-switch { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font: 14px/1.2 system-ui,sans-serif; }
+.language-switch .divider { opacity:.4; }
+.language-switch strong,.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:40px; }
+.language-switch a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.language-switch a:hover { color:var(--link-color,#14479e); }
+
+@media (min-width:769px) and (max-width:980px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:15px; }
+  .nav-controls { gap:8px; }
+}
+@media (max-width:768px) {
+  .nav-controls { width:100%; gap:14px; }
+  .language-switch { margin-right:auto; }
+  .sticky-nav { padding-block:6px; }
+}
+
+</style>
+<script>
+(() => {
+  const key = 'jb-language';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const link = document.querySelector('[data-language]');
+    if (!link) return;
+    function updateAnchor() {
+      link.href = '/' + location.search + location.hash;
+    }
+    updateAnchor();
+    window.addEventListener('hashchange', updateAnchor);
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(key, link.dataset.language); } catch {}
+    });
+  });
+})();
+</script>
+</head>
+
+<body>
+  
+  <nav class="sticky-nav" id="stickyNav" aria-label="Navigation principale">
+  <div class="nav-content">
+    <div class="nav-links" id="navLinks">
+      
+      <a href="/fr/" aria-current="page">Accueil</a>
+      
+      <a href="/fr/html/publications.html">Publications</a>
+      
+      <a href="/fr/#projects">Projets</a>
+      
+      <a href="/fr/html/talks.html">Communications</a>
+      
+      <a href="/fr/html/teaching.html">Enseignement</a>
+      
+      <a href="/phd/corpus_fictions_gallica_raffine.html">Corpus</a>
+      
+    </div>
+    <div class="nav-controls">
+      <span class="language-switch" role="group" aria-label="Langue">
+  
+  
+  <a href="/" lang="en" hreflang="en" aria-label="English" data-language="en">EN</a>
+  
+  <span class="divider" aria-hidden="true">|</span>
+  <strong lang="fr" aria-current="true">FR</strong>
+  
+  
+</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"></button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<br><br>
+  <div class="container">
+    
+    <div class="header-section">
+      <div class="header-info">
+        <h1>Jean Barré</h1>
+        <div class="email">contact@jeanbarre.eu</div>
+        <p>
+            Postdoctorant au <a href="https://www.aesthetics.mpg.de/" target="_blank">MPIEA</a>, à Francfort<br>
+            Projet ERC MELT, avec <a href="https://www.aesthetics.mpg.de/institut/mitarbeiterinnen/oleg-sobchuk.html" target="_blank">Oleg Sobchuk</a><br>
+            <br>
+            Doctorat (2026) à l’<a href="https://www.ens.psl.eu/" target="_blank">ENS-PSL</a> et au <a href="https://www.lattice.cnrs.fr/" target="_blank">laboratoire LaTTiCe</a> (Paris)
+        </p>
+      </div>
+
+      <div class="portrait">
+        <a href="/fr/">
+          <img src="/images/jean.jpg" alt="Jean Barré" style="cursor: pointer;">
+        </a>
+      </div>
+    </div>
+
+
+    <p>
+      Mes recherches en <strong>études littéraires computationnelles</strong> portent sur la manière dont les formes narratives émergent, circulent et se transforment. Pour les étudier dans de grandes archives numériques, je combine théorie littéraire, traitement automatique des langues et apprentissage automatique.
+    </p>
+    
+    <p>
+      Ma thèse, <em>Modéliser la littérature de genre : méthodes computationnelles et évolution des genres dans la fiction de langue française</em> (ENS-PSL, 2026), porte sur la fiction populaire de la fin du XIXᵉ siècle à la première moitié du XXᵉ siècle, en particulier sur les romans policiers et d’aventures.
+    </p>
+
+    <p>
+      À partir de grands corpus, de représentations vectorielles et de l’analyse de réseaux, j’étudie l’évolution des formes textuelles et des archétypes de personnages sur le temps long. Je m’intéresse notamment à l’apparition et aux transformations de la figure du détective.
+    </p>
+
+
+        
+    <div class="download-buttons">
+      <a href="/pdfs/CV-JB.pdf" class="download-btn" target="_blank">
+        📄 Télécharger mon CV
+      </a>
+      <a href="/pdfs/publications_list.pdf" class="download-btn" target="_blank">
+        📚 Télécharger la liste des publications
+      </a>
+    </div>
+
+    
+    <h2></h2>
+    
+    <div class="social-icons">
+      <a href="https://scholar.google.com/citations?user=towpTGYAAAAJ&hl" target="_blank" title="Google Scholar">
+        <img src="/images/google-scholar-logo.png" alt="Google Scholar">
+      </a>
+      <a href="https://github.com/crazyjeannot" target="_blank" title="GitHub">
+        <img src="/images/icongithub.svg" alt="GitHub">
+      </a>
+      <a href="https://cv.hal.science/jean-barre" target="_blank" title="HAL">
+        <img src="/images/hal-logo-transparent.png" alt="HAL">
+      </a>
+      <a href="https://bsky.app/profile/jbarre.bsky.social" target="_blank" title="Bluesky">
+        <img src="/images/iconbluesky.svg" alt="Bluesky">
+      </a>
+      <a href="https://huggingface.co/crazyjeannot" target="_blank" title="Hugging Face">
+        <img src="/images/hf_logo_bw.png" alt="Hugging Face">
+      </a>
+    </div>
+    
+    <h2></h2>
+
+        
+    <h2>Thèmes de recherche</h2>
+    <div class="interests">
+      <span class="interest-tag">Études littéraires computationnelles</span>
+      <span class="interest-tag">Traitement automatique des langues</span>
+      <span class="interest-tag">Évolution des genres littéraires</span>
+      <span class="interest-tag">Intertextualité</span>
+      <span class="interest-tag">Analyse de réseaux</span>
+      <span class="interest-tag">Humanités computationnelles</span>
+      <span class="interest-tag">Littérature française (XIXᵉ–XXᵉ siècles)</span>
+    </div>
+        
+    
+    <h2>Actualités</h2>
+    <div class="news-box">
+      <div class="news-item">
+        <span class="datespan">2026/11</span> | Le 1ᵉʳ novembre, j’ai rejoint le
+        <a href="https://www.aesthetics.mpg.de/" target="_blank">Max Planck Institute for Empirical Aesthetics</a>
+        à Francfort pour un postdoctorat dans le cadre du projet ERC d’Oleg Sobchuk, <em>Macroevolution of European Literature</em> (MELT)
+      </div>
+      <div class="news-item">
+        <span class="datespan">2026/10</span> | Conférence invitée au
+        <a href="https://crihn.openum.ca/" target="_blank">CRIHN</a>, Université de Montréal<br>
+        « Modéliser la littérature de genre », journée d’étude sur l’IA et les humanités numériques (15 octobre)
+      </div>
+      <div class="news-item">
+        <span class="datespan">2026/09</span> | Parution d’un nouvel article<br>
+        <a href="https://doi.org/10.5334/johd.597" target="_blank">
+          Hors d’usage: Curated French Fiction from Gallica, 1800–1950
+        </a>
+        <br>
+        <a href="https://bsky.app/profile/jbarre.bsky.social/post/3mtsy72lyk22f" target="_blank">Résumé sur Bluesky</a>
+      </div>
+      <div class="news-item">
+        <span class="datespan">2026/06</span> | J’ai soutenu ma thèse le 5 juin à l’ENS de Paris.<br>
+        Le jury réunissait Marie-Ève Thérenty, Matthieu Letourneux, Evelyn Gius, Claire Barel-Moisan et Ted Underwood.
+      </div>
+    </div>
+    
+    
+    <h2 id="projects">Logiciels et projets</h2>
+    
+    <div class="pub-entry first">
+      <img class="newgif" src="/images/propp_logo_favicon.svg" alt="Propp_logo"><a href="https://lattice-8094.github.io/propp/" target="_blank" class="pub-link"><span class="pub-title">Propp-fr</span></a><br>
+      Cette chaîne de traitement automatique de la littérature française des XIXᵉ et XXᵉ siècles adapte <a href="https://github.com/booknlp/booknlp" target="_blank">BookNLP</a> aux romans en français. Elle permet de reconnaître les entités nommées, de résoudre les coréférences à longue distance et d’extraire les attributs des personnages.<br>
+      <a href="https://lattice-8094.github.io/propp/" target="_blank">Site du projet</a> | <a href="/pdfs/2024/jcls-3924-mélanie-becquet.pdf" target="_blank">Publication</a>
+    </div>
+    <div class="pub-entry">
+      <img class="newgif" src="/images/books.svg" alt="Nouveau"><a href="https://doi.org/10.5281/zenodo.20233178" class="pub-link"><span class="pub-title">Fictions littéraires de Gallica</span></a><br>
+      Ce corpus rassemble 10 859 romans en français issus de Gallica, la bibliothèque numérique de la BnF. J’ai enrichi les métadonnées, filtré les textes selon la qualité de la reconnaissance optique de caractères et constitué deux sous-corpus, l’un consacré au roman d’aventures, l’autre au roman policier.<br>
+      <a href="/phd/corpus_fictions_gallica_raffine.html">Explorer le corpus</a> |
+      <a href="https://doi.org/10.5334/johd.597">Article</a> |
+      <a href="https://doi.org/10.5281/zenodo.20233178">Zenodo</a> |      
+      <a href="/phd/corpus_aventures.html">Romans d’aventures</a> |
+      <a href="/phd/corpus_policier.html">Romans policiers</a>
+    </div>
+
+    <div class="pub-entry">
+      <img class="newgif" src="/images/recycle_research.png" alt="Nouveau"><span class="pub-title">Ressources pour la réplication</span><br>
+      Code et données permettant de reproduire les principaux résultats de mes publications<br>
+      <a href="https://github.com/crazyjeannot/replication_operationalizing_canonicity" target="_blank">Operationalizing Canonicity</a> | 
+      <a href="https://github.com/crazyjeannot/CHR_latent_structures" target="_blank">Latent Structures of Intertextuality</a> | 
+      <a href="https://github.com/lattice-8094/DETECTIVES" target="_blank">Figure du détective</a>
+    </div>
+
+
+
+
+
+        
+    <h2 id="detectives">Sélection de publications</h2>
+    
+    <div class="pub-entry">
+      <a href="https://anthology.ach.org/volumes/vol0003/modeling-construction-of-literary-archetype-case/" target="_blank" class="pub-link">
+        <span class="pub-title">Modeling the Birth of a Literary Archetype: The Case of the Detective Figure in French Fiction</span>
+      </a><br>
+      <strong>Barré, J.</strong> ; Seminck, O. ; Bourgois, A. ; Poibeau, T. (2025). <em>Conference on Computational Humanities Research (CHR2025).</em><br>
+      <a href="https://anthology.ach.org/volumes/vol0003/modeling-construction-of-literary-archetype-case/" target="_blank">Actes</a> | 
+      <a href="https://arxiv.org/abs/2511.00627" target="_blank">arXiv</a> | 
+      <a href="/pdfs/2025/BARRE_DETECTIVE_ARCHETYPE.pdf" target="_blank">PDF</a> |
+      <a href="https://github.com/lattice-8094/DETECTIVES" target="_blank">Github</a>
+      <br><br>
+      <iframe
+          src="/pdfs/2025/detective_clusters.html"
+          title="Carte interactive des groupes de détectives"
+          class="pub-iframe"
+          loading="lazy"
+          style="border:none;"
+          scrolling="no">
+      </iframe>
+      
+      Chaque point représente un détective. Sa position dépend des verbes, des adjectifs et des noms qui lui sont associés dans les textes. Trois groupes se dessinent. Le premier réunit les détectives qui résolvent des énigmes par le raisonnement, à la charnière des XIXᵉ et XXᵉ siècles. Le deuxième rassemble des enquêteurs plus empathiques, comme Maigret, de l’entre-deux-guerres au milieu du siècle. Le troisième regroupe les détectives du roman noir et du néo-polar, associés à un vocabulaire plus physique, plus familier et plus marqué par la violence sociale. La proximité des dates de publication au sein de chaque groupe permet de suivre ces transformations de la figure du détective.
+      <br><br>
+      <p><strong>Citer cette publication</strong>
+      <div class="highlight">
+      <button class="copy-btn" onclick="copyBibtex(this)">Copier</button>
+      <pre><code>@article{barre_detectives_2025,
+          title = {Modeling the Construction of a Literary Archetype: The Case of the Detective Figure in French Literature},
+          author = {Jean Barré and Olga Seminck and Antoine Bourgois and Thierry Poibeau},
+          year = {2025},
+          journal = {Anthology of Computers and the Humanities},
+          volume = {3},
+          pages = {983--999},
+          editor = {Taylor Arnold, Margherita Fantoli, and Ruben Ros},
+          doi = {10.63744/SMbYIWcHZj87},
+          }
+      </code></pre>
+    </div></p>
+
+
+    <h2></h2>
+    
+    <div class="pub-entry">
+      <a href="https://ceur-ws.org/Vol-3834/paper97.pdf" target="_blank" class="pub-link">
+        <span class="pub-title">Latent Structures of Intertextuality in French Fiction</span>
+      </a><br>
+      <strong>Barré, J.</strong> (2024). <em>Conference on Computational Humanities Research (CHR 2024), Aarhus, Denmark.</em><br>
+      <a href="https://ceur-ws.org/Vol-3834/paper97.pdf" target="_blank">Actes</a> | 
+      <a href="https://arxiv.org/abs/2410.17759" target="_blank">ArXiv</a> | 
+      <a href="/pdfs/2024/Barre_Latent_CHR2024.pdf" target="_blank">PDF</a>
+      <br><br>
+      <div class="pub-figure">
+        <img src="/images/PIC_30_ANS_CANON_CONFIDENCE_SAMPLED_DECADES_SE.png"
+             alt="Similarité des œuvres canoniques et non canoniques au fil du temps"
+             class="pub-image">
+      </div>
+      Dans quelle mesure un roman ressemble-t-il aux œuvres publiées avant et après lui ? Pour chaque livre, nous calculons la similarité entre sa représentation vectorielle et celles de romans publiés à différentes dates. Le zéro de l’axe horizontal correspond à l’année de publication du livre étudié. Les deux courbes culminent autour de cette date. Ensuite, celle des œuvres canoniques (en bleu) reste au-dessus de celle des autres romans (en orange). Les œuvres qui entrent dans le canon restent donc plus longtemps proches des romans que l’on publie après elles.
+      <br><br>
+      <p><strong>Citer cette publication</strong>
+      <div class="highlight">
+      <button class="copy-btn" onclick="copyBibtex(this)">Copier</button>
+      <pre><code>@inproceedings{barre_latentstructuresintertextuality_2024,
+        location = {Aarhus},
+        title = {Latent Structures of Intertextuality in French Fiction},
+        rights = {Creative Commons Attribution 4.0 International},
+        eventtitle = {{CHR} 2024},
+        pages = {21--26},
+        booktitle = {Proceedings of the Computational Humanities Research Conference 2024},
+        author = {Barré, Jean},
+        date = {2024},
+        url={https://ceur-ws.org/Vol-3834/paper97.pdf},
+        keywords = {notion, Computation and Language (cs.{CL}), {FOS}: Computer and information sciences},
+        }
+      </code></pre>
+    </div></p>
+    </div>
+    <h2></h2>
+
+
+    
+    <div class="pub-entry">
+      <a href="https://doi.org/10.22148/001c.88113" target="_blank" class="pub-link">
+        <span class="pub-title">Operationalizing Canonicity: A Quantitative Study of French 19th and 20th Century Literature</span>
+      </a><br>
+      <strong>Barré, J.</strong> ; Camps, JB. ; Poibeau, T. (2023). <em>Journal of Cultural Analytics, 8(1).</em><br>
+      <a href="https://doi.org/10.22148/001c.88113" target="_blank">DOI</a> | 
+      <a href="/pdfs/2023/operationalizing_canonicity_barré_2023.pdf" target="_blank">PDF</a>
+      <br><br>
+      <div class="pub-figure">
+        <img src="/images/Colette.png"
+             alt="Proximité stylistique des romans canoniques et non canoniques de Colette"
+             class="pub-image">
+      </div>
+      Chaque point de cette carte représente un roman de Colette. La proximité entre deux points reflète la ressemblance stylistique des œuvres, mesurée à partir des mêmes caractéristiques textuelles que dans le modèle principal. Les romans entrés dans le canon (en bleu) se regroupent dans une zone qui correspond surtout à la fin des années 1920 et aux années 1930. Les autres (en orange), dont les premiers succès de la série des Claudine, s’en éloignent. Au sein même de l’œuvre de Colette, la sélection canonique semble donc privilégier certains traits stylistiques.
+     <br><br>
+      <p><strong>Citer cette publication</strong>
+      <div class="highlight">
+      <button class="copy-btn" onclick="copyBibtex(this)">Copier</button>
+      <pre><code>@article{barre_operationalizingcanonicityquantitative_2023,
+          	title = {Operationalizing Canonicity: A Quantitative Study of French 19th and 20th Century Literature},
+          	volume = {8},
+          	doi = {10.22148/001c.88113},
+          	shorttitle = {Operationalizing Canonicity},
+          	pages = {1--29},
+          	number = {1},
+          	journaltitle = {Journal of Cultural Analytics},
+          	author = {Barré, Jean and Camps, Jean-Baptiste and Poibeau, Thierry},
+          	date = {2023},
+          	langid = {english},
+          	keywords = {canon},
+          }
+      </code></pre>
+    </div></p>
+    </div>
+
+    
+    <footer>
+      (CC BY 4.0) Jean Barré — Site inspiré des modèles de
+      <a href="https://github.com/jonbarron/jonbarron_website" target="_blank" rel="noopener noreferrer">Jon Barron</a>
+      et
+      <a href="https://pournaki.com" target="_blank" rel="noopener noreferrer">Armin Pournaki</a>.
+    </footer>
+  </div>
+<script>
+  // Dark mode - Apply immediately to prevent flash
+  const body = document.body;
+  const html = document.documentElement;
+  const currentTheme = readTheme() || 'light';
+
+  if (currentTheme === 'dark') {
+    body.classList.add('dark-mode');
+    html.classList.add('dark-mode');
+  }
+
+  // Sticky Navigation
+  let lastScrollTop = 0;
+  const stickyNav = document.getElementById('stickyNav');
+  const navLinks = document.getElementById('navLinks');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  
+  window.addEventListener('scroll', function() {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    if (scrollTop > 300) {
+      if (scrollTop > lastScrollTop) {
+        // Scrolling down
+        stickyNav.classList.remove('visible');
+      } else {
+        // Scrolling up
+        stickyNav.classList.add('visible');
+      }
+    } else {
+      stickyNav.classList.remove('visible');
+    }
+    
+    lastScrollTop = scrollTop;
+  });
+
+  // Mobile menu toggle
+  mobileMenuBtn.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
+    this.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
+    this.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+  });
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded','false');
+      mobileMenuBtn.textContent = '☰';
+    });
+  });
+
+  // Dark mode toggle button
+  const themeToggle = document.getElementById('themeToggle');
+  
+  themeToggle.addEventListener('click', function() {
+    body.classList.toggle('dark-mode');
+    html.classList.toggle('dark-mode');
+    
+    // Save theme preference
+    const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+    try { localStorage.setItem('theme', theme); } catch {}
+  });
+
+  // copy citation button
+  function copyBibtex(btn) {
+    const code = btn.nextElementSibling.textContent;
+    navigator.clipboard.writeText(code);
+    btn.textContent = 'Copié !';
+    setTimeout(() => btn.textContent = 'Copier', 2000);
+  }
+  
+  // Track PDF downloads
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get all PDF links
+    const pdfLinks = document.querySelectorAll('a[href$=".pdf"]');
+    
+    pdfLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const pdfName = this.getAttribute('href').split('/').pop();
+        
+        // Track with Plausible
+        if (window.plausible) {
+          plausible('PDF Download', {
+            props: {
+              file: pdfName
+            }
+          });
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

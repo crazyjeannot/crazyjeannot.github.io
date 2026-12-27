@@ -1,0 +1,7 @@
+<span class="language-switch" role="group" aria-label="[[= 'Langue' if lang=='fr' else 'Language' =]]">
+  [% for code, name in [('en','English'),('fr','Français')] %]
+  [% if not loop.first %]<span class="divider" aria-hidden="true">|</span>[% endif %]
+  [% if code == lang %]<strong lang="[[= code =]]" aria-current="true">[[= code.upper() =]]</strong>
+  [% else %]<a href="[[= urls[code] =]]" lang="[[= code =]]" hreflang="[[= code =]]" aria-label="[[= name =]]" data-language="[[= code =]]">[[= code.upper() =]]</a>[% endif %]
+  [% endfor %]
+</span>

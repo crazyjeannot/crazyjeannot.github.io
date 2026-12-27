@@ -7,39 +7,102 @@
   <meta name="description" content="Selected talks and conference presentations of Jean Barré">
   
 <script>
-  if (localStorage.getItem('theme') === 'dark') {
+  function readTheme(){ try { return localStorage.getItem('theme'); } catch { return null; } }
+  if (readTheme() === 'dark') {
     document.documentElement.classList.add('dark-mode');
   }
 </script>  
-  <link rel="icon" type="image/png" href="../images/jean.jpg">
+  <link rel="icon" type="image/jpeg" href="/images/jean.jpg">
   <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://jeanbarre.eu/html/talks.html">
+
+<link rel="alternate" hreflang="en" href="https://jeanbarre.eu/html/talks.html">
+
+<link rel="alternate" hreflang="fr" href="https://jeanbarre.eu/fr/html/talks.html">
+
+<link rel="alternate" hreflang="x-default" href="https://jeanbarre.eu/html/talks.html">
+
+<style>
+.language-switch { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font: 14px/1.2 system-ui,sans-serif; }
+.language-switch .divider { opacity:.4; }
+.language-switch strong,.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-width:34px; min-height:40px; }
+.language-switch a { color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:currentColor; }
+.language-switch a:hover { color:var(--link-color,#14479e); }
+
+@media (min-width:769px) and (max-width:980px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:15px; }
+  .nav-controls { gap:8px; }
+}
+@media (max-width:768px) {
+  .nav-controls { width:100%; gap:14px; }
+  .language-switch { margin-right:auto; }
+  .sticky-nav { padding-block:6px; }
+}
+
+</style>
+<script>
+(() => {
+  const key = 'jb-language';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const link = document.querySelector('[data-language]');
+    if (!link) return;
+    function updateAnchor() {
+      link.href = '/fr/html/talks.html' + location.search + location.hash;
+    }
+    updateAnchor();
+    window.addEventListener('hashchange', updateAnchor);
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(key, link.dataset.language); } catch {}
+    });
+  });
+})();
+</script>
 </head>
 
 <body>
-  <!-- Sticky Navigation -->
-  <nav class="sticky-nav" id="stickyNav">
-    <div class="nav-content">
-      <div class="nav-links" id="navLinks">
-        <a href="/index.html">Home</a>
-        <a href="publications.html">Publications</a>
-        <a href="/index.html#projects">Projects</a>
-        <a href="talks.html">Talks</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="/phd/corpus_fictions_gallica_raffine.html">Corpus</a>
-      </div>
-      <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
-      </div>
+  
+  <nav class="sticky-nav" id="stickyNav" aria-label="Main navigation">
+  <div class="nav-content">
+    <div class="nav-links" id="navLinks">
+      
+      <a href="/">Home</a>
+      
+      <a href="/html/publications.html">Publications</a>
+      
+      <a href="/#projects">Projects</a>
+      
+      <a href="/html/talks.html" aria-current="page">Talks</a>
+      
+      <a href="/html/teaching.html">Teaching</a>
+      
+      <a href="/en/phd/corpus_fictions_gallica_raffine.html">Corpus</a>
+      
     </div>
-  </nav>
+    <div class="nav-controls">
+      <span class="language-switch" role="group" aria-label="Language">
+  
+  
+  <strong lang="en" aria-current="true">EN</strong>
+  
+  
+  <span class="divider" aria-hidden="true">|</span>
+  <a href="/fr/html/talks.html" lang="fr" hreflang="fr" aria-label="Français" data-language="fr">FR</a>
+  
+</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
   <br><br>
   
   <div class="container">
     <h1 id="talks">Selected Talks</h1>
-    <p class="talks-nav">A selection of conference presentations, workshops, and research talks. <a href="all_talks.html">View all talks &rarr;</a></p>
+    <p class="talks-nav">A selection of conference presentations, workshops, and research talks. <a href="/html/all_talks.html">View all talks →</a></p>
 
       
     <div class="pub-entry first">
@@ -48,69 +111,100 @@
       <em><a href="https://crihn.openum.ca/nouvelles/2026/09/23/journee-detude-ia-et-humanites-numeriques/" target="_blank">Journée d’étude IA et Humanités Numériques</a>, Montréal, Canada</em> | <a href="/pdfs/2026/2026_CRIHN_BARRE.pdf" target="_blank">Slides</a>
     </div>
 
-    <div class="pub-entry">
+<div class="pub-entry">
       <span class="datespan">2026/09</span> | 
       Intertextualité et régimes de ressemblance<br>
       <em><a href="https://www.item.ens.fr/colloque-international-retooling-lntertextuality/" target="_blank">Retooling Intertextuality</a>, Paris, France</em> | <a href="/pdfs/2026/RETOOLING_BARRE.pdf" target="_blank">Slides</a>
     </div>
 
-    
-    <div class="pub-entry">
+<div class="pub-entry">
       <span class="datespan">2026/08</span> | 
       In Search of Lost Adventure Novels<br>
       <em><a href="https://www.nlp4dh.com/nlp4dh-2026" target="_blank">NLP4DH</a>, ACL2026, San Diego, US</em> | <a href="/pdfs/2026/In_Search_of_Lost_Adventure_Novels.pdf" target="_blank">Slides</a>
     </div>
 
-    
-    <div class="pub-entry">
+<div class="pub-entry">
       <span class="datespan">2026/06</span> | 
       Peaks, Tails, and Genre Canons<br>
       <em><a href="https://www.linglit.tu-darmstadt.de/institutlinglit/mitarbeitende/brottrager/mapping_the_canon/index.en.jsp" target="_blank">Mapping the Canon Workshop</a>, Darmstadt, Germany</em> | <a href="/pdfs/2026/Hors_d_usage___Canon.pdf" target="_blank">Slides</a>
     </div>
 
-    
-    <div class="pub-entry">
+
+
+
+
+
+
+<div class="pub-entry">
       <span class="datespan">2025/12</span> | 
       Modeling the Birth of a Literary Archetype: The case of the Detective Figure in French Fiction<br>
       <em><a href="https://2025.computational-humanities-research.org/" target="_blank">CHR 2025</a>, Esch-sur-Alzette, Luxembourg</em> | <a href="/pdfs/2025/Modeling_Detectives___Presentation_BARRE_CHR25.pdf" target="_blank">Slides</a>
     </div>
 
-    <div class="pub-entry">
+
+
+
+
+<div class="pub-entry">
       <span class="datespan">2025/06</span> | 
       Computational Analysis of the Birth of the Detective Novel<br>
       <em><a href="https://www.germanistik.uni-wuerzburg.de/computerphilologie/aktuelles/meldungen/single/news/default-356f221ce75552134bf192e1a05040dc-1/" target="_blank">Zentrum für Philologie und Digitalität</a>, Würzburg, Germany</em> | <a href="/pdfs/2025/WURZBURG_JUN_2025_FORMAL_BIRTH.pdf" target="_blank">Slides</a>
     </div>
 
-    <div class="pub-entry">
+
+
+
+
+<div class="pub-entry">
       <span class="datespan">2024/12</span> | 
       Latent Structures of Intertextuality in French Fiction<br>
       <em><a href="https://2024.computational-humanities-research.org/" target="_blank">CHR 2024</a>, Aarhus, Denmark</em> | <a href="/pdfs/2024/Barre_CHR2024_presentation.pdf" target="_blank">Slides</a>
     </div>
 
-    <div class="pub-entry">
+<div class="pub-entry">
       <span class="datespan">2024/06</span> | 
       BookNLP-fr, the French Versant of BookNLP<br>
-      <em><a href="https://jcls.io/site/ccls2024/" target="_blank">CCLS</a>, Vienna, Austria</em> | <a href="/pdfs/2024/JCLS___French_BookNLP_presentation.pdf" target="_blank">Slides</a>
+      <em><a href="https://jcls.io/site/ccls2024/" target="_blank">3rd Annual Conference of Computational Literary Studies</a>, Vienna, Austria</em> | <a href="/pdfs/2024/JCLS___French_BookNLP_presentation.pdf" target="_blank">Slides</a>
     </div>
 
-    <div class="pub-entry">
+
+
+
+
+
+
+<div class="pub-entry">
       <span class="datespan">2023/12</span> | 
       Beyond Canonicity: Modeling Canon/Archive Literary Change in French Fiction<br>
       <em><a href="https://2023.computational-humanities-research.org/" target="_blank">CHR 2023</a>, Paris, France</em> | <a href="/pdfs/2023/Beyond_Canonicity___CHR_Presentation.pdf" target="_blank">Slides</a>
     </div>
 
-    <div class="pub-entry">
+
+
+
+
+
+
+
+
+<div class="pub-entry">
       <span class="datespan">2023/04</span> | 
       Operationalizing Canonicity. A Quantitative Study of French 19th and 20th Century Literature<br>
       <em><a href="https://litlab.stanford.edu/news/2023-04-16-operationalizing-canonicity/" target="_blank">Stanford Literary Lab meetings</a>, San Francisco, US</em> | <a href="/pdfs/2023/LitLab_prez.pdf" target="_blank">Slides</a>
     </div>
+
+
+
+
+
+
 
   </div>
 <script>
   // Dark mode - Apply immediately to prevent flash
   const body = document.body;
   const html = document.documentElement;
-  const currentTheme = localStorage.getItem('theme') || 'light';
+  const currentTheme = readTheme() || 'light';
 
   if (currentTheme === 'dark') {
     body.classList.add('dark-mode');
@@ -144,6 +238,7 @@
   // Mobile menu toggle
   mobileMenuBtn.addEventListener('click', function() {
     navLinks.classList.toggle('active');
+    this.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
     this.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
   });
 
@@ -151,6 +246,7 @@
   document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', function() {
       navLinks.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded','false');
       mobileMenuBtn.textContent = '☰';
     });
   });
@@ -164,7 +260,7 @@
     
     // Save theme preference
     const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch {}
   });
   // Track PDF downloads
   document.addEventListener('DOMContentLoaded', function() {
@@ -189,9 +285,3 @@
 </script>
 </body>
 </html>
-
-
-
-
-
-  
